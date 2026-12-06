@@ -1555,7 +1555,7 @@ body,.stage{background:#e8e8e8}
 .cal-m{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 12px;font:500 20px/24px var(--sf);letter-spacing:-.03em}
 .cal-m i{font-style:normal;color:var(--l3)}
 .cal-lg{display:inline-flex;align-items:center;gap:5px;font:400 12px/16px var(--sf);letter-spacing:0;color:var(--l2);white-space:nowrap}
-.cal-lg .av:not(:first-child){margin-left:8px}
+.cal-lg .dav:not(:first-child){margin-left:8px}
 .cal-w span{padding-bottom:4px;font:500 12px/16px var(--sf);color:var(--l3)}
 .day{position:relative;height:58px;gap:5px;align-content:center}
 .day b{width:38px;height:38px;font:400 17px/1 var(--sf)}
@@ -1564,10 +1564,10 @@ body,.stage{background:#e8e8e8}
 .day.today b,.day.today:not(.on) b{color:var(--l1);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--l1)}
 .day.on b{background:#0b0b0c;color:#fff;font-weight:500;box-shadow:none}
 .day .mo{position:absolute;top:-2px;font:500 10px/12px var(--sf);font-style:normal;color:var(--l2);text-transform:uppercase}
-.av{display:flex;justify-content:center;gap:2.5px;height:4px}
-.av i{width:4px;height:4px;border-radius:50%;background:var(--l1)}
-.av.l2 i:nth-child(3),.av.l1 i:nth-child(n+2){background:#d2d2d6}
-.av.l0 i{background:transparent}
+.dav{display:flex;justify-content:center;gap:2.5px;height:4px}
+.dav i{width:4px;height:4px;border-radius:50%;background:var(--l1)}
+.dav.l2 i:nth-child(3),.dav.l1 i:nth-child(n+2){background:#d2d2d6}
+.dav.l0 i{background:transparent}
 
 /* the chosen day: when the box is free */
 .dsum{margin-top:12px;padding:16px 16px 14px;border-radius:24px;background:var(--g1);animation:dsIn .35s var(--eo) both}
@@ -1575,15 +1575,15 @@ body,.stage{background:#e8e8e8}
 .dsum-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .dsum-h b{min-width:0;font:500 17px/22px var(--sf);letter-spacing:-.02em}
 .dsum-h span{flex:none;font-size:15px;line-height:20px;color:var(--l2)}
-.tl{position:relative;height:30px;margin-top:14px;border-radius:10px;background:repeating-linear-gradient(-45deg,#e9e9ec 0 4px,#f5f5f6 4px 8px);overflow:hidden}
-.tl-f{position:absolute;top:0;bottom:0;border-radius:7px;background:#0b0b0c;box-shadow:0 0 0 1.5px var(--g1)}
-.tl-past{position:absolute;left:0;top:0;bottom:0;background:#e4e4e7}
-.tl-x{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;line-height:16px;color:var(--l3);font-variant-numeric:tabular-nums}
+.dtl{position:relative;height:30px;margin-top:14px;border-radius:10px;background:repeating-linear-gradient(-45deg,#e9e9ec 0 4px,#f5f5f6 4px 8px);overflow:hidden}
+.dtl-f{position:absolute;top:0;bottom:0;border-radius:7px;background:#0b0b0c;box-shadow:0 0 0 1.5px var(--g1)}
+.dtl-past{position:absolute;left:0;top:0;bottom:0;background:#e4e4e7}
+.dtl-x{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;line-height:16px;color:var(--l3);font-variant-numeric:tabular-nums}
 .dsum p{margin-top:10px;font-size:15px;line-height:20px;color:var(--l2);text-wrap:pretty}
-.tl-lg{display:flex;gap:16px;margin-top:10px;font-size:12px;line-height:16px;color:var(--l2)}
-.tl-lg span{display:inline-flex;align-items:center;gap:6px}
-.tl-lg i{width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(-45deg,#dcdce0 0 2px,#f5f5f6 2px 4px)}
-.tl-lg i.f{background:#0b0b0c}
+.dtl-lg{display:flex;gap:16px;margin-top:10px;font-size:12px;line-height:16px;color:var(--l2)}
+.dtl-lg span{display:inline-flex;align-items:center;gap:6px}
+.dtl-lg i{width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(-45deg,#dcdce0 0 2px,#f5f5f6 2px 4px)}
+.dtl-lg i.f{background:#0b0b0c}
 .dsum.em{display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--l2)}
 .dsum.em .i{flex:none;color:var(--l3)}
 
@@ -2133,7 +2133,7 @@ new MutationObserver(()=>{const el=document.querySelector('.lv[data-bk]:not([dat
 function bkCal(b){const need=b.svc?needOf(b):30,L=loc(b.loc);const days=[...Array(14)].map((_,i)=>dkey(addDays(today,i)));const av={};days.forEach(k=>av[k]=slots(b.loc,b.box,k,need,b.editing));
 const first=dparse(days[0]),lastD=dparse(days[13]);const g0=addDays(first,-((first.getDay()+6)%7)),g1=addDays(lastD,6-((lastD.getDay()+6)%7));const cells=[];for(let d=g0;d<=g1;d=addDays(d,1))cells.push(dkey(d));
 const ttl=MONN[first.getMonth()]+(lastD.getMonth()!==first.getMonth()?' – '+MONN[lastD.getMonth()]:'');
-const dot=lv=>`<span class="av l${lv}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const dot=lv=>`<span class="dav l${lv}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 const grid=cells.map(k=>{const d=dparse(k),inr=k in av;if(!inr)return`<span class="day out" aria-hidden="true"><b>${d.getDate()}</b></span>`;
 const n=av[k].length,h24=L.close===1440,o=h24?420:L.open,c=h24?1380:L.close,occ=busyAll(b.loc,b.box,k,b.editing).reduce((a,x)=>a+Math.max(0,Math.min(x.e,c)-Math.max(x.s,o)),0)/(c-o),lv=!n?0:occ>.6||n<=3?1:occ>.35?2:3;const mo=d.getDate()===1&&k!==days[0]?`<em class="mo">${MON[d.getMonth()].slice(0,3)}</em>`:'';
 return`<button class="day${b.date===k?' on':''}${k===TK?' today':''}" data-a="bk-date" data-v="${k}"${n?'':' disabled'} aria-pressed="${b.date===k}" aria-label="${dayName(k)}, ${dLong(k)}: ${n?n+' '+plural(n,'свободное окно','свободных окна','свободных окон'):'нет свободных окон'}">${mo}<b>${d.getDate()}</b>${dot(lv)}</button>`}).join('');
@@ -2141,10 +2141,10 @@ let sum;if(b.date&&av[b.date]){const k=b.date,sl=av[k],bs=busyAll(b.loc,b.box,k,
 const fr=[];let t=st0;for(const x of bs){if(x.e<=t)continue;if(x.s>t)fr.push([t,Math.min(x.s,c)]);t=Math.max(t,x.e);if(t>=c)break}if(t<c)fr.push([t,c]);
 const P=m=>((m-o)/(c-o)*100).toFixed(2)+'%';const mx=sl.length?sl.reduce((a,s)=>s.w>a.w?s:a):null;const mid=o+Math.round((c-o)/2/60)*60;
 sum=`<div class="dsum"><div class="dsum-h"><b>${dayName(k)}, ${dLong(k)}</b><span>${sl.length} ${plural(sl.length,'окно','окна','окон')}</span></div>
-<div class="tl" aria-hidden="true">${k===TK&&st0>o?`<i class="tl-past" style="width:${P(st0)}"></i>`:''}${fr.filter(([a,z])=>z-a>=15).map(([a,z])=>`<i class="tl-f" style="left:${P(a)};width:calc(${P(z)} - ${P(a)})"></i>`).join('')}</div>
-<div class="tl-x" aria-hidden="true"><span>${hm(o)}</span><span>${hm(mid)}</span><span>${hm(c%1440)}</span></div>
+<div class="dtl" aria-hidden="true">${k===TK&&st0>o?`<i class="dtl-past" style="width:${P(st0)}"></i>`:''}${fr.filter(([a,z])=>z-a>=15).map(([a,z])=>`<i class="dtl-f" style="left:${P(a)};width:calc(${P(z)} - ${P(a)})"></i>`).join('')}</div>
+<div class="dtl-x" aria-hidden="true"><span>${hm(o)}</span><span>${hm(mid)}</span><span>${hm(c%1440)}</span></div>
 <p>${mx?`Первое окно в ${hm(sl[0].t)}, самое длинное — ${mx.w>=240?'4+ ч':durTxt(mx.w)} с ${hm(mx.t)}`:'Свободных окон нет'}</p>
-<div class="tl-lg" aria-hidden="true"><span><i class="f"></i>свободно</span><span><i></i>занято</span></div></div>`}
+<div class="dtl-lg" aria-hidden="true"><span><i class="f"></i>свободно</span><span><i></i>занято</span></div></div>`}
 else sum=`<div class="dsum em">${ic('cal',20)}<span>Выберите день — покажем, когда бокс свободен</span></div>`;
 return`<div class="cal"><div class="cal-m"><span>${ttl} <i>${first.getFullYear()}</i></span><span class="cal-lg">${dot(3)}много окон${dot(1)}мало</span></div><div class="cal-w">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="days">${grid}</div></div>${sum}`}
 
