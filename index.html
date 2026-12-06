@@ -1544,6 +1544,125 @@ body,.stage{background:#e8e8e8}
 
 /* box picker: the parked car reads as a car */
 .lane>svg{width:74%}
+
+/* v9: two-line booking header, as in Yandex Go: what and where under the title */
+.nb-t.two{display:grid;justify-items:center;gap:0}
+.nb-t.two b{max-width:100%;font:500 17px/21px var(--sf);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-t.two small{max-width:100%;font:400 13px/16px var(--sf);letter-spacing:-.005em;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* calendar: full weeks, availability dots, black selected day */
+.cal{padding:16px 10px 8px;border-radius:24px;background:var(--g1)}
+.cal-m{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 12px;font:500 20px/24px var(--sf);letter-spacing:-.03em}
+.cal-m i{font-style:normal;color:var(--l3)}
+.cal-lg{display:inline-flex;align-items:center;gap:5px;font:400 12px/16px var(--sf);letter-spacing:0;color:var(--l2);white-space:nowrap}
+.cal-lg .av:not(:first-child){margin-left:8px}
+.cal-w span{padding-bottom:4px;font:500 12px/16px var(--sf);color:var(--l3)}
+.day{position:relative;height:58px;gap:5px;align-content:center}
+.day b{width:38px;height:38px;font:400 17px/1 var(--sf)}
+.day.out b{color:var(--l3);opacity:.55}
+.day:disabled b{color:var(--l3)}
+.day.today b,.day.today:not(.on) b{color:var(--l1);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--l1)}
+.day.on b{background:#0b0b0c;color:#fff;font-weight:500;box-shadow:none}
+.day .mo{position:absolute;top:-2px;font:500 10px/12px var(--sf);font-style:normal;color:var(--l2);text-transform:uppercase}
+.av{display:flex;justify-content:center;gap:2.5px;height:4px}
+.av i{width:4px;height:4px;border-radius:50%;background:var(--l1)}
+.av.l2 i:nth-child(3),.av.l1 i:nth-child(n+2){background:#d2d2d6}
+.av.l0 i{background:transparent}
+
+/* the chosen day: when the box is free */
+.dsum{margin-top:12px;padding:16px 16px 14px;border-radius:24px;background:var(--g1);animation:dsIn .35s var(--eo) both}
+@keyframes dsIn{from{opacity:0;transform:translateY(6px)}}
+.dsum-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dsum-h b{min-width:0;font:500 17px/22px var(--sf);letter-spacing:-.02em}
+.dsum-h span{flex:none;font-size:15px;line-height:20px;color:var(--l2)}
+.tl{position:relative;height:30px;margin-top:14px;border-radius:10px;background:repeating-linear-gradient(-45deg,#e9e9ec 0 4px,#f5f5f6 4px 8px);overflow:hidden}
+.tl-f{position:absolute;top:0;bottom:0;border-radius:7px;background:#0b0b0c;box-shadow:0 0 0 1.5px var(--g1)}
+.tl-past{position:absolute;left:0;top:0;bottom:0;background:#e4e4e7}
+.tl-x{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;line-height:16px;color:var(--l3);font-variant-numeric:tabular-nums}
+.dsum p{margin-top:10px;font-size:15px;line-height:20px;color:var(--l2);text-wrap:pretty}
+.tl-lg{display:flex;gap:16px;margin-top:10px;font-size:12px;line-height:16px;color:var(--l2)}
+.tl-lg span{display:inline-flex;align-items:center;gap:6px}
+.tl-lg i{width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(-45deg,#dcdce0 0 2px,#f5f5f6 2px 4px)}
+.tl-lg i.f{background:#0b0b0c}
+.dsum.em{display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--l2)}
+.dsum.em .i{flex:none;color:var(--l3)}
+
+/* live wash on the booking screen (Expiratory: dot dial, big digits, track with a knob) */
+.lv-sec{margin-top:18px}
+.lv{padding:22px 16px 6px;border-radius:28px;background:var(--g1)}
+.lv-dial{position:relative;width:min(100%,236px);aspect-ratio:1;margin:0 auto}
+.lv-ring{display:block;width:100%;height:100%}
+.lv-ring circle{fill:#dcdce0;transition:fill .6s}
+.lv-ring circle.f{fill:#0b0b0c}
+.lv.wait .lv-ring circle{animation:lvWait 2.4s linear infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes lvWait{0%{fill:#0b0b0c}14%{fill:#8e8e95}38%,100%{fill:#dcdce0}}
+.lv-c{position:absolute;inset:20%;display:grid;align-content:center;justify-items:center;gap:3px;text-align:center}
+.lv-c small{font-size:13px;line-height:16px;color:var(--l2);white-space:nowrap}
+.lv-t{font:400 46px/1.05 var(--sf);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--l1);white-space:nowrap}
+.lv-t.md{font-size:38px}
+.lv-t.sm{font-size:30px;letter-spacing:-.03em}
+.lv-ok{display:grid;place-items:center;width:40px;height:40px;margin-bottom:4px;border-radius:50%;background:#0b0b0c;color:#fff;animation:pop .45s var(--spring) both}
+.lv-p{margin-top:18px;padding:14px 14px 16px;border-radius:20px;background:#f4f4f5}
+.lv-ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px}
+.lv-ph>span{display:grid;gap:1px;min-width:0}
+.lv-ph>span:last-child{text-align:right}
+.lv-ph b{font:500 15px/20px var(--sf);font-variant-numeric:tabular-nums}
+.lv-ph small{font-size:12px;line-height:15px;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-st{justify-items:center;text-align:center}
+.lv-st .i{width:18px;height:18px;margin-bottom:2px;color:var(--l1)}
+.lv-st em{max-width:100%;font:500 15px/20px var(--sf);font-style:normal;letter-spacing:-.01em;text-wrap:balance}
+.lv-tr{position:relative;height:24px;margin:14px 12px 0 11px}
+.lv-tr::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px dotted #b4b4ba;transform:translateY(-50%)}
+.lv-fill{position:absolute;left:0;top:50%;width:calc(var(--p) * 100%);height:2px;margin-top:-1px;background:#0b0b0c;transition:width 1s linear}
+.lv-m{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f4f4f5;box-shadow:inset 0 0 0 1.5px #b4b4ba}
+.lv-m.ok{background:#0b0b0c;box-shadow:none}
+.lv-k{position:absolute;top:50%;left:calc(var(--p) * 100%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:linear-gradient(90deg,#0b0b0c 50%,#fff 50%);box-shadow:0 0 0 1.5px #0b0b0c,0 3px 10px rgba(0,0,0,.18);transition:left 1s linear;z-index:1}
+.lv.work .lv-k::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(0,0,0,.28);animation:lvPulse 1.8s var(--eo) infinite}
+@keyframes lvPulse{from{transform:scale(.65);opacity:1}to{transform:scale(1.45);opacity:0}}
+.lv-e{position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px dashed #9c9ca3;background:#f4f4f5}
+.lv.ready .lv-e{border:0;background:#0b0b0c}
+.lv.ready .lv-k{display:none}
+.lv-sl{display:grid;margin-top:6px}
+.lv-s{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px;padding:0 2px}
+.lv-s+.lv-s::before{content:'';position:absolute;top:0;right:0;left:40px;border-top:.5px solid var(--sep)}
+.lv-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#efeff1;font:500 13px/1 var(--sf);color:var(--l2)}
+.lv-s.ok .lv-n{background:#0b0b0c;color:#fff}
+.lv-s.cur .lv-n{background:var(--g1);color:var(--l1);box-shadow:inset 0 0 0 1.5px #0b0b0c}
+.lv{color:var(--l1)}
+.lv-s b{min-width:0;font:400 16px/21px var(--sf);color:var(--l1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-s.ok b{color:var(--l2)}
+.lv-s.cur b{font-weight:500}
+.lv-s small{font-size:14px;line-height:18px;color:var(--l2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lv-s.cur small{color:var(--l1)}
+.trk .ok i,.trk .cur i{background:var(--l1)}
+@media (prefers-reduced-motion:reduce){.lv.wait .lv-ring circle,.lv.work .lv-k::after,.lv-ok,.dsum{animation:none}.lv-fill,.lv-k{transition:none}}
+
+/* payments: a year summary with months, then months as sections (Apple Pay) */
+.psum{padding:18px 18px 14px;border-radius:24px;background:var(--g1)}
+.psum-h{display:grid;gap:2px}
+.psum-h small,.psum-h span{font-size:13px;line-height:18px;color:var(--l2)}
+.psum-h b{font:500 34px/40px var(--sf);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:128px;margin-top:14px}
+.pch>span{display:grid;grid-template-rows:16px minmax(0,1fr) 16px;justify-items:center;gap:4px;min-width:0;height:100%}
+.pch em{font-style:normal;font-size:11px;line-height:16px;color:var(--l3);white-space:nowrap}
+.pch i{align-self:end;width:100%;max-width:34px;border-radius:8px;background:#e1e1e5;transform-origin:bottom;animation:pchIn .6s var(--eo) both}
+.pch span:nth-child(2) i{animation-delay:.04s}.pch span:nth-child(3) i{animation-delay:.08s}.pch span:nth-child(4) i{animation-delay:.12s}.pch span:nth-child(5) i{animation-delay:.16s}.pch span:nth-child(6) i{animation-delay:.2s}
+@keyframes pchIn{from{transform:scaleY(0)}}
+.pch .cur i{background:#0b0b0c}
+.pch .cur em,.pch .cur small{color:var(--l1)}
+.pch small{font-size:12px;line-height:16px;color:var(--l2)}
+.pm-g{margin-top:22px}
+.gl2.mh{margin:0 4px 8px;font:500 17px/22px var(--sf);letter-spacing:-.02em;color:var(--l1)}
+.gl2.mh span:last-child{font-weight:400;font-size:15px;color:var(--l2);font-variant-numeric:tabular-nums}
+.row:has(>.pth){--sl:72px}
+.pth{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#efeff1;color:var(--l2)}
+.pth img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pth i{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0b0b0c;color:#fff;box-shadow:0 0 0 2px var(--g1)}
+.pth i .i{width:12px;height:12px}
+@media (prefers-reduced-motion:reduce){.pch i{animation:none}}
+@container (max-width:350px){.cal-lg{display:none}.lv-t{font-size:40px}.lv-t.md{font-size:33px}.pch{gap:6px}}
+/* narrow phones: a title next to a status badge gives way instead of running under it */
+@container (max-width:350px){.nb:has(>.nb-r>.st){grid-template-columns:auto minmax(0,1fr) auto}.nb:has(>.nb-r>.st) .nb-t{max-width:none;justify-self:center}}
 </style>
 </head>
 <body>
@@ -1838,14 +1957,14 @@ function addcar(){return`${hdr('Новый автомобиль')}<div class="st
 
 /* ---------- booking ---------- */
 const PAYM=[['apple','Apple Pay','Быстро, через Face ID','Pay'],['google','Google Pay','Карта из Google Wallet','G Pay'],['card','Visa •••• 4242','Сохранённая карта','VISA'],['onsite','На месте','Картой или наличными на ресепшене','']];
-function bkHead(b){if(b.step===9)return`<div class="nb inl"><span></span><span class="nb-t">${b.editing?'Перенос':'Запись'} ${esc(b.done||'')}</span><div class="nb-r"><button class="gb txt" data-a="tab" data-v="home">Готово</button></div></div>`;const vis=b.editing?[3,4,7]:null,n=vis?3:10,k=vis?Math.max(0,vis.indexOf(b.step))+1:b.step+1;return`<div class="nb inl">${GB('bk-prev',null,'back','Назад')}<span class="nb-t">${b.editing?'Перенос записи':'Новая запись'}</span><div class="nb-r"><span class="nb-s">${k} из ${n}</span></div><div class="pbar"><i data-k="bkbar" style="width:${k/n*100}%"></i></div></div>`}
+function bkHead(b){if(b.step===9)return`<div class="nb inl"><span></span><span class="nb-t">${b.editing?'Перенос':'Запись'} ${esc(b.done||'')}</span><div class="nb-r"><button class="gb txt" data-a="tab" data-v="home">Готово</button></div></div>`;const vis=b.editing?[3,4,7]:null,n=vis?3:10,k=vis?Math.max(0,vis.indexOf(b.step))+1:b.step+1;const car=carById(b.car),LL=b.loc?loc(b.loc):null,bx=b.box&&b.step>2?boxOf(b.box):null,sub=[car?car.model:'',LL?short(LL.name):'',bx?bx.n.toLowerCase():''].filter(Boolean).join(' · ');return`<div class="nb inl nb2">${GB('bk-prev',null,'back','Назад')}<span class="nb-t two"><b>${b.editing?'Перенос записи':'Новая запись'}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><div class="nb-r"><span class="nb-s">${k} из ${n}</span></div><div class="pbar"><i data-k="bkbar" style="width:${k/n*100}%"></i></div></div>`}
 function book(){const b=S.bk;if(!b)return'';const st=b.step;let h='';const T=(t,l)=>`<h1 class="t1 bt">${t}</h1>${l?`<p class="lead">${l}</p>`:''}`;
 if(st===0)h=T('Какой автомобиль моем?','Цены и рекомендации зависят от типа кузова.')+`<div class="grp">${S.cars.map(c=>`<button class="row${b.car===c.id?' on':''}" data-a="bk-car" data-v="${c.id}"><span class="row-th">${carArt(c)}</span><span class="row-b"><b>${esc(c.brand)} ${esc(c.model)}</b><small>${esc(c.body)} · ${esc(c.color)}</small><span class="plt">${esc(c.plate||'—')}</span></span>${chk(b.car===c.id)}</button>`).join('')}</div><div class="grp mt"><button class="row" data-a="go" data-v="addcar">${ICO('plus','blue')}<span class="row-b"><b class="tint">Добавить автомобиль</b></span></button></div>`;
 if(st===1){const q=S.q.trim().toLowerCase();const list=LOCS.filter(L=>!q||(L.name+L.addr).toLowerCase().includes(q)).sort((x,y)=>x.km-y.km);h=T('Где удобно?','Отсортировано по расстоянию от вас.')+`<label class="srch">${ic('search',18)}<input class="inp" id="locq" data-in="q" data-live="1" value="${esc(S.q)}" placeholder="Адрес или название" aria-label="Поиск автомойки"></label>`+(list.length?`<div class="grp">${list.map(L=>locCard(L,'bk-loc')).join('')}</div>`:'<div class="empty"><b>Ничего не нашли</b><small>Попробуйте другой адрес</small></div>')}
 if(st===2){const L=loc(b.loc),nm=nowMin(),t=Math.ceil(nm/10)*10,open=nm>=L.open&&nm<L.close;h=T('Выберите бокс',short(L.name)+' · '+L.addr)+`<div class="bays">${L.boxes.map(x=>{let s,cls,busy=false;if(x.off){s='На обслуживании';cls='off'}else if(!open){s='Откроется в '+hm(L.open);cls=''}else{const w=winAt(L.id,x.id,TK,t);if(w>=30){s='Свободен сейчас';cls='ok'}else{busy=true;const cur=busyAll(L.id,x.id,TK).find(z=>z.s<=t&&z.e>t);s='Занят до '+hm(cur?cur.e:t);cls='busy'}}
 return`<button class="bay${b.box===x.id?' on':''}" data-a="bk-box" data-v="${x.id}"${x.off?' disabled':''}><span class="lane">${busy?topCar('#8e8e93'):`<span class="arw">${ic('chev',18).repeat(3)}</span>`}<i class="ln-n">${x.n.replace('Бокс ','')}</i></span><b>${x.n}</b><small>${x.t} · ${BTYPE[x.t]}</small><span class="bs ${cls}">${s}</span></button>`}).join('')}</div><p class="gf">Полировка, керамика и химчистка доступны только в боксах детейлинга.</p>`}
-if(st===3){const days=[...Array(14)].map((_,i)=>dkey(addDays(today,i)));const need=b.svc?needOf(b):30;const L=loc(b.loc),first=dparse(days[0]),lastD=dparse(days[13]),off=(first.getDay()+6)%7;h=T('Когда?','Под датой — загрузка бокса. Дни без свободных окон недоступны.')+`<div class="cal"><div class="cal-m">${MONN[first.getMonth()]}${lastD.getMonth()!==first.getMonth()?' – '+MONN[lastD.getMonth()]:''}</div><div class="cal-w">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="days">${'<span></span>'.repeat(off)}${days.map(k=>{const sl=slots(b.loc,b.box,k,need,b.editing),bs=busyAll(b.loc,b.box,k,b.editing),occ=Math.min(100,Math.round(bs.reduce((a,x)=>a+x.e-x.s,0)/(L.close-L.open)*100)),d=dparse(k);return`<button class="day${b.date===k?' on':''}${k===TK?' today':''}" data-a="bk-date" data-v="${k}"${sl.length?'':' disabled'} aria-label="${dayName(k)}, ${dLong(k)}"><b>${d.getDate()}</b><span class="ld"><i style="width:${occ}%"></i></span></button>`}).join('')}</div></div>`}
-if(st===4){const need=b.svc?needOf(b):30,sl=slots(b.loc,b.box,b.date,need,b.editing),L=loc(b.loc);const groups=[['Ночь',0,360],['Утро',360,720],['День',720,1020],['Вечер',1020,1440]];h=T(dayName(b.date)+', '+dLong(b.date),b.svc?'Окна, в которые помещается заказ на '+durTxt(need)+'.':'Только свободные окна бокса. Под временем — сколько свободно подряд.')+`<p class="ctx">${ic('pin',15)}${short(L.name)} · ${boxOf(b.box).n}</p>`+(sl.length?groups.map(([n,a,z])=>{const g=sl.filter(s=>s.t>=a&&s.t<z);return g.length?`<div class="gl2"><span>${n}</span><span>${g.length} ${plural(g.length,'окно','окна','окон')}</span></div><div class="slots">${g.map(s=>`<button class="slot${b.start===s.t?' on':''}" data-a="bk-time" data-v="${s.t}|${s.w}"><b>${hm(s.t)}</b><small>до ${s.w>=240?'4+ ч':durTxt(s.w)}</small></button>`).join('')}</div>`:''}).join(''):'<div class="empty mt"><b>Свободных окон нет</b><small>Выберите другой день</small></div>')}
+if(st===3)h=T('Когда?','Точки под датой — сколько свободных окон. Серые дни заняты.')+bkCal(b);
+if(st===4){const need=b.svc?needOf(b):30,sl=slots(b.loc,b.box,b.date,need,b.editing),L=loc(b.loc);const groups=[['Ночь',0,360],['Утро',360,720],['День',720,1020],['Вечер',1020,1440]];h=T(dayName(b.date)+', '+dLong(b.date),b.svc?'Окна, в которые помещается заказ на '+durTxt(need)+'.':'Только свободные окна бокса. Под временем — сколько свободно подряд.')+(sl.length?groups.map(([n,a,z])=>{const g=sl.filter(s=>s.t>=a&&s.t<z);return g.length?`<div class="gl2"><span>${n}</span><span>${g.length} ${plural(g.length,'окно','окна','окон')}</span></div><div class="slots">${g.map(s=>`<button class="slot${b.start===s.t?' on':''}" data-a="bk-time" data-v="${s.t}|${s.w}"><b>${hm(s.t)}</b><small>до ${s.w>=240?'4+ ч':durTxt(s.w)}</small></button>`).join('')}</div>`:''}).join(''):'<div class="empty mt"><b>Свободных окон нет</b><small>Выберите другой день</small></div>')}
 if(st===5||st===6){const car=carById(b.car),k=kOf(car),box=boxOf(b.box),base=st===5;const list=SERVICES.filter(s=>(base?s.cat==='base':s.cat==='extra')&&!s.off);const c=calc(b);h=T(base?'Основная услуга':'Дополнительный уход',`Цены для кузова «${esc(car.body)}». Свободное окно: ${durTxt(b.win)}.`)+`<div class="grp${base?'':' xt'}">${list.map(s=>{const on=base?b.svc===s.id:b.extras.includes(s.id);let why='';if(!boxOk(box,s))why='Недоступно в боксе «'+box.t+'»';else if(!on){const extra=base?(c.dur-(svc(b.svc)?svc(b.svc).d:0)+s.d):c.dur+s.d;if(extra>b.win)why='Не помещается в окно до '+hm(b.start+b.win)}return`<button class="opt${on?' on':''}${why?' dis':''}" data-a="${base?'bk-svc':'bk-ex'}" data-v="${s.id}"${why?' aria-disabled="true"':''}><img class="thumb" src="${simg(s)}" alt=""><span class="b"><b>${s.name}</b><small class="m">${fmt(pr(s,k))} · ${durTxt(s.d)}</small><small>${s.desc}</small>${why?`<em>${why}</em>`:''}</span><span class="rad">${on?ic('check',14):''}</span></button>`}).join('')}</div>`}
 if(st===7){const c=calc(b),L=loc(b.loc),car=carById(b.car);const E=(n,k,v)=>b.editing&&n!==3&&n!==4?`<div class="kv"><span>${k}</span><b>${v}</b></div>`:`<button class="kv lk" data-a="bk-go" data-v="${n}"><span>${k}</span><b>${v}</b>${CH()}</button>`;h=T(b.editing?'Новое время':'Проверьте заказ',b.editing?'Услуги и оплата останутся прежними.':'Стоимость окончательная — без доплат на месте.')+`<div class="grp">${E(0,'Автомобиль',esc(car.brand+' '+car.model))}${E(1,'Автомойка',short(L.name))}${E(2,'Бокс',boxOf(b.box).n+' · '+boxOf(b.box).t)}${E(4,'Когда',dayName(b.date)+', '+dLong(b.date)+'<br>'+hm(b.start)+'–'+hm(b.start+c.dur))}</div>
 <p class="gh">Услуги</p><div class="grp">${c.items.map(x=>`<div class="kv"><span>${x.n}</span><b class="np">${fmt(x.p)}</b></div>`).join('')}${c.disc?`<div class="kv"><span>${c.disc.n} ${Math.round(c.disc.r*100)}%</span><b class="neg">−${fmt(c.dsum)}</b></div>`:''}${!b.editing&&c.maxPts?`<div class="kv col"><div class="kv-r"><span>Списать баллы</span><b class="neg">${c.pts?'−'+fmt(c.pts):'0 ₴'}</b></div><input type="range" class="rng" id="pts" min="0" max="${c.maxPts}" step="10" value="${c.pts}" data-in="bk.pts" data-live="1" aria-label="Списать баллы" style="--p:${c.pts/c.maxPts*100}%"><small>Доступно ${num(S.user.points)} · не больше 30% заказа</small></div>`:''}<div class="kv tot"><span>Итого · ${durTxt(c.dur)}</span><b>${fmt(c.total)}</b></div></div>${b.editing?'':`<p class="gf">После визита начислим +${c.earn} баллов.</p>`}`}
@@ -1860,12 +1979,13 @@ return`<div class="paying"><div class="ap" role="dialog" aria-label="${esc(S.pay
 /* ---------- booking detail ---------- */
 function bkd(){const b=S.bookings.find(x=>x.id===S.bkdId)||upcoming();if(!b)return hdr('Запись');const L=loc(b.loc),car=carById(b.car),active=['confirmed','work','ready'].includes(b.status);const order=['confirmed','work','ready','done'],ci=order.indexOf(b.status);
 return`${hdr(b.id,badge(b.status))}
-<div class="stp"><h1 class="t1 bt">${svcNames(b)}</h1><p class="lead">${dayName(b.date)}, ${dLong(b.date)} · ${hm(b.start)}–${hm(b.start+b.dur)}</p>${b.status==='cancelled'?`<div class="note-c">${ICO('x','red')}<span>Запись отменена${b.paid?'. Деньги вернутся на карту в течение 3 дней':''}</span></div>`:track(ci,['Подтверждено','В работе','Готово'])}</div>
-${active?`<div class="sec" style="margin-top:20px"><div class="qrc">${qr(b.id,172)}<small>Покажите код на въезде · ${b.id}</small></div></div>`:''}
+<div class="stp"><h1 class="t1 bt">${svcNames(b)}</h1><p class="lead">${dayName(b.date)}, ${dLong(b.date)} · ${hm(b.start)}–${hm(b.start+b.dur)}</p>${b.status==='cancelled'?`<div class="note-c">${ICO('x','red')}<span>Запись отменена${b.paid?'. Деньги вернутся на карту в течение 3 дней':''}</span></div>`:active?'':track(ci,['Подтверждено','В работе','Готово'])}</div>
+${active?`<div class="sec lv-sec">${liveCard(b)}</div>`:''}
+${b.status==='confirmed'||b.status==='ready'?`<div class="sec" style="margin-top:20px"><div class="qrc">${qr(b.id,172)}<small>${b.status==='ready'?'Покажите код при выдаче':'Покажите код на въезде'} · ${b.id}</small></div></div>`:''}
 <div class="sec"><div class="grp"><div class="kv"><span>Автомобиль</span><b>${esc(car.brand+' '+car.model)}<br><span class="plt">${esc(car.plate||'—')}</span></b></div><div class="kv"><span>Автомойка</span><b>${L.name}<br><small>${L.addr}</small></b></div><div class="kv"><span>Бокс</span><b>${boxOf(b.box).n} · ${boxOf(b.box).t}</b></div></div></div>
 <div class="sec"><div class="grp">${[b.svc,...b.extras].map(id=>`<div class="kv"><span>${svc(id).name}</span><b class="np">${fmt(pr(svc(id),kOf(car)))}</b></div>`).join('')}${b.pts?`<div class="kv"><span>Оплачено баллами</span><b class="neg">−${fmt(b.pts)}</b></div>`:''}<div class="kv tot"><span>${b.paid?'Оплачено · '+esc(b.method):'Оплата на месте'}</span><b>${fmt(b.total)}</b></div></div>${b.status==='done'?`<p class="gf">Начислено +${b.earn} баллов${b.review?' · ваша оценка '+b.review+' из 5':''}</p>`:''}</div>
 ${b.status==='done'&&!b.review?`<div class="sec"><div class="rate"><b>Оцените визит</b><small>За отзыв начислим 50 баллов</small><div class="rate-s">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-v="${b.id}|${n}" aria-label="${n} из 5">${ic('star',30)}</button>`).join('')}</div></div></div>`:''}
-<div class="sec"><div class="grp">${b.status==='confirmed'?`<button class="row act" data-a="resched" data-v="${b.id}">${ic('clock',22)}<span>Перенести</span></button>`:''}<button class="row act" data-a="rebook" data-v="${b.id}">${ic('repeat',22)}<span>Повторить запись</span></button>${active?`<button class="row act" data-a="adv" data-v="${b.id}">${ic('spark',22)}<span>Демо: перевести в «${ST[order[ci+1]]}»</span></button>`:''}${b.status==='confirmed'?`<button class="row act dst" data-a="sheet" data-v="cancel|${b.id}">${ic('x',22)}<span>Отменить запись</span></button>`:''}</div></div>`}
+<div class="sec"><div class="grp">${b.status==='confirmed'?`<button class="row act" data-a="resched" data-v="${b.id}">${ic('clock',22)}<span>Перенести</span></button>`:''}<button class="row act" data-a="rebook" data-v="${b.id}">${ic('repeat',22)}<span>Повторить запись</span></button>${b.status==='work'?`<button class="row act" data-a="lv-spd" data-v="${b.id}">${ic('clock',22)}<span>${b.spd>1?'Демо: обычная скорость':'Демо: ускорить мойку ×30'}</span></button>`:''}${active?`<button class="row act" data-a="adv" data-v="${b.id}">${ic('spark',22)}<span>Демо: перевести в «${ST[order[ci+1]]}»</span></button>`:''}${b.status==='confirmed'?`<button class="row act dst" data-a="sheet" data-v="cancel|${b.id}">${ic('x',22)}<span>Отменить запись</span></button>`:''}</div></div>`}
 
 /* ---------- loyalty ---------- */
 function passCard(){const u=S.user,tr=tierOf(u.spent),bk=!!S.passBack;return`<div class="pass-w" role="button" tabindex="0" data-a="flip" aria-label="${bk?'Показать лицевую сторону карты':'Показать QR-код карты'}"><div class="pass ${tcls(tr)}" data-k="pass" style="transform:rotateY(${bk?180:0}deg)"><div class="pfront">${GUI}<i class="ps-sh"></i><div class="ps-h"><span class="ps-logo">${INK(22)}Silverline</span><span class="ps-tier">${tr.n}</span></div><div class="ps-m"><small>Баллы</small><b class="pts">${num(u.points)}</b></div><div class="ps-r"><span><small>Участник</small><b>${esc(u.first+' '+u.last)}</b></span><span class="r"><small>Карта</small><b>${u.ref}</b></span></div></div><div class="pback"><i class="ps-sh"></i><span class="ps-q">${qr(u.ref,104)}</span><span class="ps-bi"><b>Покажите на ресепшене</b><small>Баллы начислятся сами. 1&nbsp;балл =&nbsp;1&nbsp;₴, действуют 12&nbsp;месяцев.</small><small class="mono">${u.ref}</small></span></div></div></div>`}
@@ -1883,7 +2003,6 @@ return`${rootNav('Бонусы')}<div class="lc"><div class="lc-track">${TIERS.m
 const NTC={book:'blue',pay:'green',bonus:'orange',remind:'indigo',offer:'pink',status:'teal'};
 function notif(){const un=S.notif.some(n=>n.unread);return`${hdr('Уведомления',un?GB('readall',null,'checks','Отметить все прочитанными'):'')}<div class="sec first"><div class="grp">${S.notif.map(n=>`<div class="row nt${n.unread?' un':''}">${ICO(NTI[n.t]||'bell',NTC[n.t]||'gray')}<span class="row-b"><span class="nt-h"><b>${esc(n.title)}</b><time>${esc(n.time)}</time></span><small>${esc(n.text)}</small></span></div>`).join('')}</div></div>
 <div class="sec"><p class="gh">Каналы</p><div class="grp">${[['push','Push-уведомления','Подтверждения, статус мойки, напоминания'],['app','В приложении','Лента уведомлений'],['email','Email','Чеки и подтверждения на '+S.user.email],['promo','Персональные предложения','Скидки и акции, не чаще раза в неделю']].map(([k,t,d])=>`<button class="row tg" data-a="chan" data-v="${k}" role="switch" aria-checked="${S.chan[k]}"><span class="row-b"><b>${t}</b><small>${esc(d)}</small></span><span class="sw2${S.chan[k]?' on':''}"></span></button>`).join('')}</div></div>`}
-function payments(){return`${hdr('Платежи и чеки')}<div class="sec first"><div class="grp">${S.pays.map(p=>{const b=S.bookings.find(x=>x.id===p.bk),rf=p.status==='Возврат';return`<button class="row" data-a="sheet" data-v="rcp|${p.id}">${ICO(rf?'repeat':'receipt',rf?'orange':'gray')}<span class="row-b"><b>${b?svc(b.svc).name:p.id}</b>${b&&svcEx(b)?`<small class="l1">${svcEx(b)}</small>`:''}<small>${dLong(p.date)} · <span class="nw">${esc(p.method)}</span></small></span><span class="hr-p"><b${rf?' class="pos"':''}>${rf?'+':''}${fmt(p.amount)}</b><small class="mut">${p.status}</small></span>${CH()}</button>`}).join('')}</div></div>`}
 function profile(){const u=S.user,un=S.notif.filter(n=>n.unread).length;return`${rootNav('Профиль')}<div class="sec first"><div class="grp"><div class="row me">${avatar(60)}<span class="row-b"><b>${esc(u.first+' '+u.last)}</b><small>${esc(u.phone)}<br>${esc(u.email)}</small></span></div></div></div>
 <div class="sec"><div class="grp">${[['car','blue','Мои автомобили','tab','garage',S.cars.length],['receipt','green','Платежи и чеки','go','payments',''],['bell','red','Уведомления','go','notif',un||''],['heart','pink','Избранные автомойки','go','locations',S.fav.length],['spark','purple','Каталог услуг','go','services',''],['doc','gray','Документы','docs','','необязательно']].map(([i,c,t,a,v,s])=>`<button class="row" data-a="${a}"${v?` data-v="${v}"`:''}>${ICO(i,c)}<span class="row-b"><b>${t}</b></span><span class="row-v">${s}</span>${CH()}</button>`).join('')}</div></div>
 <div class="sec"><p class="gh">Демонстрация</p><div class="grp"><button class="row" data-a="mode" data-v="admin">${ICO('chart','indigo')}<span class="row-b"><b>Админ-панель</b></span>${CH()}</button><button class="row" data-a="mode" data-v="design">${ICO('palette','orange')}<span class="row-b"><b>Дизайн-система</b></span>${CH()}</button></div></div>
@@ -1942,17 +2061,17 @@ history:['История посещений','Фильтр по автомоби
 book0:['Запись · шаг 1','Автомобиль',['От машины зависят цены и доступные услуги.']],
 book1:['Запись · шаг 2','Автомойка',['Сортировка по расстоянию и поиск.','В каждой строке видно, сколько боксов свободно сейчас.']],
 book2:['Запись · шаг 3','Схема боксов',['Бокс показан полосой въезда: на занятой стоит машина, свободная отмечена стрелками.','Типы: экспресс, стандарт, детейлинг. От типа зависят доступные услуги.']],
-book3:['Запись · шаг 4','Календарь',['Две недели вперёд, под каждой датой — загрузка бокса.','Дни без свободных окон недоступны.']],
+book3:['Запись · шаг 4','Календарь',['Две недели вперёд полными неделями. Точки под датой — сколько свободного времени: три — много, одна — мало.','Выбранный день раскрывается полосой: где бокс свободен, первое и самое длинное окно.','В шапке всей записи — машина, мойка и бокс, как в Yandex Go.']],
 book4:['Запись · шаг 5','Только реально свободное время',['Слоты считаются по занятым интервалам бокса и графику работы.','Под временем — сколько свободно подряд. Услуги, которые не помещаются, дальше отключаются сами.']],
 book5:['Запись · шаг 6','Основная услуга',['Цена для кузова клиента и длительность.','Недоступные в боксе или не помещающиеся в окно услуги видны, но отключены с причиной.']],
 book6:['Запись · шаг 7','Дополнительный уход',['Несколько услуг сразу; сумма и длительность пересчитываются в нижней панели.']],
 book7:['Запись · шаг 8','Прозрачная цена до оплаты',['Любую строку можно изменить нажатием.','Скидка уровня и списание баллов ползунком, до 30%.']],
 book8:['Запись · шаг 9','Оплата',['Сумма крупно, способы списком: Apple Pay, Google Pay, сохранённая карта или на месте.','Шторка оплаты как в iOS: двойное нажатие, обработка, готово. Платёж имитируется.']],
 book9:['Запись · шаг 10','Подтверждение',['QR-код для въезда, кнопки Wallet и календаря.','Push-уведомление и чек в истории платежей.']],
-bkd:['Запись','Статус, QR, перенос и отмена',['Шкала статусов: подтверждено, в работе, готово, завершено.','«Демо: перевести…» показывает push о смене статуса и начисление баллов.','Отзыв после визита: +50 баллов.']],
+bkd:['Запись','Живой статус, QR, перенос и отмена',['До визита — обратный отсчёт. В работе — точечный круг и таймер: сколько осталось, какой этап идёт, что уже готово.','Этапы собираются из заказа: мойка, воск, салон, стёкла.','«Демо: перевести…» меняет статус с push; «ускорить ×30» прокручивает мойку за пару минут.']],
 loyalty:['Программа лояльности','Карта в стиле Wallet',['Все уровни — карусель карт: текущая в центре, точки переключают уровни и их привилегии.','Баланс, процент с визита и сколько осталось до следующего уровня.','Карта добавляется в Wallet и переворачивается к QR для кассы; ниже — как получить баллы, код для друга и история.']],
 notif:['Уведомления','Лента и каналы',['Подтверждения, напоминания, статусы, оплата, бонусы, предложения.','Push, email и уведомления в приложении включаются отдельно.']],
-payments:['Платежи и чеки','Электронные чеки',['Каждый платёж открывается как чек, возвраты отмечены отдельно.']],
+payments:['Платежи и чеки','По месяцам, как в Apple Pay',['Сверху — сколько потрачено за год и траты за полгода по месяцам.','Ниже платежи сгруппированы по месяцам с суммой; каждый открывается как чек, возвраты отмечены.']],
 profile:['Профиль','Как «Настройки» в iOS',['Данные, машины, платежи, уведомления, избранные мойки.','Отсюда же открываются админ-панель и дизайн-система.']],
 locations:['Автомойки','Карта и список',['Карта с точками сети, поиск и фильтры: рядом, избранные, открыто сейчас.','В каждой строке видно, сколько боксов свободно сейчас.']],
 location:['Автомойка','Фото, параметры, отзывы, цены',['Под фото — строка параметров, как у Tesla: рейтинг, боксы, время закрытия.','Отзывы карточками: оценка, текст, автор.','Цены сразу для автомобиля клиента.']],
@@ -1963,6 +2082,82 @@ function screen(){switch(S.screen){case'welcome':return welcome();case'onboard':
 function phone(){const s=S.screen,showTabs=!['welcome','onboard','book','car'].includes(s),t=TABOF[s]||'home',bleed=['welcome','car','location'].includes(s),n=new Date(),ti=Math.max(0,TABS.findIndex(x=>x[0]===t));
 return`<div class="phone"><i class="pbtn" aria-hidden="true"></i><div class="scr${bleed?' bleed':''}"><div class="sb"><span>${pad(n.getHours())}:${pad(n.getMinutes())}</span><i class="isl"></i><span class="sbi">${SBI}</span></div><div class="view" id="view"><div class="vin">${screen()}</div></div>${s==='book'?bbar():s==='car'?cbar():''}${showTabs?`<nav class="tabs" aria-label="Разделы"><i class="tab-pill" data-k="tabs" style="--i:${ti}"></i>${TABS.map(([k,l,i])=>`<button class="tab${t===k?' on':''}" data-a="tab" data-v="${k}"${t===k?' aria-current="page"':''}>${ic(t===k?i+'F':i,26)}<span>${l}</span></button>`).join('')}</nav>`:''}${S.sheet?sheet():''}${S.toast?banner():''}${S.paying?payingUI():''}<i class="hi" aria-hidden="true"></i>${showTabs?`<button class="demo-fab" data-a="sheet" data-v="demo" aria-label="Меню демонстрации">${ic('layers',22)}</button>`:''}</div></div>`}
 function stage(){const m=S.mode;const sw=`<div class="mswitch">${MODES.map(([k,t])=>`<button class="chip${m===k?' on':''}" data-a="mode" data-v="${k}">${t}</button>`).join('')}</div>`;return`<div class="stage ${m}">${rail()}${m==='app'?`<div class="center">${phone()}</div>${notes()}`:`<div class="wide" id="wide">${sw}${m==='admin'?admin():ds()}</div>`}</div>`}
+
+/* ---------- live wash: stages, timer, dot ring (Expiratory) ---------- */
+const STG={ext:[['Предмойка','drop',.2],['Активная пена','spray',.2],['Ручная мойка','drop',.4],['Сушка','spark',.2]],
+int:[['Пылесос салона','seat',.4],['Панели и пластик','seat',.25],['Стёкла изнутри','glass',.15],['Коврики','seat',.2]],
+cmp:[['Предмойка и пена','spray',.2],['Ручная мойка','drop',.3],['Сушка','spark',.12],['Салон','seat',.3],['Стёкла','glass',.08]],
+und:[['Колёсные арки','under',.4],['Днище','under',.6]],
+trk:[['Багажник','trunk',1]]};
+function stagesOf(b){const base=svc(b.svc),out=(STG[b.svc]||[[base.name,base.ic,1]]).map(([n,i,f])=>({n,i,d:Math.max(3,Math.round(base.d*f))}));
+const dz=out.findIndex(s=>s.n==='Сушка');b.extras.forEach(id=>{const s=svc(id),x={n:s.name,i:s.ic,d:s.d};if(dz>=0&&['rim','tir','lwx'].includes(id))out.splice(out.findIndex(s=>s.n==='Сушка'),0,x);else out.push(x)});
+const tot=out.reduce((a,s)=>a+s.d,0);let acc=0;out.forEach(s=>{s.a=acc/tot;acc+=s.d;s.z=acc/tot});return out}
+/* progress of a wash in work: starts a third of the way in; the demo can speed it up */
+function wprog(b){if(b.status==='ready'||b.status==='done')return 1;if(b.status!=='work')return 0;
+if(b.wt0==null){b.wt0=Date.now();b.wp0=.34;b.spd=b.spd||1}
+return Math.min(1,b.wp0+(Date.now()-b.wt0)/6e4*b.spd/b.dur)}
+const clk=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+pad(m):m)+':'+pad(x)};
+const tillVisit=b=>(dparse(b.date).getTime()+b.start*6e4-Date.now())/1e3;
+function lvState(b){const st=stagesOf(b),w=b.status,p=wprog(b);const si=w==='work'?Math.max(0,st.findIndex(s=>p<s.z)):w==='confirmed'?-1:st.length;
+const rem=(1-p)*b.dur;return{st,w,p,si,rem}}
+const LVR=(()=>{let o='';for(const [r,d] of [[74,1.45],[83,1.8],[92,2.15]]){const n=Math.round(2*Math.PI*r/8.6);for(let j=0;j<n;j++){const a=j/n,x=100+r*Math.sin(a*2*Math.PI),y=100-r*Math.cos(a*2*Math.PI);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${d}" data-f="${a.toFixed(4)}" style="--d:${((1-a)*2.4).toFixed(2)}s"/>`}}return o})();
+function lvCenter(b,s){const bx=boxOf(b.box);
+if(s.w==='confirmed'){const t=tillVisit(b);return`<small>до визита</small><b class="lv-t${t>=36e3?' md':''}${t>=36e4?' sm':''}" data-k="lv-t">${t>=36e4?Math.round(t/864e2)+' дн':clk(t)}</b><small>${dayName(b.date)} в ${hm(b.start)}</small>`}
+if(s.w==='work')return`<small>осталось</small><b class="lv-t${s.rem>=60?' md':''}" data-k="lv-t">${clk(s.rem*60)}</b><small>из ${durTxt(b.dur)}</small>`;
+return`<span class="lv-ok">${ic('check',22)}</span><b class="lv-t sm">Готово</b><small>забирайте в ${bx.n.toLowerCase()}</small>`}
+function liveCard(b){const s=lvState(b),L=loc(b.loc),cur=s.st[s.si];const p=s.w==='work'?s.p:s.w==='confirmed'?0:1;
+const mid=s.w==='work'?`${ic(cur.i,18)}<em>${cur.n}</em><small>этап ${s.si+1} из ${s.st.length}</small>`:s.w==='confirmed'?`${ic('pin',18)}<em>${short(L.name)}, ${boxOf(b.box).n.toLowerCase()}</em><small>приезжайте за 5 минут</small>`:`${ic('check',18)}<em>Все этапы пройдены</em><small>мастер проверил результат</small>`;
+const rows=s.st.map((x,i)=>{const c=i<s.si?'ok':i===s.si?'cur':'';const r=c==='ok'?'готово':c==='cur'?`<span data-k="lv-left">ещё ${durTxt(Math.max(1,Math.ceil((x.z-s.p)*b.dur)))}</span>`:durTxt(x.d);
+return`<div class="lv-s ${c}"><span class="lv-n">${c==='ok'?ic('check',13):i+1}</span><b>${x.n}</b><small>${r}</small></div>`}).join('');
+return`<div class="lv ${s.w==='confirmed'?'wait':s.w}" data-bk="${b.id}" data-si="${s.si}" style="--p:${p}">
+<div class="lv-dial"><svg class="lv-ring" viewBox="0 0 200 200" aria-hidden="true">${LVR}</svg><div class="lv-c" role="timer" aria-live="off">${lvCenter(b,s)}</div></div>
+<div class="lv-p"><div class="lv-ph"><span><b>${hm(b.start)}</b><small>начало</small></span><span class="lv-st">${mid}</span><span><b>${hm(b.start+b.dur)}</b><small>по плану</small></span></div>
+<div class="lv-tr" aria-hidden="true"><i class="lv-fill"></i>${s.st.slice(0,-1).map(x=>`<i class="lv-m${x.z<=p?' ok':''}" style="left:${(x.z*100).toFixed(2)}%"></i>`).join('')}<span class="lv-k"></span><span class="lv-e"></span></div></div>
+<div class="lv-sl">${rows}</div></div>`}
+function lvDots(el,p){el.querySelectorAll('.lv-ring circle').forEach(c=>{const f=+c.dataset.f<p;if(c.classList.contains('f')!==f)c.classList.toggle('f',f)})}
+function lvUpd(el,b){const s=lvState(b);if(String(s.si)!==el.dataset.si){el.outerHTML=liveCard(b);const n=document.querySelector('.lv[data-bk]');if(n)lvDots(n,s.w==='work'?s.p:s.w==='confirmed'?0:1);return}
+const t=el.querySelector('[data-k="lv-t"]');
+if(s.w==='confirmed'){const v=tillVisit(b);if(t)t.textContent=v>=36e4?Math.round(v/864e2)+' дн':clk(v);return}
+if(s.w!=='work')return;
+if(t)t.textContent=clk(s.rem*60);
+const lf=el.querySelector('[data-k="lv-left"]'),cur=s.st[s.si];if(lf&&cur)lf.textContent='ещё '+durTxt(Math.max(1,Math.ceil((cur.z-s.p)*b.dur)));
+el.style.setProperty('--p',s.p);lvDots(el,s.p)}
+function lvTick(){const el=document.querySelector('.lv[data-bk]');if(!el)return;const b=S.bookings.find(x=>x.id===el.dataset.bk);if(!b)return;
+if(b.status==='work'&&wprog(b)>=1){if(S.sheet||document.querySelector('input:focus'))return;setStatus(b,'ready');return render()}lvUpd(el,b)}
+setInterval(lvTick,1000);
+/* after each render the dial needs its dots filled */
+const lvAfter=()=>{const el=document.querySelector('.lv[data-bk]');if(!el)return;const b=S.bookings.find(x=>x.id===el.dataset.bk);if(!b)return;const s=lvState(b);lvDots(el,s.w==='work'?s.p:s.w==='confirmed'?0:1)};
+new MutationObserver(()=>{const el=document.querySelector('.lv[data-bk]:not([data-dots])');if(el){el.dataset.dots='1';lvAfter()}}).observe(document.getElementById('root'),{childList:true,subtree:true});
+
+/* ---------- booking: calendar with the day's free time ---------- */
+function bkCal(b){const need=b.svc?needOf(b):30,L=loc(b.loc);const days=[...Array(14)].map((_,i)=>dkey(addDays(today,i)));const av={};days.forEach(k=>av[k]=slots(b.loc,b.box,k,need,b.editing));
+const first=dparse(days[0]),lastD=dparse(days[13]);const g0=addDays(first,-((first.getDay()+6)%7)),g1=addDays(lastD,6-((lastD.getDay()+6)%7));const cells=[];for(let d=g0;d<=g1;d=addDays(d,1))cells.push(dkey(d));
+const ttl=MONN[first.getMonth()]+(lastD.getMonth()!==first.getMonth()?' – '+MONN[lastD.getMonth()]:'');
+const dot=lv=>`<span class="av l${lv}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const grid=cells.map(k=>{const d=dparse(k),inr=k in av;if(!inr)return`<span class="day out" aria-hidden="true"><b>${d.getDate()}</b></span>`;
+const n=av[k].length,h24=L.close===1440,o=h24?420:L.open,c=h24?1380:L.close,occ=busyAll(b.loc,b.box,k,b.editing).reduce((a,x)=>a+Math.max(0,Math.min(x.e,c)-Math.max(x.s,o)),0)/(c-o),lv=!n?0:occ>.6||n<=3?1:occ>.35?2:3;const mo=d.getDate()===1&&k!==days[0]?`<em class="mo">${MON[d.getMonth()].slice(0,3)}</em>`:'';
+return`<button class="day${b.date===k?' on':''}${k===TK?' today':''}" data-a="bk-date" data-v="${k}"${n?'':' disabled'} aria-pressed="${b.date===k}" aria-label="${dayName(k)}, ${dLong(k)}: ${n?n+' '+plural(n,'свободное окно','свободных окна','свободных окон'):'нет свободных окон'}">${mo}<b>${d.getDate()}</b>${dot(lv)}</button>`}).join('');
+let sum;if(b.date&&av[b.date]){const k=b.date,sl=av[k],bs=busyAll(b.loc,b.box,k,b.editing).slice().sort((x,y)=>x.s-y.s);const h24=L.close===1440,o=h24?0:L.open,c=h24?1440:L.close,st0=k===TK?Math.max(o,Math.min(c,nowMin())):o;
+const fr=[];let t=st0;for(const x of bs){if(x.e<=t)continue;if(x.s>t)fr.push([t,Math.min(x.s,c)]);t=Math.max(t,x.e);if(t>=c)break}if(t<c)fr.push([t,c]);
+const P=m=>((m-o)/(c-o)*100).toFixed(2)+'%';const mx=sl.length?sl.reduce((a,s)=>s.w>a.w?s:a):null;const mid=o+Math.round((c-o)/2/60)*60;
+sum=`<div class="dsum"><div class="dsum-h"><b>${dayName(k)}, ${dLong(k)}</b><span>${sl.length} ${plural(sl.length,'окно','окна','окон')}</span></div>
+<div class="tl" aria-hidden="true">${k===TK&&st0>o?`<i class="tl-past" style="width:${P(st0)}"></i>`:''}${fr.filter(([a,z])=>z-a>=15).map(([a,z])=>`<i class="tl-f" style="left:${P(a)};width:calc(${P(z)} - ${P(a)})"></i>`).join('')}</div>
+<div class="tl-x" aria-hidden="true"><span>${hm(o)}</span><span>${hm(mid)}</span><span>${hm(c%1440)}</span></div>
+<p>${mx?`Первое окно в ${hm(sl[0].t)}, самое длинное — ${mx.w>=240?'4+ ч':durTxt(mx.w)} с ${hm(mx.t)}`:'Свободных окон нет'}</p>
+<div class="tl-lg" aria-hidden="true"><span><i class="f"></i>свободно</span><span><i></i>занято</span></div></div>`}
+else sum=`<div class="dsum em">${ic('cal',20)}<span>Выберите день — покажем, когда бокс свободен</span></div>`;
+return`<div class="cal"><div class="cal-m"><span>${ttl} <i>${first.getFullYear()}</i></span><span class="cal-lg">${dot(3)}много окон${dot(1)}мало</span></div><div class="cal-w">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="days">${grid}</div></div>${sum}`}
+
+/* ---------- payments grouped by month (Apple Pay) ---------- */
+function payments(){const P=S.pays,yr=today.getFullYear(),net=p=>p.status==='Возврат'?-p.amount:p.amount,mk=d=>d.getFullYear()*12+d.getMonth();
+const groups=[];P.forEach(p=>{const d=dparse(p.date),k=mk(d);let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,y:d.getFullYear(),m:d.getMonth(),list:[]});g.list.push(p)});groups.sort((a,b)=>b.k-a.k);
+const yp=P.filter(p=>dparse(p.date).getFullYear()===yr),ytot=yp.reduce((a,p)=>a+net(p),0),cnt=yp.filter(p=>p.status!=='Возврат').length;
+const cm=mk(today),bars=[...Array(6)].map((_,i)=>{const k=cm-5+i;return{k,s:Math.max(0,P.filter(p=>mk(dparse(p.date))===k).reduce((a,p)=>a+net(p),0))}}),top=Math.max(1,...bars.map(x=>x.s));
+const MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const row=p=>{const b=S.bookings.find(x=>x.id===p.bk),rf=p.status==='Возврат',s=b?svc(b.svc):null;return`<button class="row" data-a="sheet" data-v="rcp|${p.id}"><span class="pth">${s?`<img src="${simg(s)}" alt="">`:ic('receipt',20)}${rf?`<i>${ic('repeat',12)}</i>`:''}</span><span class="row-b"><b>${s?s.name:p.id}</b>${b&&svcEx(b)?`<small class="l1">${svcEx(b)}</small>`:''}<small>${dLong(p.date)} · <span class="nw">${esc(p.method)}</span></small></span><span class="hr-p"><b${rf?' class="pos"':''}>${rf?'+':''}${fmt(p.amount)}</b>${rf?'<small class="mut">возврат</small>':''}</span>${CH()}</button>`};
+return`${hdr('Платежи и чеки')}<div class="sec first"><div class="psum"><div class="psum-h"><small>Потрачено в ${yr}</small><b>${fmt(ytot)}</b><span>${cnt} ${plural(cnt,'оплата','оплаты','оплат')} · чеки приходят на почту</span></div>
+<div class="pch" role="img" aria-label="Траты за полгода по месяцам">${bars.map(x=>`<span class="${x.k===cm?'cur':''}"><em>${x.s?String(Math.round(x.s/100)/10).replace('.',',')+'к':''}</em><i style="height:${x.s?Math.max(8,x.s/top*100):3}%"></i><small>${MS[x.k%12]}</small></span>`).join('')}</div></div></div>
+${groups.length?groups.map(g=>{const t=g.list.reduce((a,p)=>a+net(p),0);return`<div class="sec pm-g"><div class="gl2 mh"><span>${MONN[g.m]}${g.y!==yr?' '+g.y:''}</span><span>${fmt(t)}</span></div><div class="grp">${g.list.map(row).join('')}</div></div>`}).join(''):'<div class="sec"><div class="empty"><b>Платежей пока нет</b><small>Здесь появятся чеки после первой записи</small></div></div>'}`}
 
 function newCar(){return{brand:'',model:'',year:'',color:'Графит',hex:'#3b4047',plate:'',body:'Седан',photo:null}}
 function lastWash(c){const b=doneList().find(x=>x.car===c.id);if(!b)return'Ещё не было визитов';const d=Math.round((today-dparse(b.date))/864e5);if(d<=0)return'Помыта сегодня';return'Последняя мойка '+d+' '+plural(d,'день','дня','дней')+' назад'}
@@ -2084,6 +2279,7 @@ case'bkd':return nav('bkd',{bkdId:v});
 case'bkd-new':S.bk=null;S.stack=[{screen:'home'}];S.screen='bkd';S.bkdId=v;return render();
 case'flip':S.passBack=!S.passBack;return render();
 case'lc':{const t=document.querySelector('.lc-track'),it=t&&t.children[+v];if(it)t.scrollTo({left:it.offsetLeft-(t.clientWidth-it.offsetWidth)/2,behavior:RM.matches?'auto':'smooth'});return}
+case'lv-spd':{const o=S.bookings.find(x=>x.id===v);if(!o)return;o.wp0=wprog(o);o.wt0=Date.now();o.spd=o.spd>1?1:30;toast(o.spd>1?'Мойка ускорена ×30':'Обычная скорость',o.spd>1?'Этапы пойдут на глазах':'Таймер идёт в реальном времени');return render()}
 case'pm-new':toast('Новая карта','В демо оплата идёт с сохранённой Visa •••• 4242');return render();
 case'wallet-card':if(S.walletAdded){toast('Карта уже в Wallet','Рядом с Silverline она появится на экране блокировки');return render()}S.sheet='pass';return render();
 case'pass-add':S.walletAdded=true;S.sheet=null;toast('Карта добавлена в Wallet','Silverline '+tierOf(S.user.spent).n+' · баллы обновятся после визита');return render();
