@@ -2749,6 +2749,718 @@ button.row-b{text-align:left}
  .ws-loc .ws-mp .mp{aspect-ratio:1.9!important}
  .ws-mp .mp text{font-size:16px}
 }
+
+/* ===== the landing v2 (#landing): the reference's structure, the app's light tokens — Inter, black actions, grey #f2f2f4 fields ===== */
+.lp{--m:clamp(16px,4vw,48px);--nh:80px;--max:1200px;--pw:clamp(232px,21vw,312px);color:var(--l1);background:#fff;font:400 16px/1.5 var(--sf);letter-spacing:-.011em;overflow-x:clip}
+.lp h1,.lp h2,.lp h3{font-weight:500;text-wrap:balance}
+.lp h2{font-size:clamp(34px,3.9vw,56px);line-height:1.02;letter-spacing:-.045em}
+.lp h3{font-size:clamp(22px,1.9vw,28px);line-height:1.12;letter-spacing:-.032em}
+.lp p{color:var(--l2);text-wrap:pretty}
+.lp :focus-visible{outline:2px solid #000;outline-offset:3px}
+.lp section{scroll-margin-top:var(--nh)}
+.lp img{user-select:none}
+
+/* buttons: black capsule, a hairline ghost */
+.lp-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;background:#000;color:#fff;font:500 16px/1 var(--sf);letter-spacing:-.012em;white-space:nowrap;transition:transform .3s var(--eo),background-color .2s,box-shadow .2s}
+.lp-b:hover{background:#2c2c2e}
+.lp-b:active{transform:scale(.97)}
+.lp-b.ghost{background:transparent;color:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.lp-b.ghost:hover{background:rgba(0,0,0,.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.lp-b.sm{height:40px;padding:0 18px;font-size:15px}
+.lp-pl{width:12px;height:12px;fill:currentColor}
+.lp-ar{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lp-ba{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* the bar: logo, a pill in the middle, the language */
+/* the bar is one floating capsule (Artur, 9 Dec 2026, after the appzen bar, fully rounded): logo left, links and the button right */
+.lp-nav{position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(640px,calc(100% - 24px));height:58px;padding:0 8px 0 16px;border-radius:999px;background:rgba(242,242,244,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);transition:background-color .3s,box-shadow .3s}
+.lp-nav.up{background:rgba(255,255,255,.84);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),0 10px 30px -12px rgba(0,0,0,.18)}
+.lp-logo{display:inline-flex;align-items:center;gap:9px;color:#000;text-decoration:none;font:600 18px/1 var(--sf);letter-spacing:-.03em}
+.lp-logo .brand-m,.lp-logo svg{flex:none}
+.lp-pill{display:flex;align-items:center;gap:2px}
+.lp-pill a{display:grid;place-items:center;height:42px;padding:0 14px;border-radius:999px;color:var(--l2);text-decoration:none;font:500 14px/1 var(--sf);letter-spacing:-.01em;transition:color .2s,background-color .2s}
+.lp-pill a:hover{color:#000;background:rgba(255,255,255,.9)}
+.lp-pill-b{height:42px;margin-left:6px;padding:0 18px;border-radius:999px;background:#000;color:#fff;font:500 14px/1 var(--sf);letter-spacing:-.01em;transition:background-color .2s}
+.lp-pill-b:hover{background:#2c2c2e}
+
+/* an iPhone around a screen of the app, in Silver (Artur, 9 Dec 2026, picked from four): polished steel band with bright
+   rolled edges, a dark lip, antenna lines, black bezel, a touch of glass glare, side buttons and a Dynamic Island */
+.lp-ph{--w:var(--pw);position:relative;width:var(--w);flex:none;padding:calc(var(--w)*.015);border-radius:calc(var(--w)*.19);background:linear-gradient(90deg,#8e9196 0%,#fff 2.2%,#c4c7cc 5%,#e9ebee 22%,#d6d8dc 50%,#e9ebee 78%,#c4c7cc 95%,#fff 97.8%,#8e9196 100%);box-shadow:0 60px 90px -40px rgba(0,0,0,.38),0 30px 40px -30px rgba(0,0,0,.25)}
+.lp-ph::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 calc(var(--w)*.004) 0 #fff,inset 0 calc(var(--w)*-.004) 0 rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.3)}
+.lp-ph::after{content:"";position:absolute;inset:calc(var(--w)*.007);border-radius:calc(var(--w)*.184);pointer-events:none;box-shadow:inset 0 0 0 calc(var(--w)*.0035) rgba(60,62,66,.45)}
+.lp-phs{position:relative;z-index:1;padding:calc(var(--w)*.029);border-radius:calc(var(--w)*.176);background:#000;box-shadow:inset 0 0 0 calc(var(--w)*.003) #1d1d1f}
+.lp-phi{position:relative;display:block;border-radius:calc(var(--w)*.148);overflow:hidden}
+.lp-phi::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%)}
+.lp-ph img{display:block;width:100%;height:auto}
+/* the island: the camera is barely there, as on a real phone — a small dark lens, a faint ring, one tiny cold glint */
+.lp-isl{position:absolute;z-index:1;left:32.6%;width:34.8%;top:1.15%;height:4.7%;border-radius:999px;background:#000}
+.lp-isl::after{content:"";position:absolute;right:8.5%;top:50%;height:36%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 38% 36%,rgba(140,150,200,.55) 0 7%,transparent 12%),radial-gradient(circle,#0b0c10 0 52%,#16171c 60%,#0a0a0c 74%);box-shadow:0 0 0 .5px rgba(255,255,255,.04)}
+.lp-pbt{position:absolute;width:calc(var(--w)*.013);border-radius:calc(var(--w)*.007);background:linear-gradient(90deg,#9ea1a6,#fff 45%,#b8bbc0);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.35)}
+.lp-pbt.a,.lp-pbt.v1,.lp-pbt.v2{left:calc(var(--w)*-.01)}.lp-pbt.pw{right:calc(var(--w)*-.01)}
+.lp-pbt.a{top:17%;height:5.5%}.lp-pbt.v1{top:26%;height:9.5%}.lp-pbt.v2{top:37.5%;height:9.5%}.lp-pbt.pw{top:29%;height:14.5%}
+.lp-ant{position:absolute;z-index:2;background:#c9ccd0;opacity:.9}
+.lp-ant.t1,.lp-ant.t2{top:0;width:calc(var(--w)*.012);height:calc(var(--w)*.015)}.lp-ant.t1{left:22%}.lp-ant.t2{right:22%}
+.lp-ant.l1,.lp-ant.r1{height:calc(var(--w)*.012);width:calc(var(--w)*.015)}.lp-ant.l1{left:0;top:12%}.lp-ant.r1{right:0;bottom:12%}
+
+/* 1: the hero (Artur, 9 Dec 2026, after appzen.framer.website): status pill, a two-line headline (the second line greys out)
+   and a tall iPhone; its lower part sits under a progressive blur that thickens downwards and melts into white, and on that
+   blur stand the app icon, the title, a line and the buttons. Nothing is pinned: scrolling simply carries the blur up the phone */
+.lp-hero2{--hw:min(564px,calc((100vw - 128px)/2.32));position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:calc(var(--nh) + clamp(24px,5vh,60px)) var(--m) 0;background:radial-gradient(60% 520px at 50% 0,#ededf0,#fff)}
+.lp-htop{display:grid;justify-items:center;gap:clamp(16px,2.6vh,26px);text-align:center}
+.lp-rate{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 14px 0 4px;border-radius:999px;background:rgba(242,242,244,.9);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);font:400 13px/1 var(--sf);color:var(--l2)}
+.lp-rate b{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:#000;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lp-rate b{gap:4px;padding:0 9px 0 10px;font-variant-numeric:tabular-nums}
+.lp-rate b svg{width:13px;height:13px;fill:#ffb800;margin-top:-1px}
+.lp-rate strong{margin-right:-3px;color:#000;font-weight:500}
+.lp-hh{font-size:clamp(54px,8.4vw,144px);line-height:.96;letter-spacing:-.058em}
+.lp-hh .g,.lp-hr h2 .g{color:var(--l3)}
+.lp-hp{margin-top:clamp(32px,6vh,64px);will-change:transform}
+.lp-hp{display:flex;align-items:flex-start;justify-content:center;width:100%;min-width:0}
+.lp-hp .lp-ph{--w:var(--hw)}
+.lp-hp>.lp-ph{position:relative;z-index:2}
+/* three phones (Artur, 9 Dec 2026): the home screen big in the middle, booking time on the left and the QR on the right,
+   smaller, set lower and tucked a little behind it */
+.lp-hside{position:relative;z-index:1;flex:none;margin-top:calc(var(--hw)*.2)}
+.lp-hside .lp-ph{--w:calc(var(--hw)*.74)}
+.lp-hside.l{margin-right:calc(var(--hw)*-.08)}.lp-hside.r{margin-left:calc(var(--hw)*-.08)}
+/* the blur rises over the phone's lower part: six backdrop layers, each stronger and starting lower, then a fade to white */
+.lp-hr{position:relative;z-index:2;display:grid;align-content:center;width:calc(100% + 2*var(--m));margin-inline:calc(-1*var(--m));min-height:100vh;min-height:100svh;margin-top:calc(var(--hw)*-1.02);padding:calc(var(--nh) + 20px) 0 40px}
+.lp-pb{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.4) 22%,rgba(255,255,255,.86) 42%,#fff 60%)}
+.lp-pb i{position:absolute;inset:0}
+.lp-pb i:nth-child(1){-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);-webkit-mask:linear-gradient(transparent 0,#000 8%);mask:linear-gradient(transparent 0,#000 8%)}
+.lp-pb i:nth-child(2){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask:linear-gradient(transparent 6%,#000 16%);mask:linear-gradient(transparent 6%,#000 16%)}
+.lp-pb i:nth-child(3){-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask:linear-gradient(transparent 12%,#000 24%);mask:linear-gradient(transparent 12%,#000 24%)}
+.lp-pb i:nth-child(4){-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask:linear-gradient(transparent 18%,#000 32%);mask:linear-gradient(transparent 18%,#000 32%)}
+.lp-pb i:nth-child(5){-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(transparent 26%,#000 42%);mask:linear-gradient(transparent 26%,#000 42%)}
+.lp-pb i:nth-child(6){-webkit-backdrop-filter:blur(32px);backdrop-filter:blur(32px);-webkit-mask:linear-gradient(transparent 36%,#000 54%);mask:linear-gradient(transparent 36%,#000 54%)}
+.lp-hrc{position:relative;display:grid;justify-items:center;gap:18px;padding:0 var(--m);text-align:center}
+/* the block is lifted by the scroll itself (Artur, 9 Dec 2026): --hq goes 0 → 1 as it comes up the screen; each line trails the
+   one above a little, so it feels pushed up from below. The blur over the phone stays where it is */
+.lp-hrc{--hq:1}
+.lp-hrc>*{transform:translate3d(0,calc((1 - var(--hq))*(90px + var(--k,0)*36px)),0);opacity:clamp(0,calc(var(--hq)*1.6 - var(--k,0)*.12),1);will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.lp-hrc>*{transform:none;opacity:1}}
+.lp{--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cpath d='M40.00%2020.00L39.98%2026.72L39.93%2028.86L39.85%2030.40L39.72%2031.65L39.57%2032.70L39.38%2033.62L39.15%2034.43L38.88%2035.16L38.58%2035.81L38.23%2036.40L37.84%2036.93L37.41%2037.41L36.93%2037.84L36.40%2038.23L35.81%2038.58L35.16%2038.88L34.43%2039.15L33.62%2039.38L32.70%2039.57L31.65%2039.72L30.40%2039.85L28.86%2039.93L26.72%2039.98L20.00%2040.00L13.28%2039.98L11.14%2039.93L9.60%2039.85L8.35%2039.72L7.30%2039.57L6.38%2039.38L5.57%2039.15L4.84%2038.88L4.19%2038.58L3.60%2038.23L3.07%2037.84L2.59%2037.41L2.16%2036.93L1.77%2036.40L1.42%2035.81L1.12%2035.16L0.85%2034.43L0.62%2033.62L0.43%2032.70L0.28%2031.65L0.15%2030.40L0.07%2028.86L0.02%2026.72L0.00%2020.00L0.02%2013.28L0.07%2011.14L0.15%209.60L0.28%208.35L0.43%207.30L0.62%206.38L0.85%205.57L1.12%204.84L1.42%204.19L1.77%203.60L2.16%203.07L2.59%202.59L3.07%202.16L3.60%201.77L4.19%201.42L4.84%201.12L5.57%200.85L6.38%200.62L7.30%200.43L8.35%200.28L9.60%200.15L11.14%200.07L13.28%200.02L20.00%200.00L26.72%200.02L28.86%200.07L30.40%200.15L31.65%200.28L32.70%200.43L33.62%200.62L34.43%200.85L35.16%201.12L35.81%201.42L36.40%201.77L36.93%202.16L37.41%202.59L37.84%203.07L38.23%203.60L38.58%204.19L38.88%204.84L39.15%205.57L39.38%206.38L39.57%207.30L39.72%208.35L39.85%209.60L39.93%2011.14L39.98%2013.28Z'/%3E%3C/svg%3E")}
+/* squircle icon with a squircle ring: the white ring is a masked layer behind it, the shadow a drop-shadow that follows both */
+.lp-hicon{position:relative;isolation:isolate;display:block;margin-bottom:10px;filter:drop-shadow(0 22px 22px rgba(0,0,0,.28))}
+.lp-hicon::before{content:"";position:absolute;z-index:-1;inset:-6px;background:rgba(255,255,255,.7);-webkit-mask:var(--sq) center/100% 100% no-repeat;mask:var(--sq) center/100% 100% no-repeat}
+.lp-hicon svg{display:block;width:clamp(88px,8vw,112px);height:auto}
+.lp-hr h2{font-size:clamp(34px,4.3vw,62px);line-height:1.04;letter-spacing:-.045em}
+.lp-hr p{max-width:30em;font-size:17px;color:var(--l2)}
+.lp-hr .lp-ba{margin-top:10px}
+.lp-hstore{display:inline-flex;align-items:center;gap:12px;margin-top:6px;font-size:13px;color:var(--l3)}
+.lp-hstore>span{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#f2f2f4}
+.lp-hstore button{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* always at the foot of the screen while the page scrolls: a full-width band of progressive blur, strongest at the bottom
+   edge and gone at its top (Artur, 9 Dec 2026, after appzen.framer.website) */
+.lp-fb{position:fixed;left:0;right:0;bottom:0;z-index:25;height:clamp(110px,20vh,180px);pointer-events:none}
+.lp-fb i{position:absolute;inset:0}
+.lp-fb i:nth-child(1){-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);-webkit-mask:linear-gradient(to top,#000 60%,transparent);mask:linear-gradient(to top,#000 60%,transparent)}
+.lp-fb i:nth-child(2){-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask:linear-gradient(to top,#000 40%,transparent 80%);mask:linear-gradient(to top,#000 40%,transparent 80%)}
+.lp-fb i:nth-child(3){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:linear-gradient(to top,#000 25%,transparent 62%);mask:linear-gradient(to top,#000 25%,transparent 62%)}
+.lp-fb i:nth-child(4){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask:linear-gradient(to top,#000 12%,transparent 45%);mask:linear-gradient(to top,#000 12%,transparent 45%)}
+.lp-fb i:nth-child(5){-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);-webkit-mask:linear-gradient(to top,#000 0,transparent 28%);mask:linear-gradient(to top,#000 0,transparent 28%)}
+
+/* 3: three features — text left, a picture right */
+.lp-fs{display:grid;max-width:var(--max);margin:0 auto;padding:0 var(--m)}
+.lp-f{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,64px);min-height:clamp(440px,44vw,620px)}
+.lp-ft{display:grid;gap:14px;max-width:380px}
+.lp-ft p{font-size:16px}
+.lp-fv{position:relative;height:clamp(400px,40vw,580px)}
+.lp-v1{display:grid;place-items:center}
+.lp-ph.tilt{--w:clamp(196px,16.5vw,236px);transform:rotate(-8deg)}
+/* slots as cells of a grid: the free ones are green */
+/* the grid fades out; the cells on it do not */
+.lp-v2{--c:clamp(56px,5.4vw,76px)}
+.lp-v2::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/var(--c) var(--c),linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px) 0 0/var(--c) var(--c);-webkit-mask:radial-gradient(70% 70% at 55% 50%,#000 40%,transparent 100%);mask:radial-gradient(70% 70% at 55% 50%,#000 40%,transparent 100%)}
+.lp-sq{position:absolute;display:grid;align-content:end;width:calc(var(--c) + 1px);height:calc(var(--c) + 1px);padding:7px;background:var(--green);color:#000;font-style:normal}
+.lp-sq b{font:600 13px/1.1 var(--sf);font-variant-numeric:tabular-nums}
+.lp-sq small{font-size:10px;line-height:1.2;opacity:.72}
+.lp-sq.ka{left:calc(var(--c)*5);top:calc(var(--c)*1)}
+.lp-sq.kb{left:calc(var(--c)*3);top:calc(var(--c)*3)}
+.lp-sq.kc{left:calc(var(--c)*4);top:calc(var(--c)*5)}
+/* points and statuses, floating */
+.lp-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:999px;background:#fff;color:#000;font:500 15px/1 var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px -10px rgba(0,0,0,.22)}
+.lp-chip .i{color:var(--l2)}
+.lp-chip.lp-ok .i{color:var(--gt)}
+.lp-chip.ka{left:46%;top:8%}
+.lp-chip.kb{left:74%;top:22%}
+.lp-chip.kc{left:14%;top:36%}
+.lp-chip.kd{left:58%;top:48%}
+.lp-chip.ke{left:6%;top:66%}
+.lp-chip.kf{left:40%;top:82%}
+
+/* 4: where it works */
+.lp-wash{padding:clamp(80px,10vw,150px) var(--m);text-align:center;font-size:clamp(34px,5vw,76px);line-height:1.08;letter-spacing:-.05em}
+.lp-live{color:var(--gt)!important;font-weight:500}
+.lp-cities{max-width:1100px;margin:0 auto;text-wrap:balance}
+.lp-city{display:inline;margin:0 .14em;font-weight:500;white-space:nowrap}
+.lp-city b{font-weight:500;color:#000}
+.lp-city span{color:#c7c7cc;transition:color .25s}
+.lp-city:hover span{color:var(--l2)}
+
+/* section heads */
+.lp-hd{display:grid;justify-items:center;gap:16px;max-width:720px;margin:0 auto clamp(36px,4vw,56px);padding:0 var(--m);text-align:center}
+.lp-hd p{max-width:34em;font-size:16px}
+
+/* 5: who it is for — three flat cards, no border or shadow (Artur, 9 Dec 2026); a dotted ground fading out from the phone's side, the text on one side, a phone rising out of the lower edge */
+.lp-grp{padding:clamp(48px,6vw,96px) 0}
+.lp-gcs{display:grid;gap:28px;max-width:1120px;width:calc(100% - var(--m)*2);margin:0 auto}
+.lp-gk{--q:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;height:min(560px,calc(100vh - var(--nh) - 80px));min-height:460px;padding:0 clamp(28px,5vw,72px);border-radius:36px;background:var(--bg);overflow:hidden}
+.lp-gk::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.3px);background-size:14px 14px;-webkit-mask:radial-gradient(70% 90% at 78% 50%,#000,transparent 75%);mask:radial-gradient(70% 90% at 78% 50%,#000,transparent 75%)}
+.lp-gk.flip::before{-webkit-mask:radial-gradient(70% 90% at 22% 50%,#000,transparent 75%);mask:radial-gradient(70% 90% at 22% 50%,#000,transparent 75%)}
+.lp-gkt{position:relative;display:grid;gap:18px;max-width:440px}
+.lp-gk.flip .lp-gkt{order:2}
+.lp-eb{font:500 14px/1 var(--sf);color:var(--l2)}
+.lp-gkt h3{font-size:clamp(34px,3.6vw,52px);line-height:1.02;letter-spacing:-.045em}
+.lp-gkt p{font-size:16px;color:var(--l2)}
+.lp-gkt ul{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.lp-gkt li{display:flex;align-items:center;gap:10px;font:500 15px/1.3 var(--sf)}
+.lp-gkt li svg{flex:none;width:20px;height:20px;fill:#000}
+.lp-gkp{position:relative;align-self:stretch;display:flex;justify-content:center}
+.lp-gkp .lp-ph{--w:clamp(250px,25vw,330px);position:absolute;top:clamp(40px,6vh,64px);transform:translate3d(0,calc((1 - var(--q))*62%),0)}
+.chg{animation:lpChg .45s var(--eo)}
+@keyframes lpChg{from{opacity:0;transform:translateY(6px)}}
+
+/* 6: the bento */
+.lp-bento{padding:clamp(64px,8vw,120px) 0 clamp(48px,6vw,96px)}
+.lp-bg{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1040px;margin:0 auto;width:calc(100% - var(--m)*2)}
+.lp-bc{position:relative;display:grid;align-content:start;gap:12px;min-height:340px;padding:28px;border-radius:28px;background:var(--bg);overflow:hidden}
+.lp-bc h3{font-size:22px;letter-spacing:-.028em}
+.lp-bc p{font-size:15px;max-width:26em}
+.lp-bc.lp-wide{grid-column:1/-1;min-height:360px;padding:0}
+/* payment, as stickers */
+/* the QR in a viewfinder */
+.lp-bc.code{justify-items:start}
+/* pay: a live payment sheet */
+.lp-paysh{margin-top:8px;display:grid;gap:14px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 22px 44px -22px rgba(0,0,0,.3)}
+.lp-ps-top{display:grid;grid-template-columns:1fr auto;padding:2px 4px 0;align-items:center;gap:12px}
+.lp-ps-t{display:grid;gap:2px;min-width:0}.lp-ps-t b{font:500 15px/1.2 var(--sf)}.lp-ps-t small{font-size:12px;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-ps-sum{display:grid;justify-items:end;font:500 17px/1.15 var(--sf);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lp-ps-sum s{font-size:12px;color:var(--l3);font-weight:400;height:0;opacity:0;transition:height .35s var(--ease),opacity .35s var(--ease)}
+.lp-paysh :is(.lp-ps-sum,.go) .d,.lp-paysh[data-m="3"] :is(.lp-ps-sum,.go) .f{display:none}
+.lp-paysh[data-m="3"] :is(.lp-ps-sum,.go) .d{display:inline;animation:lpPop .45s var(--spring)}
+.lp-paysh[data-m="3"] .lp-ps-sum s{height:14px;opacity:1}
+.lp-bc.pay .lp-ps-ms{gap:8px}
+@media (max-width:560px){.lp-paysh{padding:14px}.lp-bc.pay .lp-ps-ms{grid-template-columns:1fr 1fr;gap:8px}.lp-paysh .lp-ps-m{padding:14px 12px 11px}}
+@keyframes lpPop{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.lp-ps-ms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lp-ps-m{display:grid;justify-items:center;gap:8px;padding:14px 10px 11px;min-width:0;border-radius:15px;box-shadow:inset 0 0 0 1px var(--sep);transition:box-shadow .3s var(--ease),background .3s var(--ease)}
+.lp-ps-m .pmk{width:auto;min-width:46px;height:30px;padding:0 10px;border-radius:8px;box-sizing:border-box}
+.lp-ps-m em{white-space:nowrap}
+.lp-ps-m em{font-style:normal;font-size:11px;color:var(--l2);transition:color .3s}
+.pmk.pk-pt{gap:3px;background:var(--bg);box-shadow:none}.lp-ps-m .pmk.pk-pt{width:auto;padding:0 8px}.pmk.pk-pt b{font:600 10.5px/1 var(--sf)}
+.lp-paysh[data-m="0"] [data-i="0"],.lp-paysh[data-m="1"] [data-i="1"],.lp-paysh[data-m="2"] [data-i="2"],.lp-paysh[data-m="3"] [data-i="3"]{box-shadow:inset 0 0 0 1.75px #000;background:#fafafa}
+.lp-paysh[data-m="0"] [data-i="0"] em,.lp-paysh[data-m="1"] [data-i="1"] em,.lp-paysh[data-m="2"] [data-i="2"] em,.lp-paysh[data-m="3"] [data-i="3"] em{color:#000;font-weight:500}
+.lp-ps-btn{position:relative;height:52px;border-radius:16px;background:#000;color:#fff;overflow:hidden;transition:transform .2s var(--ease)}
+.lp-ps-btn>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:500 16px/1 var(--sf);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.lp-ps-btn .go b{font-weight:500;font-variant-numeric:tabular-nums}
+.lp-ps-btn .fid,.lp-ps-btn .ok{opacity:0;transform:scale(.7)}
+.lp-ps-btn .fid svg{width:26px;height:26px}.lp-ps-btn .ok svg{width:20px;height:20px}
+.lp-ps-btn .ok path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s var(--ease) .1s}
+.lp-paysh[data-st="press"] .lp-ps-btn{transform:scale(.97)}
+.lp-paysh:is([data-st="scan"],[data-st="done"]) .go{opacity:0;transform:scale(.9)}
+.lp-paysh[data-st="scan"] .fid{opacity:1;transform:none;animation:lpScan 1.1s var(--ease) infinite}
+@keyframes lpScan{50%{transform:scale(.86)}}
+.lp-paysh[data-st="done"] .ok{opacity:1;transform:none}
+.lp-paysh[data-st="done"] .ok path{stroke-dashoffset:0}
+.lp-qr{position:relative;justify-self:center;display:grid;place-items:center;width:188px;height:188px;margin:6px 0 4px}
+.lp-qr>i{position:absolute;width:30px;height:30px;border:2.5px solid #000;border-radius:2px}
+.lp-qr>i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:14px}
+.lp-qr>i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:14px}
+.lp-qr>i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:14px}
+.lp-qr>i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:14px}
+.lp-qr svg{width:128px;height:128px;padding:10px;border-radius:14px;background:#fff;box-sizing:content-box}
+/* the code is read at the gate, over and over (Artur, 9 Dec 2026): the frame closes in on it, a beam runs down,
+   the code gives a small nod, a green tick lands (green = it worked), and the frame lets go again */
+.lp-qr .lp-scan{position:absolute;left:12px;right:12px;top:30px;height:3px;border-radius:3px;background:#000;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none}
+.lp-qr .lp-scan::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:40px;left:18px;right:18px;background:linear-gradient(to top,rgba(255,255,255,.55),transparent);border-radius:2px 2px 0 0}
+.lp-qr .lp-qok{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;display:grid;place-items:center;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #fff,0 10px 24px -8px rgba(0,0,0,.35);opacity:0;transform:scale(.4)}
+.lp-qr .lp-qok svg{width:28px;height:28px;padding:0;background:none;border-radius:0}
+.lp-qr .lp-qok path{stroke-dasharray:20;stroke-dashoffset:20}
+.lp-qr>i{transition:border-color .3s}
+.lp-bc.code.in .lp-qr>i,.lp:not(.mv) .lp-qr>i{animation:lpQf 4.4s var(--ease) infinite}
+.lp-bc.code.in .lp-qr>svg,.lp:not(.mv) .lp-qr>svg{animation:lpQc 4.4s var(--ease) infinite}
+.lp-bc.code.in .lp-scan,.lp:not(.mv) .lp-scan{animation:lpQs 4.4s linear infinite}
+.lp-bc.code.in .lp-qok,.lp:not(.mv) .lp-qok{animation:lpQk 4.4s var(--spring) infinite}
+.lp-bc.code.in .lp-qok path,.lp:not(.mv) .lp-qok path{animation:lpQt 4.4s var(--ease) infinite}
+@keyframes lpQf{0%,10%{transform:none;border-color:#000}22%,58%{transform:translate(calc(var(--x)*9px),calc(var(--y)*9px));border-color:#000}64%,84%{transform:translate(calc(var(--x)*9px),calc(var(--y)*9px));border-color:var(--green)}96%,100%{transform:none;border-color:#000}}
+@keyframes lpQs{0%,22%{transform:translateY(0);opacity:0}25%{opacity:1}55%{transform:translateY(126px);opacity:1}58%,100%{transform:translateY(126px);opacity:0}}
+@keyframes lpQc{0%,58%{transform:none;filter:none;opacity:1}62%{transform:scale(.95)}68%,84%{transform:none;filter:blur(1.5px);opacity:.45}94%,100%{transform:none;filter:none;opacity:1}}
+@keyframes lpQk{0%,60%{opacity:0;transform:scale(.4)}68%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(.8)}}
+@keyframes lpQt{0%,64%{stroke-dashoffset:20}74%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.lp-qr>*{animation:none!important}}
+/* the map */
+.lp-map{position:absolute;left:0;top:0;bottom:0;width:64%}
+.lp-map svg{display:block;width:100%;height:100%}
+.lp-map{-webkit-mask:linear-gradient(90deg,#000 80%,transparent 99%);mask:linear-gradient(90deg,#000 80%,transparent 99%)}
+/* the schematic Kyiv in the look of Apple Maps: system font, halo labels, blue routes, the blue dot of where you are */
+.lp-ml{font:500 9px/1 var(--sys);fill:#a1a1a6;stroke:#f8f8f9;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;letter-spacing:.01em}
+.lp-ml.w{fill:#b4b5ba;stroke:#f1f2f4;font-size:10.5px;font-style:italic}
+.lp-ml.s{font-size:7.5px;font-weight:400;fill:#bcbcc1}
+.lp-poi text{font-family:var(--sys);stroke:rgba(255,255,255,.92);stroke-width:3.2px;paint-order:stroke;stroke-linejoin:round}
+.lp-poi .n{font-size:12px;font-weight:600;fill:#000;letter-spacing:-.01em}
+.lp-poi .a{font-size:9.5px;font-weight:400;fill:#6e6e73}
+.lp-pr{fill:#0b0b0c;stroke:#fff;stroke-width:3px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.lp-cbg,.lp-cst{fill:#fff}
+.lp-cal{filter:drop-shadow(0 6px 14px rgba(0,0,0,.13)) drop-shadow(0 1px 2px rgba(0,0,0,.08));transition:opacity .45s var(--ease) .2s,transform .6s var(--spring) .2s}
+.lp-poi .lp-cal text{stroke:none}
+.lp-poi .lp-cal .n{font-size:11.5px}
+.lp-poi .lp-cal .a{font-size:9.5px;fill:#86868b}
+.lp-anim .lp-poi:not(.on) .lp-cal{opacity:0;transform:translateY(5px);transition-delay:0s}
+.lp-mering{filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+/* body-type tiles above the route card title: white tiles like the app picker, selected one black; pop in one by one */
+.lp-bds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.lp-bdt{display:grid;justify-items:center;gap:2px;min-width:0;padding:8px 4px 10px;border-radius:16px;background:#fff;color:#0b0b0c;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .6s var(--spring) calc(.15s + var(--i)*.08s),opacity .3s calc(.15s + var(--i)*.08s)}
+.lp-bdt .lp-c3{display:block;width:100%;max-width:84px;height:auto;margin:-4px 0 -2px}
+.lp-bdt small{max-width:100%;font:500 12px/15px var(--sys);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-bdt.on{background:#0b0b0c;color:#fff;box-shadow:none}
+.lp.mv .lp-bmap:not(.in) .lp-bdt{opacity:0;transform:translateY(10px) scale(.92)}
+/* the ways and their flowing bulge are driven by lpWays (38-promo.js); here only the pin's landing */
+.lp-pin{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s var(--spring),opacity .2s}
+.lp-poi text{transition:opacity .5s var(--ease) .15s}
+.lp-anim .lp-poi:not(.on) .lp-pin{transform:scale(0);opacity:0;transition-duration:.2s}
+.lp-anim .lp-poi:not(.on) text{opacity:0;transition-delay:0s}
+.lp-flow{opacity:0}
+.lp-halo{transform-box:fill-box;transform-origin:50% 50%;animation:lpHalo 2.2s var(--ease) infinite}
+@keyframes lpHalo{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lp-halo{animation:none}}
+.lp-bt{position:relative;display:grid;align-content:end;gap:10px;justify-self:end;width:min(380px,48%);min-height:360px;padding:28px 32px 32px 0}
+/* the cards, fanned */
+.lp-cards{position:relative;height:220px;margin-top:10px;perspective:900px}
+/* three slots, back-left to front-right; each card is tilted in 3D, has an edge behind it and a gloss on top */
+.lp-card{position:absolute;left:50%;top:50%;width:250px;transform-style:preserve-3d;transform:translate(-50%,-50%) translate3d(var(--x),var(--y),0) rotateY(var(--ry)) rotate(var(--r)) scale(var(--s));filter:brightness(var(--b));transition:transform .95s cubic-bezier(.2,.8,.2,1),filter .95s var(--ease)}
+.lp-card.s0{--x:-62px;--y:10px;--r:-9deg;--ry:22deg;--s:.86;--b:.9;z-index:0}
+.lp-card.s1{--x:-6px;--y:-2px;--r:-3deg;--ry:12deg;--s:.93;--b:.96;z-index:1}
+.lp-card.s2{--x:50px;--y:8px;--r:5deg;--ry:-10deg;--s:1;--b:1;z-index:2}
+.lp-card.s2.lift{--x:200px;--y:-6px;--r:13deg;--ry:-34deg;--s:.95;transition-duration:.46s;transition-timing-function:cubic-bezier(.5,0,.75,.4)}
+.lp-card::before{content:"";position:absolute;inset:0;border-radius:20px;background:rgba(0,0,0,.28);transform:translateZ(-4px) translateY(2px)}
+.lp-card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(108deg,transparent 34%,rgba(255,255,255,.14) 42%,rgba(255,255,255,.8) 49.5%,rgba(255,255,255,.8) 50.5%,rgba(255,255,255,.14) 58%,transparent 66%) no-repeat;background-size:300% 100%;background-position:100% 0;mix-blend-mode:screen;opacity:0;transform:translateZ(1px)}
+.lp-card.s2:not(.lift)::after{animation:lpGloss 1.5s cubic-bezier(.4,0,.2,1) .35s both}
+@keyframes lpGloss{0%{background-position:100% 0;opacity:1}100%{background-position:0 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lp-card::after{animation:none!important}}
+.lp-card .tcard{width:100%;margin:0}
+/* notifications, stacked as on a lock screen */
+.lp-ns{position:relative;display:grid;gap:8px;margin-top:10px}
+.lp-n{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 8px 24px -14px rgba(0,0,0,.25)}
+.lp-n>svg,.lp-n>.brand-m{flex:none;width:34px;height:34px;padding:6px;border-radius:9px;background:#000;color:#fff;box-sizing:border-box}
+.lp-n>span{display:grid;min-width:0}
+.lp-n b{font:600 14px/1.25 var(--sf);letter-spacing:-.01em}
+.lp-n small{font-size:13px;line-height:1.3;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-n em{align-self:start;font-style:normal;font-size:12px;color:var(--l3);font-variant-numeric:tabular-nums}
+.lp-n.s0{opacity:.55;transform:scale(.94);margin-bottom:-4px}
+.lp-n.s1{opacity:.8;transform:scale(.97)}
+.lp-ns:not(.live) .lp-n.s3{display:none}
+/* live: all four share one cell and move by their own height; s3 waits below, hidden */
+.lp-ns.live{display:grid;gap:0;height:calc(3*var(--nh2,64px) + 16px)}
+.lp-ns.live .lp-n{grid-area:1/1;align-self:start;margin:0;transform-origin:50% 0;transition:transform .9s cubic-bezier(.32,.72,0,1),opacity .7s var(--ease),filter .7s var(--ease)}
+.lp-ns.live .lp-n.s0{z-index:1;transform:translateY(0) scale(.94);opacity:.55}
+.lp-ns.live .lp-n.s1{z-index:2;transform:translateY(calc(100% + 8px)) scale(.97);opacity:.8}
+.lp-ns.live .lp-n.s2{z-index:3;transform:translateY(calc(200% + 16px));opacity:1}
+.lp-ns.live .lp-n.s3{transform:translateY(calc(300% + 40px)) scale(.94);opacity:0}
+/* the oldest lifts away upwards and blurs out, then jumps below unseen */
+.lp-ns.live .lp-n.out{z-index:0;transform:translateY(-40%) scale(.86);opacity:0;filter:blur(6px)}
+.lp-ns.live .lp-n.jump{transition:none}
+.lp-ns.live .lp-n.s2>svg,.lp-ns.live .lp-n.s2>.brand-m{animation:lpNic .9s var(--eo) .25s both}
+@keyframes lpNic{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.1) rotate(3deg)}100%{transform:none}}
+
+/* 7: the wall of pictures */
+.lp-svc{padding:clamp(64px,8vw,120px) 0 clamp(40px,5vw,72px)}
+/* services on a car: tabs, then services | car | services; the pointed service lights its zones in blue, the rest of the car dims */
+.lp-stabs{display:flex;justify-content:center;gap:4px;width:max-content;margin:clamp(24px,3vw,36px) auto 0;padding:4px;border-radius:999px;background:#f2f2f4}
+.lp-stabs button{height:38px;padding:0 20px;border-radius:999px;color:var(--l2);font:500 14px/1 var(--sf);transition:background-color .25s,color .25s,box-shadow .25s}
+.lp-stabs button.on{background:#fff;color:#000;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.lp-sv{display:grid;grid-template-columns:minmax(0,1fr) min(clamp(200px,20vw,280px),calc((100vh - 170px)/2.04)) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);max-width:1120px;width:calc(100% - var(--m)*2);margin:clamp(24px,3vw,40px) auto 0}
+.lp-sl{display:grid;gap:clamp(18px,2.6vw,34px);margin:0;padding:0;list-style:none}
+.lp-sl.l{justify-items:end;text-align:right}
+.lp-sl button{display:grid;gap:5px;max-width:300px;padding:10px 14px;margin:-10px -14px;border-radius:18px;text-align:inherit;color:inherit;transition:background-color .25s}
+.lp-sl button small{font-size:13px;color:var(--l3);font-variant-numeric:tabular-nums}
+.lp-sl button b{font:500 clamp(18px,1.6vw,22px)/1.2 var(--sf);letter-spacing:-.02em;color:var(--l2);transition:color .25s}
+.lp-sl button span{display:grid;grid-template-rows:0fr;overflow:hidden;font-size:14px;line-height:1.45;color:var(--l2);opacity:0;max-height:0;transition:max-height .35s var(--ease),opacity .3s}
+.lp-sl button:hover b,.lp-sl button.on b{color:#000}
+.lp-sl button.on{background:#f2f2f4}
+.lp-sl button.on span{max-height:5em;opacity:1}
+.lp-car{display:grid;place-items:center}
+.lp-carv{display:block;width:100%;height:auto;overflow:visible}
+.lp-carv *{vector-effect:non-scaling-stroke}
+/* the car: vector drawing from img/land/m4-top.svg drawn in currentColor; a lit zone shows a blue copy */
+.lp-carv .ud,.lp-carv .hl{vector-effect:none}
+.lp-carv .base{color:#4f4f52;transition:opacity .35s}
+.lp-carv.dim .base{opacity:.22}
+.lp-carv .zn{opacity:0;color:#0a84ff;transition:opacity .35s}
+.lp-carv .zn.on{opacity:1}
+.lp-carv .hl{fill:rgba(10,132,255,.07);stroke:none}
+.lp-carv .ud{fill:none;stroke:#0a84ff;stroke-width:2;stroke-dasharray:8 7}
+/* reviews: three columns drifting slowly and without stopping (up, down, up) inside a window that fades out at the top and bottom; yellow stars */
+.lp-revs{padding:clamp(64px,8vw,120px) 0 clamp(48px,6vw,80px);overflow:hidden}
+.lp-trust{display:inline-flex;align-items:center;gap:14px;margin-bottom:10px}
+/* above the reviews (Artur, 9 Dec 2026, after appzen): laurels, overlapping reviewer initials, stars and a two-line caption.
+   No user count and no photos of people — the reviews are samples */
+.lp-lau{width:26px;height:44px;fill:#ffb800;color:#ffb800}
+.lp-trust .lp-lau:last-child{transform:scaleX(-1)}
+.lp-avs{display:flex}
+.lp-avs .lp-av{width:36px;height:36px;margin-left:-10px;font-size:14px;box-shadow:0 0 0 2px #fff;color:#fff}
+.lp-avs .lp-av:first-child{margin-left:0}
+.lp-trt{display:grid;justify-items:start;gap:5px;text-align:left;font:500 13px/1.2 var(--sf);color:var(--l2)}
+.lp-hd h2 .g{color:var(--l3)}
+.lp-stars{display:inline-flex;gap:2px}
+.lp-stars svg{width:13px;height:13px;fill:#ffb800}
+.lp-rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1120px;width:calc(100% - var(--m)*2);height:clamp(560px,52vw,720px);margin:clamp(32px,4vw,56px) auto 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 88%,#0000);mask:linear-gradient(#0000,#000 9%,#000 88%,#0000)}
+.lp-rtrack,.lp-rdup{display:grid;gap:14px}
+.lp-rdup{padding-top:14px}
+.lp-rcol .lp-rtrack{animation:lpRup 46s linear infinite}
+.lp-rcol.c1 .lp-rtrack{animation-name:lpRdn;animation-duration:54s}
+.lp-rcol.c2 .lp-rtrack{animation-duration:40s}
+@keyframes lpRup{to{transform:translateY(calc(-50% - 7px))}}
+@keyframes lpRdn{from{transform:translateY(calc(-50% - 7px))}to{transform:none}}
+.lp-rv1{display:grid;gap:12px;margin:0;padding:22px 24px 24px;border-radius:26px;background:#f7f7f9}
+.lp-rv1 figcaption{display:flex;align-items:center;gap:12px}
+.lp-av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;color:#000;font:600 14px/1 var(--sf);letter-spacing:-.01em;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.lp-rv1 figcaption>span:last-child{display:grid;gap:3px}
+.lp-rv1 b{font:600 15px/1.2 var(--sf);letter-spacing:-.01em}
+.lp-rv1 small{font-size:13px;color:rgba(60,60,67,.5)}
+.lp-rv1 h3{margin-top:4px;font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.lp-rv1 blockquote{margin:0;font-size:15px;line-height:1.5;color:rgba(28,28,30,.78)}
+@media (prefers-reduced-motion:reduce){.lp-rcol .lp-rtrack{animation:none}}
+
+/* 8: questions */
+.lp-faq{max-width:760px;margin:0 auto;padding:clamp(64px,8vw,120px) var(--m) 0}
+.lp-faq>h2{margin-bottom:clamp(28px,3vw,44px);text-align:center}
+.lp-qs{border-top:.5px solid var(--sep)}
+.lp-q{border-bottom:.5px solid var(--sep)}
+.lp-q summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none;font:500 17px/1.35 var(--sf);letter-spacing:-.015em}
+.lp-q summary::-webkit-details-marker{display:none}
+.lp-q summary i{position:relative;flex:none;width:14px;height:14px;transition:transform .35s var(--eo)}
+.lp-q summary i::before,.lp-q summary i::after{content:'';position:absolute;left:0;right:0;top:6.25px;height:1.5px;border-radius:1px;background:currentColor}
+.lp-q summary i::after{transform:rotate(90deg)}
+.lp-q[open] summary i{transform:rotate(45deg)}
+.lp-q p{max-width:40em;padding:0 40px 22px 0;font-size:15px}
+.lp-q[open] p{animation:lpChg .4s var(--eo)}
+.lp-acts{display:grid;gap:20px;margin-top:40px;padding:clamp(22px,2.6vw,32px);border-radius:28px;background:var(--bg)}
+.lp-ah{display:grid;gap:6px}
+.lp-ah h3{font:500 clamp(22px,2vw,26px)/1.15 var(--sf);letter-spacing:-.03em}
+.lp-ah p{font:400 15px/1.4 var(--sf);color:var(--l2)}
+.lp-ag{display:grid;gap:8px}
+.lp-ac{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;row-gap:4px;align-items:center;min-width:0;padding:16px 16px 16px 16px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lp-ai{grid-row:1/3;align-self:center;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f2f2f4;color:#000}
+.lp-ai .lp-pl{width:18px;height:18px;fill:currentColor}
+.lp-ac h4{align-self:end;font:500 17px/1.2 var(--sf);letter-spacing:-.022em}
+.lp-ac p{align-self:start;font:400 14px/1.4 var(--sf);color:var(--l2)}
+.lp-ac>.lp-b,.lp-ac>.lp-st{grid-column:3;grid-row:1/3}
+.lp-ac .lp-st{display:flex;gap:6px;width:auto;max-width:none}
+.lp-ac .lp-st button{width:auto;height:44px;gap:8px;padding:0 14px 0 6px;border-radius:14px}
+.lp-ac .lp-st i{width:32px;height:32px;border-radius:10px}
+.lp-ac .lp-st small,.lp-ac .lp-st .lp-ar{display:none}
+.lp-ac .lp-st b{font-size:14px}
+.lp-ac.dk{background:#0b0b0c;color:#fff;box-shadow:none}
+.lp-ac.dk p{color:rgba(255,255,255,.62)}
+.lp-ac.dk .lp-ai{background:rgba(255,255,255,.1);color:#fff}
+.lp-ac.dk .lp-b{background:#fff;color:#000}
+.lp-ac.dk .lp-b:hover{background:#e9e9ec}
+.lp-b .lp-pl{width:14px;height:14px;fill:currentColor}
+
+/* 9: the last call */
+.lp-end{display:grid;justify-items:center;gap:18px;padding:clamp(96px,11vw,160px) var(--m) clamp(80px,9vw,140px);text-align:center}
+.lp-orb{position:relative;display:grid;place-items:center;width:96px;height:96px;margin-bottom:14px;isolation:isolate;color:#fff}
+.lp-orb::after{content:'';position:absolute;z-index:-1;inset:0;background:#000;-webkit-mask:var(--sq) center/100% 100% no-repeat;mask:var(--sq) center/100% 100% no-repeat}
+.lp-orb::before{content:'';position:absolute;z-index:-1;inset:-70px;border-radius:50%;background:radial-gradient(closest-side,rgba(142,142,150,.38),rgba(200,200,206,.16) 55%,transparent);filter:blur(8px)}
+.lp-end h2{font-size:clamp(40px,5.2vw,76px);max-width:11em}
+.lp-end p{max-width:32em;font-size:17px}
+.lp-end .lp-ba{margin-top:10px}
+.lp-end{padding-bottom:0}
+/* isometric map: route from the user to a wash; fades in from the text and out into the footer */
+.lp-iso{justify-self:center;width:100vw;height:clamp(340px,40vw,620px);margin-top:clamp(-24px,-2vw,0px);pointer-events:none;
+  -webkit-mask:linear-gradient(to bottom,transparent,#000 24%,#000 66%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to bottom,transparent,#000 24%,#000 66%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.lp-isov{display:block;width:100%;height:100%}
+.lp-isov .rd{fill:#fff}
+.lp-isov .lot rect{fill:#efeff1;stroke:#e0e0e4;stroke-width:1;vector-effect:non-scaling-stroke}
+.lp-isov .ln{fill:none;stroke:#e6e6ea;stroke-width:1.4;stroke-dasharray:9 9;vector-effect:non-scaling-stroke}
+.lp-isov .rb{fill:#fff;stroke:#e0e0e4;stroke-width:1;vector-effect:non-scaling-stroke}
+.lp-isov .ri{fill:#efeff1;stroke:#e0e0e4;stroke-width:1;vector-effect:non-scaling-stroke}
+.lp-isov .bld polygon{stroke-width:.8;stroke-linejoin:round}
+.lp-isov .t{fill:#fff;stroke:#e2e2e5}
+.lp-isov .l{fill:#f5f5f7;stroke:#e2e2e5}
+.lp-isov .r{fill:#eaeaed;stroke:#dfdfe3}
+.lp-isov .way path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lp-isov .rt{stroke:#5a86ea;stroke-width:3.4}
+.lp-isov .rt-glow{stroke:#5a86ea;stroke-width:12;opacity:.12}
+.lp-isov .rt-halo{stroke:#5a86ea;stroke-width:10;opacity:0;stroke-dasharray:.07 .93;filter:blur(3px)}
+.lp-isov .rt-run{stroke:#fff;stroke-width:2;opacity:0;stroke-dasharray:.07 .93}
+@keyframes lpRun{from{stroke-dashoffset:.07}to{stroke-dashoffset:-.93}}
+.lp-isov .you .rip{fill:none;stroke:#1c1c1e;stroke-width:1.2;opacity:0;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.lp.mv .lp-iso.in .you .rip{animation:lpRip 2.4s ease-out 2.8s infinite}
+@keyframes lpRip{from{opacity:.35;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+.lp-isov .dest .sh{fill:rgba(0,0,0,.07)}
+.lp-isov .dest line{stroke:#1c1c1e;stroke-width:2;stroke-linecap:round}
+.lp.mv .lp-iso[data-in]{opacity:1;transform:none}
+@media (max-width:600px){.lp-iso{height:300px;
+  -webkit-mask:linear-gradient(to bottom,transparent,#000 24%,#000 66%,transparent),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to bottom,transparent,#000 24%,#000 66%,transparent),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}}
+.lp.mv .lp-iso .rt,.lp.mv .lp-iso .rt-glow{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--eo) .4s}
+.lp.mv .lp-iso.in .rt-glow{stroke-dashoffset:0}
+.lp.mv .lp-iso.in .rt-run{opacity:.95;animation:lpRun 3.2s cubic-bezier(.45,0,.35,1) 2.6s infinite both}
+.lp.mv .lp-iso.in .rt-halo{opacity:.5;animation:lpRun 3.2s cubic-bezier(.45,0,.35,1) 2.6s infinite both}
+.lp.mv .lp-iso .dest{opacity:0;transition:opacity .6s 2.2s}
+.lp.mv .lp-iso.in .rt{stroke-dashoffset:0}
+.lp.mv .lp-iso.in .dest{opacity:1}
+
+/* the footer */
+.lp-foot{display:grid;grid-template-columns:1.2fr repeat(2,minmax(0,1fr)) 1.6fr;gap:32px clamp(20px,3vw,48px);max-width:var(--max);margin:0 auto;padding:24px var(--m) 28px;font-size:14px}
+.lp-fa{display:grid;align-content:start;justify-items:start;gap:14px}
+.lp-fq svg{width:84px;height:84px;padding:6px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);box-sizing:content-box}
+.lp-fa small{max-width:12em;color:var(--l2);font-size:12px;line-height:1.35}
+.lp-fl{display:grid;align-content:start;gap:10px}
+.lp-fl b,.lp-fd>b,.lp-sub label{font:500 13px/1.3 var(--sf);color:var(--l3);letter-spacing:0}
+.lp-fl a{color:#000;text-decoration:none;transition:color .2s}
+.lp-fl a:hover{color:var(--l2)}
+.lp-fd{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px}
+/* store badges: the store mark on a white tile, two-line label, an arrow that slides in on hover */
+.lp-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
+.lp-st button{display:inline-flex;align-items:center;gap:11px;width:100%;min-width:0;height:56px;padding:0 12px 0 8px;border-radius:18px;background:#f2f2f4;color:#000;text-align:left;transition:background-color .25s}
+.lp-st i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.06);transition:transform .35s var(--eo)}
+.lp-st span{display:grid;gap:4px;min-width:0;white-space:nowrap}
+.lp-st small{font:400 11px/1 var(--sf);color:var(--l2)}
+.lp-st b{font:600 16px/1 var(--sf);letter-spacing:-.02em}
+.lp-st .lp-ar{flex:none;width:14px;height:14px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translate(-5px,5px);transition:opacity .25s,transform .35s var(--eo)}
+.lp-st button:hover{background:#e9e9ec}
+.lp-st button:hover i{transform:rotate(-6deg) scale(1.04)}
+.lp-st button:hover .lp-ar,.lp-st button:focus-visible .lp-ar{opacity:.55;transform:none}
+.lp-sub{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.lp-sub>span{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--bg)}
+.lp-sub input{flex:1;min-width:0;height:40px;padding:0 14px;border:0;background:none;font-size:15px;outline:0}
+.lp-sub input::placeholder{color:var(--l3)}
+.lp-sub>span{transition:background-color .2s,box-shadow .2s}
+.lp-sub>span:focus-within{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 0 0 4px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06)}
+/* the field itself shows no ring or fill of its own: the whole pill reacts instead */
+.lp .lp-sub input,.lp .lp-sub input:focus,.lp .lp-sub input:focus-visible{height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;box-shadow:none;outline:0;color:#000}
+.lp .lp-sub input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:#000}
+.lp-sub small{min-height:16px;font-size:12px;color:var(--gt)}
+.lp-copy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:20px;border-top:.5px solid var(--sep);color:var(--l3)!important;font-size:12px}
+
+/* parts come in as they are reached */
+.lp.mv [data-in]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--eo),transform .9s var(--eo);transition-delay:calc(var(--i,0)*70ms)}
+.lp.mv .lp-chip[data-in]{transform:translateY(14px) scale(.94)}
+.lp.mv [data-in].in{opacity:1;transform:none}
+.lp-ph.hero{animation:lpUp 1.1s var(--eo) both}
+.lp-ph.heros{animation:lpUp 1.1s var(--eo) .15s both}
+@keyframes lpUp{from{opacity:0;transform:translateY(60px)}}
+@media (prefers-reduced-motion:reduce){.lp-ph.hero,.lp-ph.heros,.chg,.lp-q[open] p{animation:none}.lp *{transition:none!important}}
+
+/* tablets */
+@media (max-width:980px){
+  .lp-f{grid-template-columns:1fr;min-height:0;gap:28px;padding:56px 0 24px}
+  .lp-ft{max-width:520px}
+  .lp-bg{grid-template-columns:1fr}
+  .lp-bc.lp-wide{grid-column:auto}
+  .lp-foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lp-fa{grid-column:1/-1}
+  .lp-fd{grid-column:1/-1}
+}
+/* phones */
+@media (max-width:760px){
+  .lp{--nh:60px;--pw:236px}
+  .lp-nav{top:10px;height:54px;padding:0 6px 0 14px}
+  .lp-pill a{display:none}
+  .lp-logo{font-size:17px}
+  .lp-ba{flex-direction:column;align-items:stretch;width:100%;max-width:360px}
+  .lp-hero2{--hw:min(78vw,340px)}
+  .lp-hh{font-size:clamp(46px,13.5vw,68px)}
+  .lp-rate{font-size:12px}
+  .lp-hr{gap:14px}
+  .lp-hr p{font-size:15px}
+  .lp-fv{height:400px}
+  .lp-chip{font-size:14px;height:36px}
+  .lp-chip.kb{left:auto;right:0}
+  .lp-gk{grid-template-columns:1fr;height:auto;min-height:0;padding:28px 22px 0;gap:24px}
+  .lp-gk.flip .lp-gkt{order:0}
+  .lp-gkp{height:360px}
+  .lp-gkp .lp-ph{--w:min(70vw,280px);top:0}
+  .lp-gk::before{-webkit-mask:radial-gradient(90% 60% at 50% 85%,#000,transparent 75%);mask:radial-gradient(90% 60% at 50% 85%,#000,transparent 75%)}
+  .lp-gt{padding:20px 20px 28px}
+  .lp-bc{min-height:0;padding:22px}
+  .lp-bc.lp-wide{min-height:0}
+  .lp-wash{font-size:clamp(30px,9vw,44px)}
+  .lp-city{display:block;margin:0 auto .3em;white-space:normal}
+  .lp-city span{display:block;font-size:.5em;letter-spacing:-.03em;line-height:1.2}
+  .lp-bc.lp-wide{display:block}
+  .lp-map{position:relative;width:100%;height:210px}
+  .lp-map{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .lp-bt{width:auto;min-height:0;padding:4px 22px 24px}
+  .lp-cards{height:200px}
+  .lp-card{width:220px}
+  .lp-card.s0{--x:-42px}.lp-card.s1{--x:-6px}.lp-card.s2{--x:26px}.lp-card.s2.lift{--x:160px}
+  .lp-rcols{grid-template-columns:1fr;height:600px}
+  .lp-sv{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .lp-car{grid-column:1/-1;grid-row:1;width:min(62vw,240px);margin:0 auto}
+  .lp-sl.l{justify-items:start;text-align:left}
+  .lp-sl button{margin:-8px -10px;padding:8px 10px}
+  .lp-sl button b{font-size:16px}
+  .lp-rcol.c1,.lp-rcol.c2{display:none}
+  .lp-ac{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
+  .lp-ac>.lp-b,.lp-ac>.lp-st{grid-column:1/-1;grid-row:auto;margin-top:10px}
+  .lp-ac>.lp-b{width:100%}
+  .lp-ac .lp-st button{flex:1}
+  .lp-foot{grid-template-columns:1fr 1fr}
+}
+/* contact buttons are Telegram links: keep the button look */
+a.lp-b,a.lp-pill-b{text-decoration:none}
+.lp-pill a.lp-pill-b,.lp-pill a.lp-pill-b:hover{display:grid;place-items:center;padding:0 18px;background:#000;color:#fff}
+.lp-pill a.lp-pill-b:hover{background:#2c2c2e}
+
+/* admin panel block (Artur, 9 Dec 2026): a MacBook Pro drawn in CSS with the desktop admin, an iPhone with the mobile admin in front */
+.lp-adm{padding:clamp(48px,6vw,96px) 0}
+.lp-admv{--mw:min(calc(100vw - 2*var(--m) - 40px),1080px,max(600px,calc((100svh - 400px)*1.65)));position:relative;display:flex;justify-content:center;max-width:var(--max);margin:0 auto;padding:0 var(--m) clamp(24px,3vw,40px)}
+/* MacBook Pro 14" silver: Apple's official product bezel (Apple Design Resources, used unmodified apart from trimming the empty margin); the admin screens sit under its transparent display */
+.lp-mac{position:relative;width:var(--mw);margin:0;aspect-ratio:2000/1226;transform:translateX(-4%)}
+.lp-mac-dev{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
+.lp-mac::after{content:"";position:absolute;left:4%;right:4%;bottom:-1.2%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,0));filter:blur(6px);z-index:-1}
+.lp-mac-scr{position:absolute;left:8.75%;top:2.06%;width:82.47%;height:88.52%;overflow:hidden;border-radius:1.2%/1.8%;background:#f2f2f2}
+.lp-ph.adm{--w:min(calc(var(--mw)*.18),206px);position:absolute;bottom:0;right:max(var(--m),calc(50% - var(--mw,900px)/2 + 10px));z-index:2;filter:drop-shadow(0 24px 30px rgba(0,0,0,.18))}
+.lp-as{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 0;transition:opacity .45s var(--ease)}
+.lp-as.on{z-index:1;opacity:1}
+/* screen switch: the new screen settles in from a soft blur and a small lift, the old one sinks back; the phone follows a beat later */
+.lp-admv.lp-swap .lp-as.on{animation:lpScrIn .85s var(--eo) both}
+.lp-admv.lp-swap .lp-as.out{opacity:1;animation:lpScrOut .8s var(--ease) both}
+.lp-admv.lp-swap .lp-ph .lp-as.on{animation-delay:.12s}
+.lp-admv.lp-swap .lp-ph .lp-as.out{animation-delay:.12s}
+@keyframes lpScrIn{0%{opacity:0;transform:translateY(2.5%) scale(1.015);filter:blur(10px) brightness(1.08)}55%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+@keyframes lpScrOut{0%{opacity:1;transform:none;filter:none}100%{opacity:1;transform:scale(.97);filter:blur(6px) brightness(.96)}}
+.lp-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lp-sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 45%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.55) 55%,transparent);transform:skewX(-14deg);opacity:0}
+.lp-admv.lp-swap .lp-sheen::before{animation:lpSheen .95s cubic-bezier(.45,.05,.25,1) .05s both}
+.lp-admv.lp-swap .lp-ph .lp-sheen::before{animation-delay:.17s}
+@keyframes lpSheen{0%{left:-60%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:120%;opacity:0}}
+.lp-as[data-k="overview"]{position:relative;inset:auto;display:block;height:auto}
+.lp-as.out{z-index:0}
+.lp-mac-scr .lp-as[data-k="overview"]{position:absolute;inset:0;height:100%}
+.lp-mac-scr .lp-as{object-position:50% 0}
+.lp-phi{isolation:isolate}
+.lp-phi .lp-isl{z-index:3}
+.lp-admv .lp-as[data-k="schedule2"]{z-index:1;transition-duration:.25s}
+.lp-admv:not(.nb2) .lp-as[data-k="schedule2"]{opacity:0}
+.lp-admv.nb2 .lp-as[data-k="schedule2"]{opacity:1}
+.lp-nring{position:absolute;z-index:2;border-radius:6px;box-shadow:0 0 0 2px #0a84ff;opacity:0;pointer-events:none}
+.lp-admv.nb2 .lp-nring{animation:lpRing 1.6s var(--ease) .1s 2 both}
+@keyframes lpRing{0%{opacity:0;box-shadow:0 0 0 0 rgba(10,132,255,.6),0 0 0 2px #0a84ff}30%{opacity:1}100%{opacity:0;box-shadow:0 0 0 14px rgba(10,132,255,0),0 0 0 2px #0a84ff}}
+.lp-toast{position:absolute;z-index:4;top:6%;right:max(var(--m),calc(50% - 450px + 20px));display:flex;align-items:center;gap:11px;width:min(350px,80vw);padding:11px 14px 11px 11px;border-radius:20px;background:rgba(250,250,252,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.08);opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .35s var(--ease),transform .55s var(--spring);pointer-events:none}
+.lp-toast>svg{flex:none;border-radius:9px}
+.lp-toast span{display:grid;gap:2px;min-width:0;flex:1}
+.lp-toast b{font:600 14px/1.2 var(--sf);letter-spacing:-.01em}
+.lp-toast small{font:400 13px/1.3 var(--sf);color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-toast em{align-self:start;font:400 12px/1.2 var(--sf);font-style:normal;color:var(--l3)}
+.lp-admv.nb .lp-toast{opacity:1;transform:none}
+.lp-admf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:var(--max);margin:clamp(20px,2.5vw,32px) auto 0;padding:0 var(--m)}
+.lp-admf button{position:relative;display:grid;gap:4px;align-content:start;padding:14px 16px 18px;border-radius:22px;text-align:left;color:inherit;background:transparent;overflow:hidden;transition:background-color .3s}
+.lp-admf button:hover{background:#f7f7f8}
+.lp-admf button.on{background:#f2f2f4}
+.lp-admf span{display:grid;place-items:center;width:40px;height:40px;margin-bottom:6px;border-radius:12px;background:#f2f2f4;color:#000;transition:background-color .3s,color .3s}
+.lp-admf button.on span{background:#000;color:#fff}
+.lp-admf b{font:500 17px/1.2 var(--sf);letter-spacing:-.02em}
+.lp-admf small{font:400 14px/1.45 var(--sf);color:var(--l2)}
+.lp-prog{position:absolute;left:18px;right:18px;bottom:10px;height:2px;border-radius:2px;background:rgba(0,0,0,.08);opacity:0;transition:opacity .3s}
+.lp-prog::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;transform:scaleX(0);transform-origin:left}
+.lp-admf button.run .lp-prog{opacity:1}
+.lp-admf button.run .lp-prog::after{animation:lpProg 5.5s linear forwards}
+.lp-admf button.run[data-k="schedule"] .lp-prog::after{animation-duration:7s}
+@keyframes lpProg{to{transform:none}}
+@media (max-width:760px){
+  .lp-admv{--mw:calc(100vw - 2*var(--m))}
+  .lp-mac{transform:none}
+  .lp-ph.adm{--w:min(24vw,104px);right:calc(var(--m) - 6px);bottom:-6px}
+  .lp-admv{padding-bottom:40px}
+  .lp-admf{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lp-admf button{padding:14px 14px 18px}
+  .lp-admf small{font-size:13px}
+  .lp-toast{top:-4px;right:var(--m);width:min(300px,calc(100vw - 2*var(--m)))}
+  .lp-toast small{white-space:normal}
+}
+/* admin block entrance: the laptop rises with the lid opening from almost shut, the screen lights up, then the phone slides in */
+.lp.mv .lp-admv[data-in]{opacity:1;transform:none}
+.lp.mv .lp-admv .lp-mac{opacity:0;transform:translateX(-4%) translateY(48px);transition:opacity .7s var(--eo),transform 1.2s var(--eo)}
+.lp.mv .lp-admv .lp-mac-scr{filter:brightness(.12);transition:filter .9s ease 1.05s}
+.lp.mv .lp-admv .lp-ph.adm{opacity:0;transform:translate(70px,24px) rotate(5deg);transition:opacity .6s var(--eo) 1.15s,transform 1.2s var(--spring) 1.15s}
+.lp.mv .lp-admv.in .lp-mac{opacity:1;transform:translateX(-4%)}
+.lp.mv .lp-admv.in .lp-mac-scr{filter:none}
+.lp.mv .lp-admv.in .lp-ph.adm{opacity:1;transform:none}
+@media (max-width:760px){
+  .lp.mv .lp-admv .lp-mac{transform:translateY(32px)}
+  .lp.mv .lp-admv.in .lp-mac{transform:none}
+  .lp.mv .lp-admv .lp-ph.adm{transform:translate(40px,16px) rotate(5deg)}
+}
+
+/* pricing (Artur, 10 Dec 2026, v2): two plans with a twelve-month strip that shows the two free months, a custom plan with chips,
+   the shared features once underneath and a line of (template) promises */
+.lp-price{padding:clamp(64px,8vw,120px) var(--m) 0}
+.lp-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1120px;margin:0 auto;align-items:stretch}
+.lp-plan{display:flex;flex-direction:column;min-width:0;padding:clamp(24px,2.4vw,32px);border-radius:28px;background:var(--bg,#f2f2f4);color:#0b0b0c}
+.lp-plan header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.lp-plan h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.lp-ptag{padding:6px 10px;border-radius:999px;background:#fff;color:#000;font:600 13px/1 var(--sf);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lp-pd{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--l2);min-height:2.9em}
+.lp-pp{display:flex;align-items:baseline;gap:8px;height:clamp(52px,4.9vw,68px);margin-top:26px;font-variant-numeric:tabular-nums}
+.lp-pp b{font-size:clamp(48px,4.6vw,64px);font-weight:500;line-height:1;letter-spacing:-.05em}
+.lp-pp.tx{align-items:flex-end}
+.lp-pp.tx b{font-size:clamp(26px,2.4vw,32px);line-height:1.1;letter-spacing:-.035em;padding-bottom:4px}
+.lp-pp span{font-size:16px;color:var(--l2);letter-spacing:-.01em}
+.lp-ps{display:block;margin-top:8px;font-size:13px;color:var(--l3)}
+.lp-px{display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;margin-top:22px}
+.lp-mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.lp-mo i{height:12px;border-radius:999px;background:#0b0b0c;transition:transform .55s var(--spring) calc(.45s + var(--j)*45ms),opacity .4s calc(.45s + var(--j)*45ms);transform-origin:50% 100%}
+.lp-mo i.g{background:transparent;box-shadow:inset 0 0 0 1.5px #0b0b0c;background-image:repeating-linear-gradient(135deg,transparent 0 2.5px,rgba(0,0,0,.22) 2.5px 4px)}
+.lp.mv .lp-plan:not(.in) .lp-mo i{transform:scaleY(.2);opacity:0}
+.lp-mol{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--l2);font-variant-numeric:tabular-nums}
+.lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.lp-chips li{padding:7px 11px;border-radius:999px;background:#fff;font:500 13px/1 var(--sf);letter-spacing:-.01em;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lp-plan .lp-b{width:100%;margin-top:22px}
+.lp-plan.y{position:relative;top:-10px;margin-bottom:-10px;background:#0b0b0c;color:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 10px 20px -12px rgba(0,0,0,.25)}
+.lp-plan.y .lp-pd,.lp-plan.y .lp-pp span,.lp-plan.y .lp-mol{color:rgba(255,255,255,.62)}
+.lp-plan.y .lp-ps{color:rgba(255,255,255,.42)}
+.lp-plan.y .lp-mo i{background:#fff}
+.lp-plan.y .lp-mo i.g{background:transparent;box-shadow:inset 0 0 0 1.5px #fff;background-image:repeating-linear-gradient(135deg,transparent 0 2.5px,rgba(255,255,255,.4) 2.5px 4px)}
+.lp-plan.y .lp-mol span:last-child{color:#fff}
+.lp-b.inv{background:#fff;color:#000}
+.lp-b.inv:hover{background:#e8e8ea}
+.lp-inall{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;max-width:1120px;margin:14px auto 0;padding:clamp(22px,2.4vw,30px) clamp(24px,2.6vw,34px);border-radius:28px;background:var(--bg,#f2f2f4)}
+.lp-inall h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.lp-inall ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin:0;padding:0;list-style:none}
+.lp-inall li{display:flex;align-items:center;gap:12px;min-width:0;font-size:14px;line-height:1.3}
+.lp-inall li span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lp-trustl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:1120px;margin:28px auto 0;padding:0;list-style:none}
+.lp-trustl li{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.2 var(--sf);color:var(--l2);letter-spacing:-.01em}
+.lp-trustl li svg{color:#0b0b0c}
+@media (max-width:980px){.lp-inall{grid-template-columns:minmax(0,1fr)}.lp-inall ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.lp-plans{grid-template-columns:minmax(0,1fr);max-width:520px}.lp-pd{min-height:0}.lp-plan.y{order:-1;top:0;margin-bottom:0}.lp-px{min-height:0}.lp-inall{max-width:520px}.lp-trustl{max-width:520px;display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:14px 16px}}
+@media (max-width:560px){.lp-inall ul{grid-template-columns:minmax(0,1fr)}}
+
+/* the year plan (Artur, 10 Dec 2026): our isometric city, in the dark, behind the top of the card and melting into its black */
+.lp-plan.y{overflow:hidden;isolation:isolate}
+.lp-plan.y>:not(.lp-pmap){position:relative;z-index:1}
+.lp-pmap{position:absolute;left:0;right:0;top:0;height:min(330px,72%);z-index:0;pointer-events:none;
+ -webkit-mask:linear-gradient(to bottom,#000 0,#000 34%,transparent 100%);mask:linear-gradient(to bottom,#000 0,#000 34%,transparent 100%)}
+.lp-pmap::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 40%,rgba(11,11,12,.55),rgba(11,11,12,.1) 70%)}
+.lp-pmap .lp-isov{position:absolute;left:50%;top:50%;width:210%;height:auto;aspect-ratio:1600/720;transform:translate(-44%,-62%)}
+.lp-pmap .lp-isov .dest{display:none}
+.lp-pmap .lp-isov .rd{fill:#0b0b0c}
+.lp-pmap .lp-isov .lot rect{fill:#151517;stroke:#232326}
+.lp-pmap .lp-isov .ln{stroke:#222225}
+.lp-pmap .lp-isov .rb{fill:#0b0b0c;stroke:#232326}
+.lp-pmap .lp-isov .ri{fill:#151517;stroke:#232326}
+.lp-pmap .lp-isov .t{fill:#2a2a2e;stroke:#3a3a3f}
+.lp-pmap .lp-isov .l{fill:#1b1b1e;stroke:#2c2c30}
+.lp-pmap .lp-isov .r{fill:#121214;stroke:#26262a}
+.lp-pmap .lp-isov .t.w{fill:#3a3a40}
+.lp-pmap .lp-isov .rt{stroke:#6f97f0}
+.lp-pmap .lp-isov .rt-glow{stroke:#6f97f0;opacity:.22}
+.lp-pmap .lp-isov .dest .sh{fill:rgba(0,0,0,.5)}
+.lp-pmap .lp-isov .dest line{stroke:#fff}
+.lp-pmap .lp-isov .dest circle{fill:#fff}
+.lp-pmap .lp-isov .dest circle+path{fill:#0b0b0c}
+.lp-pmap .lp-isov .rt-run{opacity:.9;animation:lpRun 3.2s cubic-bezier(.45,0,.35,1) 1s infinite both}
+.lp-pmap .lp-isov .rt-halo{opacity:.45;animation:lpRun 3.2s cubic-bezier(.45,0,.35,1) 1s infinite both}
+@media (prefers-reduced-motion:reduce){.lp-pmap .lp-isov .rt-run,.lp-pmap .lp-isov .rt-halo{animation:none;opacity:0}}
+.lp-pmap .lp-isov .dest g>path:first-child{fill:#fff}
+.lp-pmap .lp-isov .dest g>path[stroke]{stroke:#0b0b0c}
 </style>
 </head>
 <body>
@@ -2996,7 +3708,9 @@ calF:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 2.5a1 1 
 carF:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M7.3 6h9.4a2.5 2.5 0 0 1 2.3 1.6l1.6 4.2c.6.4 1 1.1 1 1.9v4.8a1 1 0 0 1-1 1h-1.7a1 1 0 0 1-1-1V17H6.1v1.5a1 1 0 0 1-1 1H3.4a1 1 0 0 1-1-1v-4.8c0-.8.4-1.5 1-1.9L5 7.6A2.5 2.5 0 0 1 7.3 6zm-.4 2.3L5.8 11.5h12.4l-1.1-3.2a.8.8 0 0 0-.7-.5H7.6a.8.8 0 0 0-.7.5zM6.5 15.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm11 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/>',
 giftF:'<path fill="currentColor" stroke="none" d="M3.5 8.5h7.75V12H3.5a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5zM12.75 8.5h7.75a.5.5 0 0 1 .5.5v2.5a.5.5 0 0 1-.5.5h-7.75zM4.5 13.5h6.75V21H6a1.5 1.5 0 0 1-1.5-1.5zM12.75 13.5h6.75v6A1.5 1.5 0 0 1 18 21h-5.25z"/><path d="M12 8.5C10.6 5.6 7.2 4.6 7.2 6.9c0 1.3 2.2 1.6 4.8 1.6zm0 0c1.4-2.9 4.8-3.9 4.8-1.6 0 1.3-2.2 1.6-4.8 1.6z"/>',
 userF:'<circle cx="12" cy="7.8" r="4.3" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M3.6 19.6c1.2-3.6 4.4-6 8.4-6s7.2 2.4 8.4 6a1 1 0 0 1-1 1.4H4.6a1 1 0 0 1-1-1.4z"/>'});
-const MARK=(s=28)=>`<svg class="mark" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9.5" fill="#1c1c1e"/><rect x=".5" y=".5" width="39" height="39" rx="9" fill="none" stroke="#fff" stroke-opacity=".16"/><path d="M8.5 27.5C16 26 23 20.5 31.5 11" fill="none" stroke="#f2f2f7" stroke-width="3.2" stroke-linecap="round"/><path d="M8.5 33C14.5 32.2 19.5 29.5 24 25.5" fill="none" stroke="#f2f2f7" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+/* the app icon is an iOS-style squircle (superellipse n=5, continuous corners), not a rounded square — Artur, 9 Dec 2026 */
+const SQ40='M40.00 20.00L39.98 26.72L39.93 28.86L39.85 30.40L39.72 31.65L39.57 32.70L39.38 33.62L39.15 34.43L38.88 35.16L38.58 35.81L38.23 36.40L37.84 36.93L37.41 37.41L36.93 37.84L36.40 38.23L35.81 38.58L35.16 38.88L34.43 39.15L33.62 39.38L32.70 39.57L31.65 39.72L30.40 39.85L28.86 39.93L26.72 39.98L20.00 40.00L13.28 39.98L11.14 39.93L9.60 39.85L8.35 39.72L7.30 39.57L6.38 39.38L5.57 39.15L4.84 38.88L4.19 38.58L3.60 38.23L3.07 37.84L2.59 37.41L2.16 36.93L1.77 36.40L1.42 35.81L1.12 35.16L0.85 34.43L0.62 33.62L0.43 32.70L0.28 31.65L0.15 30.40L0.07 28.86L0.02 26.72L0.00 20.00L0.02 13.28L0.07 11.14L0.15 9.60L0.28 8.35L0.43 7.30L0.62 6.38L0.85 5.57L1.12 4.84L1.42 4.19L1.77 3.60L2.16 3.07L2.59 2.59L3.07 2.16L3.60 1.77L4.19 1.42L4.84 1.12L5.57 0.85L6.38 0.62L7.30 0.43L8.35 0.28L9.60 0.15L11.14 0.07L13.28 0.02L20.00 0.00L26.72 0.02L28.86 0.07L30.40 0.15L31.65 0.28L32.70 0.43L33.62 0.62L34.43 0.85L35.16 1.12L35.81 1.42L36.40 1.77L36.93 2.16L37.41 2.59L37.84 3.07L38.23 3.60L38.58 4.19L38.88 4.84L39.15 5.57L39.38 6.38L39.57 7.30L39.72 8.35L39.85 9.60L39.93 11.14L39.98 13.28Z';
+const MARK=(s=28)=>`<svg class="mark" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="${SQ40}" fill="#1c1c1e"/><path d="${SQ40}" transform="translate(.5 .5) scale(.975)" fill="none" stroke="#fff" stroke-opacity=".16"/><path d="M8.5 27.5C16 26 23 20.5 31.5 11" fill="none" stroke="#f2f2f7" stroke-width="3.2" stroke-linecap="round"/><path d="M8.5 33C14.5 32.2 19.5 29.5 24 25.5" fill="none" stroke="#f2f2f7" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const INK=(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28C14.5 26.4 22.5 20.2 33 9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M6 34C12.8 33.1 18.5 30 23.6 25.5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2.8" stroke-linecap="round"/></svg>`;
 const GUI=`<svg class="ps-g" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28C14.5 26.4 22.5 20.2 33 9" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/><path d="M6 34C12.8 33.1 18.5 30 23.6 25.5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round"/></svg>`;
 const fmtB=n=>num(n)+'<i class="cur">\u00a0'+CUR+'</i>';
@@ -3242,7 +3956,7 @@ function notes(){const k=S.mode==='owner'?'o-'+(S.ow.scr?'more':S.ow.tab):S.scre
 function screen(){switch(S.screen){case'intro':return intro();case'welcome':return welcome();case'onboard':return onboard();case'garage':return garage();case'car':return carScreen();case'addcar':return addcar();case'book':return book();case'bkd':return bkd();case'loyalty':return loyalty();case'notif':return notif();case'payments':return payments();case'profile':return profile();case'location':return locScreen();case'driver':return driver();case'services':return services();case'history':return historyScr();default:return home()}}
 function phone(){const ow=S.mode==='owner',s=ow?'owner':S.screen,showTabs=ow||!['intro','welcome','onboard','book','car'].includes(s),TB=ow?OTABS:TABS,t=ow?S.ow.tab:TABOF[s]||'home',bleed=['intro','car','location'].includes(s),n=new Date(),ti=Math.max(0,TB.findIndex(x=>x[0]===t));
 return`<div class="phone"><i class="pbtn" aria-hidden="true"></i><div class="scr${ow?' own':''}${bleed?' bleed':''}${s==='intro'?' dk':''}"><div class="sb"><span>${pad(n.getHours())}:${pad(n.getMinutes())}</span><i class="isl"></i><span class="sbi">${SBI}</span></div><div class="view" id="view"><div class="vin">${ow?ownerScr():screen()}</div></div>${s==='book'?bbar():s==='car'?cbar():''}${showTabs?`<nav class="tabs" aria-label="${$t('Розділи')}"><i class="tab-pill" data-k="tabs" style="--i:${ti}"></i>${TB.map(([k,l,i])=>`<button class="tab${t===k?' on':''}" data-a="${ow?'o-tab':'tab'}" data-v="${k}"${t===k?' aria-current="page"':''}>${ic(t===k&&IC[i+'F']?i+'F':i,26)}<span>${l}</span></button>`).join('')}</nav>`:''}${S.sheet?sheet():''}${S.qrf?qrFull():''}${S.toast?banner():''}${S.paying?payingUI():''}<i class="hi" aria-hidden="true"></i>${!APP&&(showTabs||s==='welcome')?`<button class="demo-fab" data-a="sheet" data-v="demo" aria-label="${$t('Меню демонстрації')}">${ic('layers',22)}</button>`:''}</div></div>`}
-function stage(){const m=S.mode;if(m==='site')return site();const sw=`<div class="mswitch">${MODES.map(([k,t])=>`<button class="chip${m===k?' on':''}" data-a="mode" data-v="${k}">${t}</button>`).join('')}${langSeg('msw')}</div>`;return`<div class="stage ${m==='owner'?'app':m}">${rail()}${m==='app'||m==='owner'?`<div class="center">${phone()}</div>${notes()}`:`<div class="wide" id="wide">${sw}${m==='admin'?admin():ds()}</div>`}</div>`}
+function stage(){const m=S.mode;if(m==='site')return lpUk(promo);if(m==='site1')return site();const sw=`<div class="mswitch">${MODES.map(([k,t])=>`<button class="chip${m===k?' on':''}" data-a="mode" data-v="${k}">${t}</button>`).join('')}${langSeg('msw')}</div>`;return`<div class="stage ${m==='owner'?'app':m}">${rail()}${m==='app'||m==='owner'?`<div class="center">${phone()}</div>${notes()}`:`<div class="wide" id="wide">${sw}${m==='admin'?admin():ds()}</div>`}</div>`}
 
 /* ---------- live wash: stages, timer, dot ring (Expiratory) ---------- */
 const STG=L10({ext:[['Передмийка','drop',.2],['Активна піна','spray',.2],['Ручна мийка','drop',.4],['Сушіння','spark',.2,1]],
@@ -3840,6 +4554,380 @@ const no=()=>{toast($t('Місце не визначено'),$t('Оберіть 
 navigator.geolocation.getCurrentPosition(p=>wxSet({id:'me',at:[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)]}),no,{timeout:9000,maximumAge:6e5})}
 setTimeout(wxLoad,0);addEventListener('online',()=>wxLoad());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wxLoad()});
 
+/* ---------- the landing: one page whose structure follows the chosen reference, in the app's light tokens ---------- */
+/* a test page: its buttons lead nowhere yet, only the anchors scroll (Artur, 2026-12-08) */
+/* the first landing stays at #landing-v1 (site() in 37-site.js).
+   The landing is Ukrainian only (Artur, 2026-12-08): it renders in Ukrainian whatever the app's language, and its phrases need no English */
+const lpUk=f=>{const l=LANG;LANG='uk';try{return f()}finally{LANG=l}};
+/*i18n-off*/
+const lpIn=(i=0)=>` data-in style="--i:${i}"`;
+/* an iPhone around one of the app's own screens (test/landshots.cjs makes them) */
+/* a realistic iPhone in Silver (Artur, 9 Dec 2026, chosen from four): polished steel band with a dark lip, side buttons, black bezel, and a Dynamic Island with
+   its camera lens laid exactly over the island the app draws in its own screenshots */
+const lpPhone=(src,alt,cls='')=>`<div class="lp-ph ${cls}"><i class="lp-pbt a"></i><i class="lp-pbt v1"></i><i class="lp-pbt v2"></i><i class="lp-pbt pw"></i><i class="lp-ant t1"></i><i class="lp-ant t2"></i><i class="lp-ant l1"></i><i class="lp-ant r1"></i><div class="lp-phs"><span class="lp-phi"><img src="${src}" alt="${alt}" width="736" height="1644" loading="lazy" decoding="async"><span class="lp-isl"></span></span></div></div>`;
+/* a schematic Kyiv: the Dnipro, the main roads, the ring road, and the way from Khreshchatyk to each wash.
+   Not to scale, a picture of the idea: the app builds the real route from where the driver is */
+/* the street grid under the map: hairline lines every few metres, as on a light navigation map (Artur's reference, 8 Dec 2026) */
+function lpGrid(x0,y0,x1,y1,dx,dy){let d='';for(let x=x0;x<=x1;x+=dx)d+=`M${x} ${y0}V${y1}`;for(let y=y0;y<=y1;y+=dy)d+=`M${x0} ${y}H${x1}`;return d}
+/* the pay card: a small live payment sheet. Over and over it picks the next way to pay, the button is pressed,
+   Face ID (or the bank) confirms, and it says paid; paying with points takes 30% off (Artur, 8 Dec 2026: make the block more interesting) */
+const LPPM=[['apple','Apple Pay'],['google','Google Pay'],['card','Картка'],['pts','Бали']];
+const LPFID='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8V5a3 3 0 0 1 3-3h3M20 2h3a3 3 0 0 1 3 3v3M26 20v3a3 3 0 0 1-3 3h-3M8 26H5a3 3 0 0 1-3-3v-3M9.5 10v2M18.5 10v2M14 10v5.5h-1.2M10 19.2c2.3 2 5.7 2 8 0"/></svg>';
+function lpPaySheet(){const full=950,pts=Math.round(full*.7);
+return`<div class="lp-paysh" data-m="0" data-st="idle" aria-hidden="true">
+<div class="lp-ps-top"><span class="lp-ps-t"><b>Комплексна мийка</b><small>Центр · бокс 2 · завтра, 10:30</small></span><span class="lp-ps-sum"><s>${fmt(full)}</s><b class="f">${fmt(full)}</b><b class="d">${fmt(pts)}</b></span></div>
+<div class="lp-ps-ms">${LPPM.map(([k,n],i)=>`<span class="lp-ps-m" data-i="${i}">${k==='pts'?`<span class="pmk pk-pt">${ic('gift',18)}<b>−30%</b></span>`:PMARK[k]}<em>${n}</em></span>`).join('')}</div>
+<div class="lp-ps-btn"><span class="go">Сплатити <b class="f">${fmt(full)}</b><b class="d">${fmt(pts)}</b></span><span class="fid">${LPFID}</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Оплачено</span></div>
+</div>`}
+function lpPay(w){const sh=w.querySelector('.lp-paysh');if(!sh||RM.matches||!window.IntersectionObserver)return()=>{};
+let tm=[],m=0,on=false;const clr=()=>{tm.forEach(clearTimeout);tm=[]},at=(ms,f)=>tm.push(setTimeout(f,ms));
+const cycle=()=>{sh.dataset.m=m;sh.dataset.st='idle';at(1100,()=>sh.dataset.st='press');at(1300,()=>sh.dataset.st='scan');at(2500,()=>sh.dataset.st='done');at(4100,()=>{m=(m+1)%LPPM.length;cycle()})};
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!on){on=true;cycle()}else if(!x.isIntersecting&&on){on=false;clr();sh.dataset.st='idle'}}),{threshold:.4});
+ob.observe(sh);return()=>{ob.disconnect();clr()}}
+/* the Wallet cards take turns (Artur, 9 Dec 2026): the front card slides out to the right and tucks in behind,
+   the others step forward, and a gloss runs across the new front one; tilted in perspective so they feel solid */
+/* notifications (Artur, 9 Dec 2026): a live stream — every 2.4s the next stage drops in at the front with a spring, the rest
+   step back and fade, the oldest lifts away and waits below to come round again (confirmed → in work → ready → points) */
+/* admin tabs: they switch the laptop and phone screens, and run on their own while the block is in view until someone picks one.
+   On the schedule a booking arrives: a notification drops in and the new black block lights up on both screens */
+function lpAdmin(w){const box=w.querySelector('.lp-adm');if(!box)return()=>{};
+const tabs=[...box.querySelectorAll('.lp-admf button')],v=box.querySelector('.lp-admv'),DUR=5500;let k=0,tm=[],auto=!RM.matches,on=false,cyc=0;
+const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+const set=(n,user)=>{clr();k=n;const key=tabs[n].dataset.k;
+  tabs.forEach((t,i)=>{t.classList.toggle('on',i===n);t.setAttribute('aria-selected',i===n);t.classList.remove('run')});
+  v.classList.remove('nb','nb2');const prev=v.dataset.k||'overview';v.dataset.k=key;
+  box.querySelectorAll('.lp-as').forEach(im=>{const was=im.dataset.k===prev&&prev!==key;im.classList.toggle('out',was);im.classList.toggle('on',im.dataset.k===key)});
+  if(prev!==key&&!RM.matches){v.classList.remove('lp-swap');void v.offsetWidth;v.classList.add('lp-swap');tm.push(setTimeout(()=>{v.classList.remove('lp-swap');box.querySelectorAll('.lp-as.out').forEach(im=>im.classList.remove('out'))},1100))}
+  if(key==='schedule'){if(RM.matches)v.classList.add('nb','nb2');else{tm.push(setTimeout(()=>v.classList.add('nb'),900));tm.push(setTimeout(()=>v.classList.add('nb2'),1350))}}
+  if(auto&&on){void tabs[n].offsetWidth;tabs[n].classList.add('run');tm.push(setTimeout(()=>set((k+1)%tabs.length),key==='schedule'?DUR+1500:DUR))}};
+const ck=e=>{const b=e.target.closest('.lp-admf button');if(!b)return;auto=false;box.classList.add('man');set(tabs.indexOf(b),true)};
+box.addEventListener('click',ck);
+const ob=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!on){on=true;set(k)}else if(!x.isIntersecting&&on){on=false;clr();tabs.forEach(t=>t.classList.remove('run'))}}),{threshold:.35}):null;
+if(ob)ob.observe(v);else set(0);
+return()=>{clr();box.removeEventListener('click',ck);if(ob)ob.disconnect()}}
+function lpPush(w){const box=w.querySelector('.lp-ns');if(!box||RM.matches||!window.IntersectionObserver)return()=>{};
+const ns=[...box.querySelectorAll('.lp-n')];box.style.setProperty('--nh2',ns[0].offsetHeight+'px');box.classList.add('live');let tm=0,on=false;
+const slot=c=>{const k=[...c.classList].find(k=>/^s\d$/.test(k));return k?+k.slice(1):3};
+const step=()=>{let old;ns.forEach(c=>{const n=slot(c);c.classList.remove('s'+n);if(n)c.classList.add('s'+(n-1));else{old=c;c.classList.add('out')}});
+  /* the one that left the top is moved below out of sight, ready to come in next time */
+  tm=setTimeout(()=>{old.classList.add('jump');old.classList.remove('out');old.classList.add('s3');void old.offsetHeight;old.classList.remove('jump');tm=setTimeout(step,1700)},700)};
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!on){on=true;tm=setTimeout(step,900)}else if(!x.isIntersecting&&on){on=false;clearTimeout(tm)}}),{threshold:.4});
+ob.observe(box);return()=>{ob.disconnect();clearTimeout(tm)}}
+function lpSvcUi(w){const box=w.querySelector('.lp-svc');if(!box)return()=>{};const car=box.querySelector('.lp-carv'),sv=box.querySelector('.lp-sv');let pin=null;
+const lit=z=>{const on=new Set(z?z.split(' '):[]);car.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('on',on.has(e.dataset.z)));car.classList.toggle('dim',on.size>0)};
+const act=b=>{box.querySelectorAll('.lp-sl button').forEach(x=>x.classList.toggle('on',x===b));lit(b?b.dataset.z:'')};
+const over=e=>{const b=e.target.closest('.lp-sl button');if(b)act(b)};
+const out=e=>{if(!sv.contains(e.relatedTarget))act(pin)};
+const click=e=>{const t=e.target.closest('.lp-stabs button');if(t){const i=+t.dataset.t;box.querySelectorAll('.lp-stabs button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
+  const c=lpSvcCols(i);box.querySelectorAll('.lp-sl').forEach((u,k)=>{u.innerHTML=c[k];u.classList.remove('chg');void u.offsetWidth;u.classList.add('chg')});pin=null;act(null);return}
+  const b=e.target.closest('.lp-sl button');if(b){pin=pin===b?null:b;act(pin)}};
+sv.addEventListener('mouseover',over);sv.addEventListener('mouseout',out);sv.addEventListener('focusin',over);box.addEventListener('click',click);
+return()=>{sv.removeEventListener('mouseover',over);sv.removeEventListener('mouseout',out);sv.removeEventListener('focusin',over);box.removeEventListener('click',click)}}
+function lpTiers(w){const box=w.querySelector('.lp-cards');if(!box||RM.matches||!window.IntersectionObserver)return()=>{};
+const cs=[...box.querySelectorAll('.lp-card')];let tm=[],on=false;const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+const slot=c=>+[...c.classList].find(k=>/^s\d$/.test(k)).slice(1),put=(c,n)=>{c.classList.remove('s0','s1','s2','lift');c.classList.add('s'+n)};
+const step=()=>{const f=cs.find(c=>slot(c)===2);f.classList.add('lift');
+  tm.push(setTimeout(()=>{cs.forEach(c=>{const n=slot(c);put(c,c===f?0:n+1)})},460));tm.push(setTimeout(step,3000))};
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!on){on=true;tm.push(setTimeout(step,1400))}else if(!x.isIntersecting&&on){on=false;clr();cs.forEach(c=>c.classList.remove('lift'))}}),{threshold:.4});
+ob.observe(box);return()=>{ob.disconnect();clr()}}
+/* white clay cars, 3/4 front (Artur, 10 Dec 2026, after his clay-render reference): rendered offline by an SDF raymarcher
+   (scratchpad clay/render.html) to transparent WebP, one shared crop so the real sizes stay comparable */
+/* body-type tiles above the route card title (Artur, 9 Dec 2026): same icons and look as the app's «Тип кузова» picker, sedan selected */
+const LPCARI={sedan:'img/land/car-sedan.webp',hatch:'img/land/car-hatch.webp',cuv:'img/land/car-cuv.webp',van:'img/land/car-van.webp'};
+const lpBodies=()=>`<div class="lp-bds" aria-hidden="true">${['sedan','hatch','cuv','van'].map((b,i)=>`<span class="lp-bdt${i?'':' on'}" style="--i:${i}"><img class="lp-c3" src="${LPCARI[b]}" alt="" width="300" height="179" decoding="async"><small>${BODYN[b]}</small></span>`).join('')}</div>`;
+/* the landing's own demo network: three washes in Kyiv on the schematic map (the app itself now has one wash in Dnipro, 10-base.js) */
+const LPLOCS=[{id:'c',name:'Silverline Центр',addr:'вул. Набережна, 12'},{id:'p',name:'Silverline Парк',addr:'Берестейський просп., 54'},{id:'a',name:'Silverline Кільцева',addr:'Кільцева дорога, 7'}];
+function lpMap(){const L=Object.fromEntries(LPLOCS.map(l=>[l.id,l]));
+/* three separate ways out of Khreshchatyk: north to the embankment, west along Beresteiskyi, south-west to the ring road */
+const S0=[400,182],W={c:[452,158],p:[150,160],a:[66,248]};
+/* each way draws itself from the user to its wash, the pin lands, then a bulge keeps flowing along it, like something pushed through a rubber tube */
+const DL={a:0,p:.35,c:.7};
+const RT={c:'M400 182L398.7 162Q398 150 410 151.8L452 158',p:'M400 182L330 176C280 172 220 168 150 160',a:'M400 182L403.5 207Q404 215 403.8 222L403.4 230Q403 240 393 240.2L66 248'};
+/* wash marker: a black brand dot on the spot and a white callout card with the name and address, like a pinned place in Apple Maps */
+const CAR='<path d="M-5.5 3V-.5L-3.6-4.2C-3.3-4.8-2.8-5-2.2-5H2.2C2.8-5 3.3-4.8 3.6-4.2L5.5-.5V3M-5.5-.5H5.5M-5.5 3H5.5M-3.8 3V4.6M3.8 3V4.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
+const poi=(k,at)=>{const [x,y]=W[k],l=L[k],nm=short(l.name),ad=l.addr,w=Math.round(48+Math.max(nm.length*6.6,ad.length*4.75)),h=38;
+ const [cx,cy,st]=at==='t'?[-w/2,-h-15,`M-6 ${-15}L0 -9L6 ${-15}Z`]:[-18,15,'M-6 15L0 9L6 15Z'];
+ return`<g class="lp-poi" data-k="${k}" transform="translate(${x} ${y})" style="--d:${DL[k]}s"><g class="lp-cal"><path class="lp-cst" d="${st}"/><rect class="lp-cbg" x="${cx}" y="${cy}" width="${w}" height="${h}" rx="11"/><rect x="${cx+7}" y="${cy+7}" width="24" height="24" rx="7" fill="#0b0b0c"/><g transform="translate(${cx+19} ${cy+19.5}) scale(1.05)">${CAR}</g><text x="${cx+38}" y="${cy+17}" class="n">${nm}</text><text x="${cx+38}" y="${cy+29.5}" class="a">${ad}</text></g><g class="lp-pin"><circle class="lp-pr" r="7.5"/><circle r="2.6" fill="#fff"/></g></g>`};
+const lbl=(x,y,r,t,c='')=>`<text class="lp-ml${c}" transform="translate(${x} ${y}) rotate(${r})">${t}</text>`;
+const MAJ=['M398 150C340 120 260 90 180 70L-10 40','M404 215L403 240C398 280 390 320 384 370','M398 150L452 158','M415 262C440 220 448 180 455 140S468 70 462-10','M430 226L612 254','M455 40L612 62','M560 180L690 152','M400 182L330 176C280 172 220 168 150 160L40 150L-10 146','M403 240L0 250','M398 150L404 215'];
+return`<svg viewBox="0 0 680 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема Києва: три маршрути від Хрещатика до мийок Silverline">
+<defs><radialGradient id="lpvg" cx="62%" cy="55%" r="75%"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#e9e9ec" stop-opacity=".9"/></radialGradient>
+<clipPath id="lplb"><path d="M506-10C498 60 516 120 540 180S618 300 678 370H700V-10Z"/></clipPath><clipPath id="lprb"><path d="M450-10C442 60 460 120 484 180S562 300 622 370H-10V-10Z"/></clipPath></defs>
+<rect width="680" height="360" fill="#f8f8f9"/>
+<g fill="none" stroke="#e9e9ec" stroke-width=".75"><g clip-path="url(#lprb)"><path transform="rotate(-3 340 180)" d="${lpGrid(-60,-60,560,420,26,17)}"/></g><g clip-path="url(#lplb)"><path transform="rotate(24 600 180)" d="${lpGrid(420,-80,820,460,24,19)}"/></g></g>
+<g fill="none" stroke="#e2e2e5" stroke-width=".8"><path d="M150 40c40-14 84-6 96 20s-30 40-70 38-60-44-26-58Z"/><path d="M90 284c50-20 130-12 160 22s-10 64-80 62-120-62-80-84Z"/><path d="M420 104c14-6 26 4 24 18s-16 22-26 14-8-28 2-32Z"/></g>
+<path d="M478-10C470 60 488 120 512 180S590 300 650 370" fill="none" stroke="#e8e9ec" stroke-width="56" stroke-linecap="round"/>
+<path d="M478-10C470 60 488 120 512 180S590 300 650 370" fill="none" stroke="#f1f2f4" stroke-width="53" stroke-linecap="round"/>
+<g fill="none" stroke="#e8e9ec" stroke-width=".8"><ellipse cx="500" cy="118" rx="12" ry="34" transform="rotate(-14 500 118)"/><ellipse cx="560" cy="246" rx="10" ry="30" transform="rotate(-38 560 246)"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#e1e1e5" stroke-width="7.5">${MAJ.map(d=>`<path d="${d}"/>`).join('')}</g><g stroke="#fff" stroke-width="5.5">${MAJ.map(d=>`<path d="${d}"/>`).join('')}</g>
+<path d="M90-10C66 50 52 110 54 151C56 190 58 210 62 230S120 340 160 370" stroke="#dcdce0" stroke-width="9"/><path d="M90-10C66 50 52 110 54 151C56 190 58 210 62 230S120 340 160 370" stroke="#fff" stroke-width="6.5"/></g>
+<rect width="680" height="360" fill="url(#lpvg)"/>
+<g transform="rotate(-3 340 180)">${lbl(250,124,0,'бульв. Шевченка',' s')}${lbl(150,209,0,'вул. Саксаганського',' s')}${lbl(270,294,0,'Деміївська',' s')}${lbl(296,40,0,'Олеся Гончара',' s')}${lbl(206,256,90,'Велика Васильківська',' s')}${lbl(331,60,90,'Володимирська',' s')}</g>
+${lbl(566,86,24,'Дніпровська наб.',' s')}${lbl(578,300,24,'вул. Ревуцького',' s')}
+${lbl(527,172,62,'Дніпро',' w')}${lbl(218,160,-4,'Берестейський просп.')}${lbl(44,120,-84,'Кільцева дорога')}${lbl(436,292,-62,'Набережне шосе')}${lbl(240,236,-1.4,'Повітрофлотський просп.')}${lbl(414,206,0,'Хрещатик')}
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">${['a','p','c'].map(k=>`<g class="lp-way" data-k="${k}" data-d="${DL[k]}"><path class="lp-rc" d="${RT[k]}" stroke="#fff" stroke-width="11"/><path class="lp-rt" d="${RT[k]}" stroke="#000" stroke-width="5"/><path class="lp-flow" fill="#000"/></g>`).join('')}</g>
+${poi('c','t')}${poi('p','t')}${poi('a','b')}
+<g class="lp-me" transform="translate(${S0[0]} ${S0[1]})"><circle class="lp-halo" r="20" fill="rgba(0,122,255,.22)"/><circle r="9" fill="#fff" class="lp-mering"/><circle r="6.5" fill="#007aff"/></g>
+</svg>`}
+/* pricing (Artur, 10 Dec 2026): month 500 ₴, year = ten months (5 000 ₴, ≈417 ₴ a month, two months free), custom build.
+   the price covers the whole network, any number of washes (Artur, 10 Dec 2026) */
+const LPPLANS=()=>[
+ {k:'m',n:$t('Місяць'),d:$t('Щоб спокійно запустити мийку в застосунку.'),p:500,u:$t('₴ / міс'),s:$t('За всю мережу · оплата щомісяця'),cta:$t('Почати'),mo:[12,0],ml:[$t('12 місяців оплати'),'6 000 ₴']},
+ {k:'y',n:$t('Рік'),tag:'−17%',d:$t('Те саме, але вигідніше на довгій дистанції.'),p:417,u:$t('₴ / міс'),s:$t('За всю мережу · 5 000 ₴ за рік'),cta:$t('Обрати річний'),mo:[10,2],ml:[$t('10 місяців оплати'),$t('2 у подарунок')]},
+ {k:'c',n:$t('Під ваш бізнес'),d:$t('Доробляємо застосунок під процеси вашої мережі.'),p:$t('Ціна за запитом'),s:$t('Оцінимо після короткої розмови'),cta:$t('Обговорити проєкт'),chips:[$t('Ваш бренд'),$t('Нові функції'),$t('Інтеграції'),$t('Пріоритетна підтримка')]}];
+/* everything every plan has, shown once under the cards */
+const LPINALL=()=>[['pin',$t('Уся мережа без доплати за кожну мийку')],['phone',$t('Застосунок для клієнтів на iOS і Android')],['chart',$t('Адмін-панель на ноутбуці й телефоні')],['clock',$t('Онлайн-запис і розклад боксів')],['qr',$t('Оплата в застосунку й в’їзд за QR')],['bell',$t('Бонуси й push-сповіщення')]];
+/* the line of promises under the plans: template copy for the demo landing (Artur, 10 Dec 2026), not measured facts */
+const LPTRUST=()=>[['clock',$t('Запуск за 7 днів')],['card',$t('0% комісії з онлайн-оплат')],['users',$t('Перенесемо вашу базу клієнтів')],['bell',$t('Підтримка 7 днів на тиждень')]];
+const lpPlan=(c,i)=>`<article class="lp-plan ${c.k}"${lpIn(i+2)}>${c.k==='y'?`<div class="lp-pmap" aria-hidden="true">${LPMAP}</div>`:''}<header><h3>${c.n}</h3>${c.tag?`<span class="lp-ptag">${c.tag}</span>`:''}</header><p class="lp-pd">${c.d}</p>
+<div class="lp-pp${c.u?'':' tx'}"><b${c.u?` data-n="${c.p}"`:''}>${c.p}</b>${c.u?`<span>${c.u}</span>`:''}</div><small class="lp-ps">${c.s}</small>
+<div class="lp-px">${c.mo?`<div class="lp-mo" aria-hidden="true">${Array.from({length:12},(_,j)=>`<i class="${j<c.mo[0]?'':'g'}" style="--j:${j}"></i>`).join('')}</div><div class="lp-mol"><span>${c.ml[0]}</span><span>${c.ml[1]}</span></div>`:`<ul class="lp-chips">${c.chips.map(t=>`<li>${t}</li>`).join('')}</ul>`}</div>
+<a class="lp-b${c.k==='y'?' inv':c.k==='m'?' ghost':''}" href="${LPTG}" target="_blank" rel="noopener">${c.cta}${lpArrow}</a></article>`;
+/* prices count up once the cards come in */
+function lpPrice(w){const box=w.querySelector('.lp-plans');if(!box||RM.matches||!window.IntersectionObserver)return()=>{};
+const bs=[...box.querySelectorAll('b[data-n]')];let raf=0,done=false;bs.forEach(b=>b.textContent='0');
+const run=()=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,4);bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!done){done=true;setTimeout(run,350);ob.disconnect()}}),{threshold:.35});ob.observe(box);
+return()=>{ob.disconnect();cancelAnimationFrame(raf);bs.forEach(b=>b.textContent=b.dataset.n)}}
+const LPNAV=()=>[['how',$t('Можливості')],['app',$t('Клієнтам')],['bonus',$t('Лояльність')],['price',$t('Тарифи')]];
+/* who it is for (Artur, 9 Dec 2026, after the appzen feature cards): three cards, each an eyebrow, a two-line title, a line,
+   three benefits with ticks and a screen of the app in a phone that rises out of the card's lower edge */
+const LPGC=[
+  ['Онлайн-запис','Записи без<br>дзвінків.','Клієнт сам обирає мийку, вільний час і послуги — адміністратору не треба тримати телефон. Запис одразу з’являється в розкладі боксів.',['Запис 24/7 без адміністратора','Вільні вікна рахуються автоматично','Розклад боксів в адмін-панелі'],'img/land/slots.jpg','Вибір часу запису на мийку'],
+  ['Бокси','Кожен бокс<br>працює на повну.','Експрес, стандарт і детейлінг: клієнт бачить, які бокси вільні та що в них роблять. Бокс на обслуговуванні вимикається одним перемикачем.',['Три типи боксів','Завантаження кожного боксу наживо','Вимкнений бокс зникає із запису'],'img/land/bays.jpg','Екран «Оберіть бокс»: експрес, стандарт і детейлінг'],
+  ['Детейлінг','Дорогі послуги<br>без сюрпризів.','Полірування, кераміка й хімчистка з ціною й тривалістю ще до запису. Клієнт оплачує в застосунку — менше узгоджень і порожніх вікон.',['Ціна залежить від кузова','Оплата до приїзду','Скасування — не пізніше ніж за 2 години'],'img/land/pay.jpg','Оплата запису в застосунку'],
+  ['Лояльність','Клієнти<br>повертаються.','Рівні Silver, Gold і Platinum з балами й знижками. Бонусна картка живе у Wallet клієнта й нагадує про вашу мийку.',['До 10% балами з візиту','Персональні знижки рівнів','Картка в Apple Wallet'],'img/land/loyalty.jpg','Бонусна картка й рівні лояльності']];
+const LPTICK='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const lpGCard=([e,t,d,b,img,alt],i)=>`<article class="lp-gk${i%2?' flip':''}" style="--i:${i}"><div class="lp-gkt"><span class="lp-eb">${e}</span><h3>${t}</h3><p>${d}</p><ul>${b.map(x=>`<li>${LPTICK}${x}</li>`).join('')}</ul></div><div class="lp-gkp">${lpPhone(img,alt,'gk')}</div></article>`;
+/* services on a car (Artur, 9 Dec 2026, after a car-spec layout): a top-view line drawing of a car between two columns of
+   services; pointing at a service lights up the part it treats. Two sets: wash and detailing. Names, time and prices come
+   from SERVICES. Zones: body (sides), hood, roof, trunk, glass, lights, tires, rims, seats, cargo, under */
+const LPSVC=[['Мийка',[['ext','body hood roof trunk glass'],['und','under'],['rim','rims'],['gls','glass'],['int','seats'],['trk','cargo trunk']]],
+  ['Детейлінг',[['pol','hood roof trunk body'],['cer','body hood roof trunk glass lights'],['hwx','body'],['dry','seats'],['tir','tires'],['lwx','hood roof trunk']]]];
+const lpDur=m=>m<60?m+' хв':(m%60?Math.floor(m/60)+' год '+m%60+' хв':m/60+' год');
+const lpSvcList=t=>lpUk(()=>LPSVC[t][1].map(([id,z])=>{const v=SERVICES.find(x=>x.id===id);return {id,z,n:v.name,x:v.desc,m:lpDur(v.d)+' · '+v.p.toLocaleString('uk-UA')+' ₴'}}));
+const lpSvcCol=(a)=>a.map(v=>`<li><button type="button" data-z="${v.z}"><small>${v.m}</small><b>${v.n}</b><span>${v.x}</span></button></li>`).join('');
+const lpSvcCols=t=>{const a=lpSvcList(t);return [lpSvcCol(a.slice(0,3)),lpSvcCol(a.slice(3))]};
+/* BMW M4 Competition (G82) from above: vector line drawing (centre-line strokes) from Artur's reference (9 Dec 2026), engine bay replaced by a closed hood;
+   lives in img/land/m4-top.svg. Each zone clips a blue copy of the drawing over the dimmed base */
+const LPCAR=`<svg class="lp-carv" viewBox="170 40 524 1070" role="img" aria-label="BMW M4 Competition згори: частини, які обробляє обрана послуга"><defs><clipPath id="lpz-body"><path d="M432 52C520 52 600 62 632 92C650 112 656 160 656 250C656 400 652 560 652 650C652 760 656 840 656 900C656 990 640 1040 610 1065C570 1090 500 1095 432 1095C364 1095 294 1090 254 1065C224 1040 208 990 208 900C208 840 212 760 212 650C212 560 208 400 208 250C208 160 214 112 232 92C264 62 344 52 432 52Z"/></clipPath><clipPath id="lpz-hood"><path d="M432 106C382 106 322 107 297 112C284 126 267 160 255 197C248 214 247 240 247 270L247 369L617 369L617 270C617 240 616 214 609 197C597 160 580 126 567 112C542 107 482 106 432 106Z"/></clipPath><clipPath id="lpz-glass"><path d="M262 418C360 408 505 408 602 418L578 580L288 580Z M246 440L262 428C272 560 282 720 290 860L264 862C254 720 248 580 246 440Z M618 440 L602 428 C592 560 582 720 574 860 L600 862 C610 720 616 580 618 440 Z M292 868C360 860 505 860 572 868L576 990C500 1004 364 1004 288 990Z"/></clipPath><clipPath id="lpz-seats"><path d="M270 440C360 432 505 432 594 440L572 860L292 860Z"/></clipPath><clipPath id="lpz-trunk"><path d="M286 1000C364 1010 500 1010 578 1000L590 1075C520 1092 344 1092 274 1075Z"/></clipPath><clipPath id="lpz-cargo"><path d="M300 1004C370 1013 494 1013 564 1004L572 1062C510 1076 354 1076 292 1062Z"/></clipPath><clipPath id="lpz-lights"><path d="M226 104C250 88 282 82 308 82L300 116C276 124 250 150 236 200L222 200Z M638 104 C614 88 582 82 556 82 L564 116 C588 124 614 150 628 200 L642 200 Z M236 990C240 1024 256 1052 282 1068L288 1036C270 1024 258 1006 252 986Z M628 990 C624 1024 608 1052 582 1068 L576 1036 C594 1024 606 1006 612 986 Z"/></clipPath><clipPath id="lpz-tires"><path d="M203 200L247 200L247 328L203 328Z M661 200 L617 200 L617 328 L661 328 Z M205 795L251 795L251 930L205 930Z M659 795 L613 795 L613 930 L659 930 Z"/></clipPath><clipPath id="lpz-rims"><path d="M214 214L240 214L240 300L214 300Z M650 214 L624 214 L624 300 L650 300 Z M216 816L244 816L244 906L216 906Z M648 816 L620 816 L620 906 L648 906 Z"/></clipPath></defs><use class="base" href="img/land/m4-top.svg#car"/><g class="zn" data-z="under"><path class="ud" d="M432 52C520 52 600 62 632 92C650 112 656 160 656 250C656 400 652 560 652 650C652 760 656 840 656 900C656 990 640 1040 610 1065C570 1090 500 1095 432 1095C364 1095 294 1090 254 1065C224 1040 208 990 208 900C208 840 212 760 212 650C212 560 208 400 208 250C208 160 214 112 232 92C264 62 344 52 432 52Z" transform="translate(432 574) scale(1.045 1.02) translate(-432 -574)"/><path class="ud" d="M212 257H652M214 862H650M432 300V840M412 900V1090M452 900V1090"/></g><g class="zn" data-z="body" clip-path="url(#lpz-body)"><path class="hl" d="M432 52C520 52 600 62 632 92C650 112 656 160 656 250C656 400 652 560 652 650C652 760 656 840 656 900C656 990 640 1040 610 1065C570 1090 500 1095 432 1095C364 1095 294 1090 254 1065C224 1040 208 990 208 900C208 840 212 760 212 650C212 560 208 400 208 250C208 160 214 112 232 92C264 62 344 52 432 52Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="hood" clip-path="url(#lpz-hood)"><path class="hl" d="M432 106C382 106 322 107 297 112C284 126 267 160 255 197C248 214 247 240 247 270L247 369L617 369L617 270C617 240 616 214 609 197C597 160 580 126 567 112C542 107 482 106 432 106Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="glass" clip-path="url(#lpz-glass)"><path class="hl" d="M262 418C360 408 505 408 602 418L578 580L288 580Z M246 440L262 428C272 560 282 720 290 860L264 862C254 720 248 580 246 440Z M618 440 L602 428 C592 560 582 720 574 860 L600 862 C610 720 616 580 618 440 Z M292 868C360 860 505 860 572 868L576 990C500 1004 364 1004 288 990Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="seats" clip-path="url(#lpz-seats)"><path class="hl" d="M270 440C360 432 505 432 594 440L572 860L292 860Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="trunk" clip-path="url(#lpz-trunk)"><path class="hl" d="M286 1000C364 1010 500 1010 578 1000L590 1075C520 1092 344 1092 274 1075Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="cargo" clip-path="url(#lpz-cargo)"><path class="hl" d="M300 1004C370 1013 494 1013 564 1004L572 1062C510 1076 354 1076 292 1062Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="lights" clip-path="url(#lpz-lights)"><path class="hl" d="M226 104C250 88 282 82 308 82L300 116C276 124 250 150 236 200L222 200Z M638 104 C614 88 582 82 556 82 L564 116 C588 124 614 150 628 200 L642 200 Z M236 990C240 1024 256 1052 282 1068L288 1036C270 1024 258 1006 252 986Z M628 990 C624 1024 608 1052 582 1068 L576 1036 C594 1024 606 1006 612 986 Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="tires" clip-path="url(#lpz-tires)"><path class="hl" d="M203 200L247 200L247 328L203 328Z M661 200 L617 200 L617 328 L661 328 Z M205 795L251 795L251 930L205 930Z M659 795 L613 795 L613 930 L659 930 Z"/><use href="img/land/m4-top.svg#car"/></g><g class="zn" data-z="rims" clip-path="url(#lpz-rims)"><path class="hl" d="M214 214L240 214L240 300L214 300Z M650 214 L624 214 L624 300 L650 300 Z M216 816L244 816L244 906L216 906Z M648 816 L620 816 L620 906 L648 906 Z"/><use href="img/land/m4-top.svg#car"/></g></svg>`;
+/* isometric city map behind the closing call to action (Artur, 9 Dec 2026, reference: pale isometric map, white blocks,
+   blue route, dark location puck): roads with lane markings; the route runs along road centre lines from the user to a
+   Silverline wash and is drawn under the buildings, so blocks in front hide it. Fades out into the footer. Deterministic */
+const LPMAP=(()=>{
+  const W=1600,H=720,OX=800,OY=330,C=.866,S=.5,P=230,R=52;
+  const pt=(x,y,z=0)=>[OX+(x-y)*C,OY+(x+y)*S-z];
+  const f=v=>Math.round(v*10)/10,ps=a=>a.map(([x,y])=>f(x)+','+f(y)).join(' ');
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const M=`matrix(${C} ${S} ${-C} ${S} ${OX} ${OY})`;
+  let lots='',boxes=[];
+  const N=4,wash=[0,-1];
+  for(let i=-N;i<N;i++)for(let j=-N;j<N;j++){
+    const x0=i*P+R/2,y0=j*P+R/2,s=P-R;
+    // a few merged/park lots keep the grid from looking mechanical
+    lots+=`<rect x="${x0}" y="${y0}" width="${s}" height="${s}" rx="20"/>`;
+    const r=rnd(),W0=i===wash[0]&&j===wash[1];if(r<.14&&!W0)continue;
+    const plan=i===wash[0]&&j===wash[1]?[[22,22,s-44,s-44,30]]:r<.45?[[16,16,s-32,s-32,20+rnd()*40]]:
+      r<.75?[[16,16,s-32,s/2-24,20+rnd()*46],[16,s/2+8,s-32,s/2-24,16+rnd()*34]]:
+      [[16,16,s/2-24,s-32,22+rnd()*52],[s/2+8,16,s/2-24,s/2-24,16+rnd()*30],[s/2+8,s/2+8,s/2-24,s/2-24,14+rnd()*36]];
+    for(const [a,b,w,d,h] of plan)boxes.push({x0:x0+a,y0:y0+b,x1:x0+a+w,y1:y0+b+d,h,wash:i===wash[0]&&j===wash[1]});
+  }
+  // lane markings: one dashed centre line per road stretch between intersections
+  let lanes='';for(let k=-N;k<=N;k++)for(let m=-N;m<N;m++){const a=m*P+R/2+14,b=(m+1)*P-R/2-14;
+    lanes+=`M${a} ${k*P}H${b}M${k*P} ${a}V${b}`}
+  // buildings and the two raised pins are painted back to front, so a block in front hides a pin's lower part
+  const items=boxes.map(o=>{const {x0,y0,x1,y1,h}=o;
+    const top=[pt(x0,y0,h),pt(x1,y0,h),pt(x1,y1,h),pt(x0,y1,h)];
+    const rgt=[pt(x1,y0,0),pt(x1,y1,0),pt(x1,y1,h),pt(x1,y0,h)];
+    const lft=[pt(x0,y1,0),pt(x1,y1,0),pt(x1,y1,h),pt(x0,y1,h)];
+    return {z:(x0+x1+y0+y1)/2,svg:`<polygon class="r" points="${ps(rgt)}"/><polygon class="l" points="${ps(lft)}"/><polygon class="t${o.wash?' w':''}" points="${ps(top)}"/>`}});
+  // route along road centre lines, rounded corners
+  const way0=[-130,P],way=[way0,[0,P],[0,-P],[P,-P],[P,-115]].map(([x,y])=>pt(x,y));
+  let d=`M${f(way[0][0])} ${f(way[0][1])}`;
+  for(let k=1;k<way.length-1;k++){const [a,b,c]=[way[k-1],way[k],way[k+1]];
+    const u=Math.hypot(b[0]-a[0],b[1]-a[1]),v=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(26,u/2,v/2);
+    const p1=[b[0]-(b[0]-a[0])/u*r,b[1]-(b[1]-a[1])/u*r],p2=[b[0]+(c[0]-b[0])/v*r,b[1]+(c[1]-b[1])/v*r];
+    d+=`L${f(p1[0])} ${f(p1[1])}Q${f(b[0])} ${f(b[1])} ${f(p2[0])} ${f(p2[1])}`}
+  const e=way[way.length-1];d+=`L${f(e[0])} ${f(e[1])}`;
+  const wt=e;
+  const u=way[0],ang=Math.atan2(way[1][1]-u[1],way[1][0]-u[0])*180/Math.PI+90;
+  const wEnd=[P,-115];
+  items.push({z:way0[0]+way0[1],svg:`<g class="dest you" transform="translate(${f(u[0])} ${f(u[1])})"><ellipse rx="22" ry="11" class="rip"/><ellipse rx="16" ry="8" class="sh"/><line y1="0" y2="-34"/><g transform="translate(-22 -78) scale(1.1)"><circle cx="20" cy="20" r="20" fill="#1c1c1e"/><path d="M20 10.5L28 29 20 24.6 12 29Z" fill="#fff" transform="rotate(${f(ang)} 20 20)"/></g></g>`},{z:wEnd[0]+wEnd[1],svg:`<g class="dest" transform="translate(${f(wt[0])} ${f(wt[1])})"><ellipse rx="16" ry="8" class="sh"/><line y1="0" y2="-34"/><g transform="translate(-22 -78) scale(1.1)"><path d="${SQ40}" fill="#1c1c1e"/><path d="M8.5 27.5C16 26 23 20.5 31.5 11" fill="none" stroke="#f2f2f7" stroke-width="3.2" stroke-linecap="round"/><path d="M8.5 33C14.5 32.2 19.5 29.5 24 25.6" fill="none" stroke="#f2f2f7" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/></g></g>`});
+  const bx=items.sort((p,q)=>p.z-q.z).map(o=>o.svg).join('');
+  return `<svg class="lp-isov" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="${W}" height="${H}" class="rd"/>
+<g transform="${M}"><g class="lot">${lots}</g><path class="ln" d="${lanes}"/><circle cx="${P}" cy="0" r="62" class="rb"/><circle cx="${P}" cy="0" r="34" class="ri"/></g>
+<g class="way"><path class="rt-glow" d="${d}" pathLength="1"/><path class="rt" d="${d}" pathLength="1"/><path class="rt-halo" d="${d}" pathLength="1"/><path class="rt-run" d="${d}" pathLength="1"/></g>
+<g class="bld">${bx}</g>
+</svg>`})();
+/* Google Play mark in its brand colours for the footer store badge */
+const LPGP='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a0ff" d="M3.6 2.2C3.4 2.5 3.3 2.9 3.3 3.3V20.7C3.3 21.1 3.4 21.5 3.6 21.8L13.4 12Z"/><path fill="#00d26a" d="M16.7 8.7 5 2C4.5 1.7 3.9 1.8 3.6 2.2L13.4 12Z"/><path fill="#ff3a44" d="M13.4 12 3.6 21.8C3.9 22.2 4.5 22.3 5 22L16.7 15.3Z"/><path fill="#ffc400" d="M16.7 8.7 13.4 12 16.7 15.3 20.3 13.2C21.2 12.7 21.2 11.3 20.3 10.8Z"/></svg>';
+const LPFAQ=()=>[
+  [$t('Що таке Silverline?'),$t('Застосунок для автомийок. Клієнти записуються, обирають бокс, оплачують і заїжджають за QR-кодом, а ви керуєте розкладом, послугами й бонусами в адмін-панелі.')],
+  [$t('Як підключити мою мийку?'),$t('Напишіть нам — покажемо демо на прикладі вашої мийки, внесемо бокси, послуги й ціни та налаштуємо бонусні рівні. Після цього мийка з’явиться в застосунку для клієнтів.')],
+  [$t('Чи можна додати свої послуги або функції?'),$t('Так. Застосунок адаптуємо під ваш бізнес: ваші послуги й ціни, бренд, бонусні правила та індивідуальні функції під процеси мийки.')],
+  [$t('Як клієнти платять?'),$t('Apple Pay, Google Pay, збереженою карткою або на місці. До 30% замовлення клієнт може сплатити балами. Чек одразу приходить у застосунок.')],
+  [$t('Що бачить адміністратор?'),$t('Розклад боксів, записи зі статусами, базу клієнтів з авто та історією візитів, виторг, середній чек і завантаження боксів. Статус запису змінюється в один дотик — клієнт одразу отримує сповіщення.')],
+  [$t('Чи можуть клієнти переносити запис?'),$t('Так, у застосунку. Скасування безкоштовне не пізніше ніж за 2 години до візиту — бокс одразу знову з’являється у вільних вікнах.')],
+  [$t('Як працюють бонуси?'),$t('Silver — 5% балами з кожного візиту. Gold — від 15 000 ₴ за весь час: 7% і знижка 5%. Platinum — від 30 000 ₴: 10% і знижка 10%. Бали діють 12 місяців.')]];
+/* the photo wall: the washes' own pictures and the app's screens, column by column */
+/* reviews from car-wash owners (Artur, 9 Dec 2026: landing speaks to wash owners). SAMPLE TEXTS for the prototype — not real
+   customers; replace with real reviews before publishing. No user counts or store attributions are claimed */
+const LPREV=[
+  ['Олена К.','власниця мийки, 2 бокси','2 груд. 2026','Телефон нарешті мовчить','Раніше адміністратор пів зміни відповідав на дзвінки. Тепер клієнти записуються самі, а ми просто бачимо розклад.'],
+  ['Максим Д.','мережа з 3 мийок','28 лист. 2026','Ціна без суперечок','Клієнт бачить вартість для свого кузова ще до запису. Розмов «а чому так дорого» на касі майже не лишилось.'],
+  ['Ірина П.','детейлінг-студія','25 лист. 2026','Детейлінг з передоплатою','Полірування й кераміку записують з оплатою наперед. Порожніх вікон через «передумав» стало помітно менше.'],
+  ['Андрій С.','власник мийки, 4 бокси','21 лист. 2026','Клієнти не стоять над душею','Статус змінюю в адмін-панелі — клієнту приходить «готово, можна забирати». Він чекає в кав’ярні, а не в боксі.'],
+  ['Наталія В.','керівниця мийки','18 лист. 2026','Бонуси, які працюють','Постійні клієнти тримаються за свій рівень Gold. Бонусна картка у Wallet нагадує про нас краще за будь-яку розсилку.'],
+  ['Олег Т.','мережа з 2 мийок','14 лист. 2026','Дві мийки — одна панель','Записи, бокси й виторг обох мийок бачу в одному місці. Вимкнув бокс на ремонт — він зник із запису за секунду.'],
+  ['Катерина Л.','власниця мийки','9 лист. 2026','Оплата до приїзду','Клієнт платить Apple Pay ще дорогою. На в’їзді лише QR-код — без каси й черги біля адміністратора.'],
+  ['Дмитро Р.','експрес-мийка','5 лист. 2026','Експрес-бокс завжди зайнятий','Ранкові вікна розбирають ще звечора. Клієнти бачать вільний час і записуються дорогою на роботу.'],
+  ['Юлія М.','мийка й хімчистка','1 лист. 2026','Виглядаємо як велика мережа','Власний застосунок, красиві сповіщення, чек у телефоні. Клієнти кажуть, що відчувається рівень.']];
+/* a laurel branch: a curved stem with leaves on both sides; the right one is mirrored in CSS */
+const LPLAUREL=(()=>{const P=[[22,50],[3,36],[11,4]],q=(t,i)=>(1-t)*(1-t)*P[0][i]+2*(1-t)*t*P[1][i]+t*t*P[2][i],d=(t,i)=>2*(1-t)*(P[1][i]-P[0][i])+2*t*(P[2][i]-P[1][i]);
+  let g='';for(let k=0;k<6;k++){const t=.1+k*.16,x=q(t,0),y=q(t,1),a=Math.atan2(d(t,1),d(t,0))*180/Math.PI+90;
+    for(const sd of [-1,1]){const r=a+sd*48,rad=(r-90)*Math.PI/180,cx=x+Math.cos(rad)*4.6,cy=y+Math.sin(rad)*4.6;g+=`<ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="2.3" ry="4.8" transform="rotate(${r.toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})"/>`}}
+  return `<svg class="lp-lau" viewBox="-4 -4 34 58" aria-hidden="true"><path d="M22 50Q3 36 11 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>${g}<ellipse cx="11.4" cy="1" rx="2.3" ry="5" transform="rotate(12 11.4 1)"/></svg>`})();
+/* reviewer photos: Unsplash stock portraits (Unsplash licence), downloaded with Artur's consent on 9 Dec 2026 — real people
+   who did not write these sample reviews; replace them together with the reviews before publishing */
+/* picture paths are spelled out in full: publish.py ships only the pictures whose paths it finds in the built page */
+const LPRVI=['img/land/rv/1.jpg','img/land/rv/2.jpg','img/land/rv/3.jpg','img/land/rv/4.jpg','img/land/rv/5.jpg','img/land/rv/6.jpg','img/land/rv/7.jpg','img/land/rv/8.jpg','img/land/rv/9.jpg'];
+LPREV.forEach((r,i)=>r[5]=LPRVI[i%LPRVI.length]);
+const LPSTAR='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z"/></svg>';
+const lpRev=([n,car,d,t,x,ph])=>`<figure class="lp-rv1"><figcaption><img class="lp-av" src="${ph}" alt="" width="42" height="42" loading="lazy" decoding="async"><span><b>${n}</b><small>${car} · ${d}</small></span></figcaption><h3>${t}</h3><blockquote>${x}</blockquote><span class="lp-stars" aria-label="5 з 5">${LPSTAR.repeat(5)}</span></figure>`;
+/* contact (Artur, 9 Dec 2026): «Зв’язатися», demo and adaptation buttons open Telegram. TODO: put the real account here */
+const LPTG='https://t.me/';
+/* admin block tabs: section key, icon, title, line. Screens are shot from the prototype admin at a fixed 11:20 on 9 Dec;
+   schedule2 is the same schedule with a new booking from the client app (Олена К., Бокс 2, 14:00) */
+const LPADMI={overview:['img/land/adm-d-overview.jpg','img/land/adm-m-overview.jpg'],schedule:['img/land/adm-d-schedule.jpg','img/land/adm-m-schedule.jpg'],bookings:['img/land/adm-d-bookings.jpg','img/land/adm-m-bookings.jpg'],clients:['img/land/adm-d-clients.jpg','img/land/adm-m-clients.jpg']};
+const LPADM=[['overview','chart','Огляд і виторг','Виторг, візити, середній чек і завантаження боксів за день.'],['schedule','cal','Розклад боксів','Записи із застосунку з’являються на шкалі часу самі.'],['bookings','receipt','Бронювання','Змінюєте статус — клієнт одразу отримує сповіщення.'],['clients','users','Клієнти й бонуси','База з авто, історією візитів і рівнем лояльності.']];
+const LPSTORES=()=>`<span class="lp-st"><button type="button"><i>${APL(20)}</i><span><small>${$t('Завантажте в')}</small><b>App Store</b></span>${lpArrow}</button><button type="button"><i>${LPGP}</i><span><small>${$t('Доступно в')}</small><b>Google Play</b></span>${lpArrow}</button></span>`;
+const lpArrow='<svg class="lp-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+const lpPlay='<svg class="lp-pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>';
+
+function promo(){
+
+
+return`<div class="lp" id="lp">
+<div class="lp-fb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="lp-nav" id="lpnav"><a class="lp-logo" href="#landing" data-lp="go" data-v="top" aria-label="Silverline">${MARK(30)}<span>Silverline</span></a>
+<nav class="lp-pill" aria-label="${$t('Розділи')}">${LPNAV().map(([v,t])=>`<a href="#landing" data-lp="go" data-v="${v}">${t}</a>`).join('')}<a class="lp-pill-b" href="${LPTG}" target="_blank" rel="noopener">${$t('Зв’язатися')}</a></nav></header>
+<main>
+<section class="lp-hero2" id="lp-top">
+<div class="lp-htop"><span class="lp-rate"><b>4,9<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.1L12 16.9l-5.5 2.85 1.05-6.1L3.1 9.3l6.15-.9z"/></svg></b><strong>Рейтинг</strong>на основі 700+ відгуків</span>
+<h1 class="lp-hh">Ваша мийка <br><span class="g">у телефоні клієнта</span></h1></div>
+<div class="lp-hp"><div class="lp-hside l">${lpPhone('img/land/slots.jpg','Вибір часу запису на мийку','heros')}</div>${lpPhone('img/land/garage-hero.jpg',$t('Гараж у застосунку Silverline: автомобілі, чистота й кнопка запису'),'hero')}<div class="lp-hside r">${lpPhone('img/land/qr.jpg','QR-код запису для в’їзду на мийку','heros')}</div></div>
+<div class="lp-hr"><div class="lp-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lp-hrc"><span class="lp-hicon" style="--k:0">${MARK(112)}</span>
+<h2 style="--k:1">Клієнти записуються самі, <br><span class="g">ви — просто миєте.</span></h2>
+<p style="--k:2">Онлайн-запис у вільні бокси, оплата в застосунку, в’їзд за QR-кодом і бонуси, що повертають клієнтів. А вам — адмін-панель з розкладом, записами й виторгом.</p>
+<div class="lp-ba" style="--k:3"><a class="lp-b" href="${LPTG}" target="_blank" rel="noopener">${lpPlay}Замовити демо</a><a class="lp-b ghost" href="${LPTG}" target="_blank" rel="noopener">Обговорити адаптацію</a></div>
+<span class="lp-hstore" style="--k:4">Спробуйте як клієнт — iOS та Android<span><button type="button" aria-label="App Store">${APL(16)}</button><button type="button" aria-label="Google Play">${LPGP.replace(/width="20" height="20"/,'width="16" height="16"')}</button></span></span></div></div>
+</section>
+
+<section class="lp-wash" id="lp-wash"><p class="lp-live"${lpIn()}>${$t('Демо-мережа: три мийки в Києві')}</p>
+<div class="lp-cities">${LPLOCS.map((L,i)=>`<button class="lp-city" type="button"${lpIn(i+1)}><b>${short(L.name)}</b> <span>${L.addr}</span></button>`).join('')}</div></section>
+
+<section class="lp-grp" id="lp-how"><div class="lp-hd"><h2${lpIn()}>${$t('Усе, що потрібно мийці, — в одному застосунку')}</h2><p${lpIn(1)}>${$t('Запис, бокси, детейлінг і лояльність: клієнт користується зручним застосунком, а ваша команда менше часу витрачає на телефон і касу.')}</p></div>
+<div class="lp-gcs">${LPGC.map((c,i)=>lpGCard(c,i)).join('')}</div></section>
+
+<section class="lp-adm" id="lp-admin"><div class="lp-hd"><h2${lpIn()}>${$t('Мийка під контролем')}<br><span class="g">${$t('з ноутбука й телефона')}</span></h2><p${lpIn(1)}>${$t('Адмін-панель показує все, що відбувається на мийці: розклад боксів, записи, клієнтів, виторг і бонуси. На комп’ютері на ресепшені — повна версія, у телефоні — адаптована, коли ви не на місці.')}</p></div>
+<div class="lp-admv"${lpIn(2)}><figure class="lp-mac"><div class="lp-mac-scr">${LPADM.map(([k],i)=>`<img class="lp-as${i?'':' on'}" data-k="${k}" src="${LPADMI[k][0]}" alt="${i?'':$t('Адмін-панель Silverline на ноутбуці')}" width="2268" height="1473" loading="lazy" decoding="async">`).join('')}<img class="lp-as" data-k="schedule2" src="img/land/adm-d-schedule2.jpg" alt="" width="2268" height="1473" loading="lazy" decoding="async"><i class="lp-sheen"></i><i class="lp-nring" style="left:56.1%;top:29.6%;width:6.7%;height:5.5%"></i></div><img class="lp-mac-dev" src="img/land/macbook-pro-14-silver.webp" alt="" width="2000" height="1226" decoding="async"></figure>
+${lpPhone('img/land/adm-m-overview.jpg',$t('Адмін-панель Silverline у телефоні'),'adm').replace(/<img[^>]*>/,LPADM.map(([k],i)=>`<img class="lp-as${i?'':' on'}" data-k="${k}" src="${LPADMI[k][1]}" alt="${i?'':$t('Адмін-панель Silverline у телефоні')}" width="736" height="1644" loading="lazy" decoding="async">`).join('')+'<img class="lp-as" data-k="schedule2" src="img/land/adm-m-schedule2.jpg" alt="" width="736" height="1644" loading="lazy" decoding="async"><i class="lp-sheen"></i><i class="lp-nring" style="left:40.2%;top:51.5%;width:21.8%;height:5.8%"></i>')}
+<div class="lp-toast" aria-hidden="true">${MARK(34)}<span><b>${$t('Новий запис')}</b><small>${$t('Олена К. · Бокс 2 · сьогодні, 14:00')}</small></span><em>${$t('зараз')}</em></div></div>
+<div class="lp-admf" role="tablist" aria-label="${$t('Розділи адмін-панелі')}">${LPADM.map(([k,i,t,d],n)=>`<button type="button" role="tab" aria-selected="${!n}" class="${n?'':'on'}" data-k="${k}"${lpIn(n)}><span>${ic(i,20)}</span><b>${t}</b><small>${d}</small><i class="lp-prog"></i></button>`).join('')}</div></section>
+
+<section class="lp-bento" id="lp-app"><div class="lp-hd"><h2${lpIn()}>${$t('Сервіс, до якого хочеться повертатися')}</h2><p${lpIn(1)}>${$t('Ваші клієнти отримують сучасний досвід — від маршруту й оплати до чека та бонусів. Так вашу мийку запам’ятовують.')}</p></div>
+<div class="lp-bg">
+<div class="lp-bc pay"${lpIn()}><h3>${$t('Оплата в один дотик')}</h3>${lpPaySheet()}<p>Apple Pay, Google Pay, картка або бали — клієнт оплачує запис ще до приїзду.</p></div>
+<div class="lp-bc code"${lpIn(1)}><h3>${$t('QR-код замість ресепшену')}</h3><div class="lp-qr" aria-hidden="true"><i style="--x:1;--y:1"></i><i style="--x:-1;--y:1"></i><i style="--x:1;--y:-1"></i><i style="--x:-1;--y:-1"></i>${qr('SL-4821',128)}<b class="lp-scan"></b><span class="lp-qok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4L18 8"/></svg></span></div><p>${$t('Клієнт показує код на в’їзді — адміністратор одразу бачить запис, послуги й оплату.')}</p></div>
+<div class="lp-bc lp-bmap lp-wide"${lpIn()}><div class="lp-map">${lpMap()}</div><div class="lp-bt">${lpBodies()}<h3>Клієнти знаходять вас на мапі</h3><p>Усі ваші мийки на мапі з вільними боксами. Застосунок прокладає маршрут до найближчої й рахує ціну під тип кузова клієнта.</p></div></div>
+<div class="lp-bc tiers" id="lp-bonus"${lpIn()}><h3>${$t('Бонусна картка у Wallet')}</h3><div class="lp-cards" aria-hidden="true">${TIERS.map((t,i)=>`<div class="lp-card c${i} s${i}">${tierCard(t)}</div>`).join('')}</div></div>
+<div class="lp-bc push"${lpIn(1)}><h3>${$t('Статус — без дзвінків')}</h3><div class="lp-ns" aria-hidden="true">${[[$t('Запис підтверджено'),$t('Завтра о 10:30 · Центр, бокс 2'),$t('зараз')],[$t('Автомобіль у роботі'),$t('Комплексна мийка · ще 18 хв'),$t('10:42')],[$t('Готово — можна забирати'),$t('Чек 1 140 ₴ уже в застосунку'),$t('11:50')],['Нараховано 57 балів','5% від чека · рівень Silver','11:51']].map(([t,s,w],i)=>`<span class="lp-n n${i} s${i}">${MARK(28)}<span><b>${t}</b><small>${s}</small></span><em>${w}</em></span>`).join('')}</div></div>
+</div></section>
+
+<section class="lp-svc" id="lp-svc"><div class="lp-hd"><h2${lpIn()}>Ваш прайс<br><span class="g">зрозумілий з першого погляду</span></h2><p${lpIn(1)}>Клієнт наводить на послугу й бачить, яку частину авто ви обробляєте, скільки це триває й скільки коштує.</p></div>
+<div class="lp-stabs" role="tablist" aria-label="Тип послуг"${lpIn(2)}>${LPSVC.map(([n],i)=>`<button type="button" role="tab" aria-selected="${!i}" class="${i?'':'on'}" data-t="${i}">${n}</button>`).join('')}</div>
+<div class="lp-sv"${lpIn(2)}>${(c=>`<ul class="lp-sl l">${c[0]}</ul><div class="lp-car">${LPCAR}</div><ul class="lp-sl r">${c[1]}</ul>`)(lpSvcCols(0))}</div></section>
+<section class="lp-revs"><div class="lp-hd"><div class="lp-trust"${lpIn()}>${LPLAUREL}<span class="lp-avs" aria-hidden="true">${LPREV.slice(0,5).map(r=>`<img class="lp-av" src="${r[5]}" alt="" width="36" height="36" decoding="async">`).join('')}</span><span class="lp-trt"><span class="lp-stars">${LPSTAR.repeat(5)}</span><span>Відгуки власників<br>автомийок</span></span>${LPLAUREL}</div><h2${lpIn(1)}>Що кажуть власники<br><span class="g">після запуску</span></h2></div>
+<div class="lp-rcols">${[0,1,2].map(c=>{const r=LPREV.filter((_,i)=>i%3===c);return `<div class="lp-rcol c${c}"><div class="lp-rtrack">${r.map(lpRev).join('')}<div class="lp-rdup" aria-hidden="true">${r.map(lpRev).join('')}</div></div></div>`}).join('')}</div></section>
+
+<section class="lp-price" id="lp-price"><div class="lp-hd"><h2${lpIn()}>${$t('Тарифи')}<br><span class="g">${$t('без зайвих умов')}</span></h2><p${lpIn(1)}>${$t('Одна ціна за всю мережу, хоч скільки в ній мийок. Почніть із місяця, заощадьте з річним або замовте версію під себе.')}</p></div>
+<div class="lp-plans">${LPPLANS().map(lpPlan).join('')}</div>
+<div class="lp-inall"${lpIn(2)}><h3>${$t('В усіх тарифах')}</h3><ul>${LPINALL().map(([k,t])=>`<li><span>${ic(k,20)}</span>${t}</li>`).join('')}</ul></div>
+<ul class="lp-trustl"${lpIn(3)}>${LPTRUST().map(([k,t])=>`<li>${ic(k,18)}${t}</li>`).join('')}</ul></section>
+
+<section class="lp-faq" id="lp-faq"><h2${lpIn()}>${$t('Усе, що треба знати')}</h2><div class="lp-qs">${LPFAQ().map(([q,a],i)=>`<details class="lp-q"${lpIn(i)}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div>
+<div class="lp-acts"${lpIn()}><div class="lp-ah"><h3>${$t('Залишилися питання?')}</h3><p>${$t('Оберіть, як вам зручніше почати.')}</p></div>
+<div class="lp-ag"><article class="lp-ac"><span class="lp-ai">${ic('phone',22)}</span><h4>${$t('Спробуйте як клієнт')}</h4><p>${$t('Пройдіть запис, оплату й в’їзд за QR-кодом самі.')}</p>${LPSTORES()}</article>
+<article class="lp-ac"><span class="lp-ai">${ic('spark',22)}</span><h4>${$t('Адаптуємо під вашу мийку')}</h4><p>${$t('Ваші послуги, бренд, бонуси й індивідуальні функції.')}</p><a class="lp-b sm" href="${LPTG}" target="_blank" rel="noopener">${$t('Обговорити проєкт')}${lpArrow}</a></article>
+<article class="lp-ac dk"><span class="lp-ai">${lpPlay}</span><h4>${$t('Демо на вашому бізнесі')}</h4><p>${$t('Покажемо, як прототип працює на прикладі вашої мийки.')}</p><a class="lp-b sm" href="${LPTG}" target="_blank" rel="noopener">${$t('Записатися на демо')}${lpArrow}</a></article></div></div></section>
+
+<section class="lp-end"><span class="lp-orb" aria-hidden="true">${MARK(56)}</span><h2${lpIn()}>${$t('Підключіть свою мийку до Silverline')}</h2><p${lpIn(1)}>${$t('Покажемо прототип на прикладі вашої мийки або зберемо застосунок під ваш бізнес — з вашими послугами, брендом і бонусами.')}</p>
+<div class="lp-ba"${lpIn(2)}><a class="lp-b" href="${LPTG}" target="_blank" rel="noopener">${lpPlay}${$t('Замовити демо')}</a><a class="lp-b ghost" href="${LPTG}" target="_blank" rel="noopener">${$t('Обговорити адаптацію')}${lpArrow}</a></div><div class="lp-iso"${lpIn(3)}>${LPMAP}</div></section>
+</main>
+<footer class="lp-foot"><div class="lp-fa"><a class="lp-logo" href="#landing" data-lp="go" data-v="top">${MARK(30)}<span>Silverline</span></a><span class="lp-fq" aria-hidden="true">${qr('silverline-app',96)}</span><small>${$t('Наведіть камеру, щоб завантажити застосунок')}</small></div>
+<nav class="lp-fl" aria-label="${$t('Застосунок')}"><b>${$t('Застосунок')}</b>${LPNAV().map(([v,t])=>`<a href="#landing" data-lp="go" data-v="${v}">${t}</a>`).join('')}<a href="#landing" data-lp="go" data-v="faq">${$t('Питання')}</a></nav>
+<nav class="lp-fl" aria-label="${$t('Мийки')}"><b>${$t('Демо-мийки')}</b>${LPLOCS.map(L=>`<a href="#landing" data-lp="go" data-v="wash">${short(L.name)}</a>`).join('')}</nav>
+<div class="lp-fd"><b>${$t('Застосунок для клієнтів')}</b>${LPSTORES()}
+<form class="lp-sub" data-lp="sub"><label for="lpmail">${$t('Новини для власників мийок')}</label><span><input id="lpmail" type="email" placeholder="email@example.com" autocomplete="email" required><button class="lp-b sm" type="submit">${$t('Підписатися')}</button></span><small id="lpsubm" role="status"></small></form></div>
+<p class="lp-copy"><span>© 2026 Silverline</span><span>${$t('Прототип: дані умовні, платежі імітуються.')}</span></p></footer></div>`}
+
+/* scrolling to a part, the groups' tabs, the newsletter (nothing is sent: a prototype) */
+/* smooth inertial wheel scroll on the landing (Artur, 9 Dec 2026): wheel sets a target, the page glides to it; keyboard, scrollbar and touch stay native.
+   Off for touch-only devices and reduced motion. Nav jumps use the same glide */
+let lpSm=null;
+function lpSmooth(){if(RM.matches||!matchMedia('(pointer:fine)').matches)return null;
+const de=document.documentElement,max=()=>de.scrollHeight-innerHeight;let cur=scrollY,tgt=cur,raf=0,mine=false,lt=0;
+const tick=t=>{const dt=lt?Math.min(t-lt,50):16;lt=t;cur+=(tgt-cur)*(1-Math.exp(-dt/140));if(Math.abs(tgt-cur)<.5)cur=tgt;mine=true;scrollTo(0,cur);raf=cur===tgt?0:requestAnimationFrame(tick);if(!raf)lt=0};
+const go=y=>{tgt=Math.max(0,Math.min(max(),y));if(!raf){cur=scrollY;raf=requestAnimationFrame(tick)}};
+const wh=e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;for(let n=e.target;n&&n!==de;n=n.parentElement){if(n.nodeType===1&&n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return}
+  e.preventDefault();const k=e.deltaMode===1?40:e.deltaMode===2?innerHeight:1;go((raf?tgt:scrollY)+e.deltaY*k)};
+const sc=()=>{if(mine){mine=false;return}if(raf){cancelAnimationFrame(raf);raf=0}cur=tgt=scrollY};
+addEventListener('wheel',wh,{passive:false});addEventListener('scroll',sc,{passive:true});de.style.scrollBehavior='auto';
+lpSm={go};return()=>{removeEventListener('wheel',wh);removeEventListener('scroll',sc);cancelAnimationFrame(raf);de.style.scrollBehavior='';lpSm=null}}
+function lpGo(v){const e=v==='top'?null:document.getElementById('lp-'+v),n=document.getElementById('lpnav');const y=e?e.getBoundingClientRect().top+scrollY-(n?n.offsetHeight:0)-8:0;if(lpSm)lpSm.go(y);else scrollTo({top:y,behavior:RM.matches?'auto':'smooth'})}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-lp]');if(!el||el.tagName==='FORM')return;e.preventDefault();if(el.dataset.lp==='go')lpGo(el.dataset.v);});
+document.addEventListener('submit',e=>{if(e.target.dataset.lp!=='sub')return;e.preventDefault();const m=document.getElementById('lpsubm');if(m)m.textContent='Дякуємо! Це прототип, тож лист не надсилається.';e.target.reset()});
+/* the bar gets a surface once the page moves; parts come in as they are reached */
+let lpOff=null;
+function lpMount(same){const w=document.getElementById('lp');if(lpOff){lpOff();lpOff=null}if(!w)return;document.documentElement.classList.add('doc');
+const nav=document.getElementById('lpnav'),hph=w.querySelector('.lp-hp');let hf=0;
+/* the hero phone lags the page (about 0.72 of the scroll, as on appzen), so it seems to sink while the block below rises over it */
+const gks=[...w.querySelectorAll('.lp-gk')],hrc=w.querySelector('.lp-hrc');
+/* each card's phone rises out of its lower edge as the card comes up the screen (0 → fully risen by the time the card's top reaches 30% of the screen) */
+const hp=()=>{hf=0;if(RM.matches)return;if(hph&&scrollY<innerHeight*2.5)hph.style.transform=`translate3d(0,${(scrollY*.28).toFixed(1)}px,0)`;
+  const vh=innerHeight;if(hrc){const t=hrc.getBoundingClientRect().top;hrc.style.setProperty('--hq',Math.min(1,Math.max(0,(vh-t)/(vh*.6))).toFixed(3))}gks.forEach(k=>{const t=k.getBoundingClientRect().top,q=Math.min(1,Math.max(0,(vh-t)/(vh*.7)));k.style.setProperty('--q',q.toFixed(3))})};
+const sc=()=>{nav.classList.toggle('up',scrollY>8);if(!hf)hf=requestAnimationFrame(hp)};addEventListener('scroll',sc,{passive:true});sc();
+const els=[...w.querySelectorAll('[data-in]')];let io=null;if(same||RM.matches||!window.IntersectionObserver)els.forEach(e=>e.classList.add('in'));else{w.classList.add('mv');io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(x=>io.observe(x))}
+const mo=lpWays(w),mp=lpPay(w),mt=lpTiers(w),mn=lpPush(w),ms=lpSvcUi(w),ma=lpAdmin(w),mpr=lpPrice(w);if(!same)scrollTo(0,0);const msm=lpSmooth();hp();addEventListener('resize',sc);lpOff=()=>{if(msm)msm();removeEventListener('scroll',sc);removeEventListener('resize',sc);if(io)io.disconnect();mo();mp();mt();mn();ms();ma();mpr()}}
+/* the ways on the map card. Each way draws itself out of the user's dot to its wash, the pin lands, and then, over and over,
+   a bulge runs down it like something pushed through a rubber tube: a round-ended capsule that swells and stretches to the
+   middle of the way and thins out again before the wash. Driven from here on real path lengths (CSS dash units with
+   pathLength were not reliable); it starts when the card is half in view, plays again on every return, sleeps off-screen. */
+function lpWays(w){const card=w.querySelector('.lp-bmap');if(!card)return()=>{};
+const ways=[...card.querySelectorAll('.lp-way')].map(g=>{const [c,r,f]=g.querySelectorAll('path');return{c,r,f,L:r.getTotalLength(),d:+g.dataset.d,poi:card.querySelector('.lp-poi[data-k="'+g.dataset.k+'"]')}});
+const io2=(x)=>x<0?0:x>1?1:x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,sio=x=>(1-Math.cos(Math.PI*x))/2;
+const DRAW=1.35,FLOW=2.6,GAP=.5;
+const set=t=>ways.forEach((o,i)=>{const p=eio(io2((t-o.d)/DRAW)),L=o.L;
+  o.r.style.strokeDasharray=o.c.style.strokeDasharray=L+' '+L;o.r.style.strokeDashoffset=L*(1-p);o.c.style.strokeDashoffset=L*(1-eio(io2((t-o.d+.08)/DRAW)));
+  o.poi&&o.poi.classList.toggle('on',p>=1);
+  const t0=o.d+DRAW+.35,per=FLOW+GAP;let u=t<t0?-1:((t-t0)%per)/FLOW;
+  if(u<0||u>1){o.f.style.opacity=0;return}
+  /* the swell is one smooth spindle traced along the way: half-width 2.5 + B·cos²(πx/2) over x∈[-1,1], so it grows out of
+     the line and sinks back into it, round at both ends, bending with the way at its turns */
+  const sw=Math.sin(Math.PI*u),k=Math.min(1,L/260),span=(14+26*sw)*k,B=5.8*sw,mid=sio(u)*(L+span*2)-span,N=28,P=t=>o.r.getPointAtLength(t<0?0:t>L?L:t),A=[],Z=[];
+  for(let i=0;i<=N;i++){const x=-1+2*i/N,t=mid+x*span;if(t<-.5||t>L+.5)continue;const a=P(t-1.2),c=P(t+1.2),m=P(t),dx=c.x-a.x,dy=c.y-a.y,n=Math.hypot(dx,dy)||1,h=2.5+B*Math.cos(Math.PI*x/2)**2;
+    A.push((m.x-dy/n*h).toFixed(1)+' '+(m.y+dx/n*h).toFixed(1));Z.push((m.x+dy/n*h).toFixed(1)+' '+(m.y-dx/n*h).toFixed(1))}
+  if(A.length<2){o.f.style.opacity=0;return}
+  o.f.setAttribute('d','M'+A.join('L')+'L'+Z.reverse().join('L')+'Z');o.f.style.opacity=1});
+card.classList.add('lp-anim');
+if(RM.matches||!window.IntersectionObserver){ways.forEach(o=>{o.poi&&o.poi.classList.add('on');o.f.style.opacity=0});return()=>{}}
+let raf=0,start=0,vis=false;set(0);
+const tick=()=>{const now=performance.now();if(!start)start=now;set((now-start)/1000);raf=requestAnimationFrame(tick)};
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.intersectionRatio>=.5&&!vis){vis=true;start=0;raf=requestAnimationFrame(tick)}else if(x.intersectionRatio<.05&&vis){vis=false;cancelAnimationFrame(raf);set(0)}}),{threshold:[0,.05,.5]});
+ob.observe(card);return()=>{ob.disconnect();cancelAnimationFrame(raf)}}
+/*i18n-on*/
+
 /* ---------- statistics: the same numbers on the owner's phone and on the desktop ---------- */
 Object.assign(IC,{bars:'<path d="M5 20v-6M12 20V4M19 20v-10" stroke-width="2.4"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'});
 /* every visit of the days from…to ago, added up */
@@ -3929,7 +5017,7 @@ function keyOf(){if(S.mode==='owner')return'owner·'+S.ow.tab+'·'+(S.ow.scr||''
 function render(){const key=keyOf(),same=key===lastKey;
 if(!same&&(S.mode==='app'||S.mode==='owner')&&lastKey.startsWith(S.mode)&&document.startViewTransition&&!RM.matches&&document.visibilityState==='visible'){const d=DIR||'tab',id=++vtId;document.documentElement.dataset.dir=d;try{const t=document.startViewTransition(()=>paint(key,false,true,d));t.ready.catch(()=>{});t.finished.finally(()=>{if(id===vtId)delete document.documentElement.dataset.dir});DIR=null;return}catch(e){}}
 paint(key,same,false,DIR||'tab');DIR=null}
-function paint(key,same,vt,d){paint0(key,same,vt,d);siteMount(same)}
+function paint(key,same,vt,d){paint0(key,same,vt,d);siteMount(same);lpMount(same)}
 function paint0(key,same,vt,d){const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&typeof ae.selectionStart==='number'?ae.selectionStart:null;
 const fa=!fid&&same&&ae&&ae.dataset&&ae.dataset.a?ae.dataset.a:null,fv=fa?ae.dataset.v:null,fsel=fa?'[data-a="'+CSS.escape(fa)+'"]':'',fi=fa?[...document.querySelectorAll(fsel)].filter(e=>e.dataset.v===fv).indexOf(ae):-1;
 const sc=document.getElementById('view')||document.getElementById('wide');const top=sc&&same?sc.scrollTop:0;const mini=same&&!!document.querySelector('.tabs.mini');
@@ -3982,7 +5070,7 @@ function rebook(id){const o=S.bookings.find(x=>x.id===id);const k0=TK;let found=
 if(!found){toast($t('Немає вільного часу'),$t('Спробуйте обрати вручну'));return render()}S.bk={step:7,car:o.car,loc:o.loc,drv:null,svc:o.svc,extras:[...o.extras],pts:0,method:'apple',editing:null,...found};S.stack.push(snap());S.screen='book';toast($t('Найближчий вільний час'),$t('{0} о {1}',dayName(found.date),hm(found.start))+' · '+boxOf(found.box).n);void k0;render()}
 function act(a,v,el){LASTA=a+'|'+(v==null?'':v);DIR=null;const b=S.bk;
 switch(a){
-case'mode':setMode(v);S.sheet=null;history.replaceState(null,'',S.mode==='app'?location.pathname+location.search:'#'+(S.mode==='site'?'landing':S.mode));return render();
+case'mode':setMode(v);S.sheet=null;history.replaceState(null,'',S.mode==='app'?location.pathname+location.search:'#'+(S.mode==='site'?'landing':S.mode==='site1'?'landing-v1':S.mode));return render();
 case'web':return web(v);
 case'wsgo':{wsMenu(false);const e=document.getElementById('ws-'+v);if(e)scrollTo({top:v==='top'?0:e.getBoundingClientRect().top+scrollY-document.getElementById('wsnav').offsetHeight,behavior:RM.matches?'auto':'smooth'});return}
 case'wsmenu':return wsMenu();
@@ -4079,8 +5167,8 @@ const c=t.dataset.ch,v=t.dataset.v;if(!c)return;const n=+t.value;
 if(c==='st'){setStatus(S.bookings.find(x=>x.id===v),t.value);S.toast={t:$t('Статус оновлено'),x:$t('Клієнт отримав сповіщення')};clearTimeout(toastT);toastT=setTimeout(hideToast,2600);return render()}
 if(c==='svc-p'&&n>=0){svc(v).p=n;return render()}if(c==='svc-d'&&n>=5){svc(v).d=n;return render()}
 if(c==='tier-min'&&n>=0){TIERS[+v].min=n;return render()}if(c==='tier-earn'){TIERS[+v].earn=Math.min(30,Math.max(0,n))/100;return render()}if(c==='tier-disc'){TIERS[+v].disc=Math.min(30,Math.max(0,n))/100;return render()}});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),m=h==='landing'?'site':h;if(['admin','owner','design','site'].includes(m)){setMode(m);render()}});
-const h0=location.hash.slice(1);if(['admin','owner','design'].includes(h0))setMode(h0);if(h0==='landing')S.mode='site';if(OWN&&!h0)S.mode='owner';
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),m=h==='landing'?'site':h==='landing-v1'?'site1':h;if(['admin','owner','design','site','site1'].includes(m)){setMode(m);render()}});
+const h0=location.hash.slice(1);if(['admin','owner','design'].includes(h0))setMode(h0);if(h0==='landing')S.mode='site';if(h0==='landing-v1')S.mode='site1';if(OWN&&!h0)S.mode='owner';
 setInterval(()=>{if(!document.querySelector('input:focus,select:focus,textarea:focus')&&S.mode==='app'){const sb=document.querySelector('.sb span');const n=new Date();if(sb)sb.textContent=pad(n.getHours())+':'+pad(n.getMinutes())}},20000);
 document.documentElement.lang=LANG;
 if(S.mode==='app'&&!itSeen())S.screen='intro';
