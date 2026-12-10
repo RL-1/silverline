@@ -2892,7 +2892,7 @@ button.row-b{text-align:left}
 
 /* 4: where it works */
 .lp-wash{padding:clamp(80px,10vw,150px) var(--m);text-align:center;font-size:clamp(34px,5vw,76px);line-height:1.08;letter-spacing:-.05em}
-.lp-live{color:var(--gt)!important;font-weight:500}
+.lp-live{color:#0a84ff!important;font-weight:500}
 .lp-cities{max-width:1100px;margin:0 auto;text-wrap:balance}
 .lp-city{display:inline;margin:0 .14em;font-weight:500;white-space:nowrap}
 .lp-city b{font-weight:500;color:#000}
@@ -3378,10 +3378,8 @@ a.lp-b,a.lp-pill-b{text-decoration:none}
 /* admin block entrance: the laptop rises with the lid opening from almost shut, the screen lights up, then the phone slides in */
 .lp.mv .lp-admv[data-in]{opacity:1;transform:none}
 .lp.mv .lp-admv .lp-mac{opacity:0;transform:translateX(-4%) translateY(48px);transition:opacity .7s var(--eo),transform 1.2s var(--eo)}
-.lp.mv .lp-admv .lp-mac-scr{filter:brightness(.12);transition:filter .9s ease 1.05s}
 .lp.mv .lp-admv .lp-ph.adm{opacity:0;transform:translate(70px,24px) rotate(5deg);transition:opacity .6s var(--eo) 1.15s,transform 1.2s var(--spring) 1.15s}
 .lp.mv .lp-admv.in .lp-mac{opacity:1;transform:translateX(-4%)}
-.lp.mv .lp-admv.in .lp-mac-scr{filter:none}
 .lp.mv .lp-admv.in .lp-ph.adm{opacity:1;transform:none}
 @media (max-width:760px){
   .lp.mv .lp-admv .lp-mac{transform:translateY(32px)}
@@ -3461,6 +3459,10 @@ a.lp-b,a.lp-pill-b{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.lp-pmap .lp-isov .rt-run,.lp-pmap .lp-isov .rt-halo{animation:none;opacity:0}}
 .lp-pmap .lp-isov .dest g>path:first-child{fill:#fff}
 .lp-pmap .lp-isov .dest g>path[stroke]{stroke:#0b0b0c}
+
+/* the car answers the list (Artur, 10 Dec 2026): pointing at a part lights it and its service, and the other way round */
+.lp-carv .lp-hit path{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
+.lp-carv .lp-hit path.no{cursor:default}
 </style>
 </head>
 <body>
@@ -4621,8 +4623,18 @@ const out=e=>{if(!sv.contains(e.relatedTarget))act(pin)};
 const click=e=>{const t=e.target.closest('.lp-stabs button');if(t){const i=+t.dataset.t;box.querySelectorAll('.lp-stabs button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
   const c=lpSvcCols(i);box.querySelectorAll('.lp-sl').forEach((u,k)=>{u.innerHTML=c[k];u.classList.remove('chg');void u.offsetWidth;u.classList.add('chg')});pin=null;act(null);return}
   const b=e.target.closest('.lp-sl button');if(b){pin=pin===b?null:b;act(pin)}};
+/* invisible hit areas over the drawing, one per part, smaller parts on top: a part finds the most specific service of the list that covers it */
+const NS='http://www.w3.org/2000/svg',hit=document.createElementNS(NS,'g');hit.setAttribute('class','lp-hit');
+['body','hood','trunk','cargo','glass','seats','lights','tires','rims'].forEach(z=>car.querySelectorAll('#lpz-'+z+' path').forEach(q=>{const n=q.cloneNode();n.removeAttribute('id');n.dataset.hz=z;hit.appendChild(n)}));car.appendChild(hit);
+const btnOf=z=>{let best=null,k=99;box.querySelectorAll('.lp-sl button').forEach(b=>{const zs=b.dataset.z.split(' ');if(zs.includes(z)&&zs.length<k){best=b;k=zs.length}});return best||(z!=='body'?btnOf('body'):null)};
+const mark=()=>hit.querySelectorAll('path').forEach(n=>n.classList.toggle('no',!btnOf(n.dataset.hz)));mark();
+const cOver=e=>{const n=e.target.closest('[data-hz]');if(!n)return;const b=btnOf(n.dataset.hz);if(b)act(b);else act(pin)};
+const cOut=e=>{if(!car.contains(e.relatedTarget))act(pin)};
+const cClick=e=>{const n=e.target.closest('[data-hz]');if(!n)return;const b=btnOf(n.dataset.hz);if(b){pin=pin===b?null:b;act(pin||b)}};
+car.addEventListener('mouseover',cOver);car.addEventListener('mouseout',cOut);car.addEventListener('click',cClick);
+const tabs=box.querySelector('.lp-stabs'),retab=()=>setTimeout(mark,0);tabs&&tabs.addEventListener('click',retab);
 sv.addEventListener('mouseover',over);sv.addEventListener('mouseout',out);sv.addEventListener('focusin',over);box.addEventListener('click',click);
-return()=>{sv.removeEventListener('mouseover',over);sv.removeEventListener('mouseout',out);sv.removeEventListener('focusin',over);box.removeEventListener('click',click)}}
+return()=>{sv.removeEventListener('mouseover',over);sv.removeEventListener('mouseout',out);sv.removeEventListener('focusin',over);box.removeEventListener('click',click);car.removeEventListener('mouseover',cOver);car.removeEventListener('mouseout',cOut);car.removeEventListener('click',cClick);tabs&&tabs.removeEventListener('click',retab);hit.remove()}}
 function lpTiers(w){const box=w.querySelector('.lp-cards');if(!box||RM.matches||!window.IntersectionObserver)return()=>{};
 const cs=[...box.querySelectorAll('.lp-card')];let tm=[],on=false;const clr=()=>{tm.forEach(clearTimeout);tm=[]};
 const slot=c=>+[...c.classList].find(k=>/^s\d$/.test(k)).slice(1),put=(c,n)=>{c.classList.remove('s0','s1','s2','lift');c.classList.add('s'+n)};
