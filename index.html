@@ -1753,6 +1753,7 @@ body,.stage{background:#e8e8e8}
 .bdy span{max-width:100%;font:500 12px/15px var(--sf);letter-spacing:-.01em;white-space:nowrap}
 .bdy.on{background:#0b0b0c;color:#fff;box-shadow:none}
 .bdi{width:100%;max-width:58px;height:auto;overflow:visible}
+.bd3{display:block;width:100%;max-width:76px;height:auto;margin:-6px 0 -4px;pointer-events:none;-webkit-user-drag:none}
 .bdi .bd,.bdi .wh{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .bdi .wn{fill:currentColor;opacity:.16}
 .bdi .wh{fill:var(--g1)}
@@ -1902,6 +1903,16 @@ body,.stage{background:#e8e8e8}
 .sw.own:not(.on){display:grid;place-items:center;color:#0b0b0c;box-shadow:none;background:radial-gradient(circle,var(--g1) 56%,transparent 58%),conic-gradient(#e5484d,#f5a524,#e9d021,#46a758,#12a5b8,#3e63dd,#8e4ec6,#e5484d)}
 .cp-car{display:grid;place-items:center;height:140px;margin-bottom:12px;border-radius:22px;background:var(--g2)}
 .cp-car .car{width:min(250px,84%);height:auto}
+.c3t{position:relative;display:block;width:min(300px,92%);isolation:isolate}
+.c3t img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.c3t i,.c3t .c3s{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.c3t i{background:var(--hx);mix-blend-mode:multiply}
+.c3t .c3s{mix-blend-mode:soft-light;opacity:.55}
+.cp-car{height:auto;min-height:140px;padding:10px 0 6px}
+.cp-car.c3on{height:212px;padding:0;overflow:hidden}.cp-car.c3on .c3t{display:none}
+.c3d{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent;animation:c3in .45s ease both}
+.c3d:active{cursor:grabbing}.c3d:focus-visible{box-shadow:inset 0 0 0 2px var(--tint);border-radius:22px}
+@keyframes c3in{from{opacity:0}}@media (prefers-reduced-motion:reduce){.c3d{animation:none}}
 .cp-q{gap:4px;margin-bottom:14px}
 .cpq{display:grid;justify-items:center;align-content:start;gap:6px;width:84px}
 .cpq i{width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
@@ -2773,7 +2784,7 @@ button.row-b{text-align:left}
 
 /* the bar: logo, a pill in the middle, the language */
 /* the bar is one floating capsule (Artur, 9 Dec 2026, after the appzen bar, fully rounded): logo left, links and the button right */
-.lp-nav{position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(640px,calc(100% - 24px));height:58px;padding:0 8px 0 16px;border-radius:999px;background:rgba(242,242,244,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);transition:background-color .3s,box-shadow .3s}
+.lp-nav{position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(720px,calc(100% - 24px));height:58px;padding:0 8px 0 16px;border-radius:999px;background:rgba(242,242,244,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);transition:background-color .3s,box-shadow .3s}
 .lp-nav.up{background:rgba(255,255,255,.84);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),0 10px 30px -12px rgba(0,0,0,.18)}
 .lp-logo{display:inline-flex;align-items:center;gap:9px;color:#000;text-decoration:none;font:600 18px/1 var(--sf);letter-spacing:-.03em}
 .lp-logo .brand-m,.lp-logo svg{flex:none}
@@ -3312,7 +3323,7 @@ a.lp-b,a.lp-pill-b{text-decoration:none}
 .lp-adm{padding:clamp(48px,6vw,96px) 0}
 .lp-admv{--mw:min(calc(100vw - 2*var(--m) - 40px),1080px,max(600px,calc((100svh - 400px)*1.65)));position:relative;display:flex;justify-content:center;max-width:var(--max);margin:0 auto;padding:0 var(--m) clamp(24px,3vw,40px)}
 /* MacBook Pro 14" silver: Apple's official product bezel (Apple Design Resources, used unmodified apart from trimming the empty margin); the admin screens sit under its transparent display */
-.lp-mac{position:relative;width:var(--mw);margin:0;aspect-ratio:2000/1226;transform:translateX(-4%)}
+.lp-mac{position:relative;z-index:1;isolation:isolate;width:var(--mw);margin:0;aspect-ratio:2000/1226;transform:translateX(-4%)}
 .lp-mac-dev{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
 .lp-mac::after{content:"";position:absolute;left:4%;right:4%;bottom:-1.2%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,0));filter:blur(6px);z-index:-1}
 .lp-mac-scr{position:absolute;left:8.75%;top:2.06%;width:82.47%;height:88.52%;overflow:hidden;border-radius:1.2%/1.8%;background:#f2f2f2}
@@ -3463,6 +3474,22 @@ a.lp-b,a.lp-pill-b{text-decoration:none}
 /* the car answers the list (Artur, 10 Dec 2026): pointing at a part lights it and its service, and the other way round */
 .lp-carv .lp-hit path{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
 .lp-carv .lp-hit path.no{cursor:default}
+
+/* four sections and the button in the pill (Artur, 10 Dec 2026): nothing wraps or gets squeezed */
+.lp-pill{flex:none}.lp-pill a{white-space:nowrap}.lp-pill a.lp-pill-b{flex:none}
+@media (min-width:761px) and (max-width:860px){.lp-pill a{padding:0 10px}.lp-nav{gap:12px}}
+
+/* the final block (Artur, 10 Dec 2026): the full-width city no longer widens the column — it stays the screen's width, the text stays in the padding */
+.lp-end{grid-template-columns:minmax(0,1fr)}
+.lp-end>*{max-width:100%}
+.lp-end .lp-iso{justify-self:start;max-width:none;width:100vw;margin-left:calc(50% - 50vw)}
+@media (max-width:340px){.lp-trust{gap:8px}.lp-avs .lp-av{width:30px;height:30px}.lp-revs .lp-hd h2{font-size:31px}}
+/* seven bodies (Artur, 10 Dec 2026): four tiles over three wider ones — every car visible, full names, no empty cell */
+.lp-bds{grid-template-columns:repeat(12,minmax(0,1fr))}
+.lp-bdt{grid-column:span 3}
+.lp-bdt:nth-child(n+5){grid-column:span 4}
+@media (max-width:340px){.lp-bds{gap:6px}.lp-bdt{padding-inline:2px}.lp-bdt small{font-size:10.5px;letter-spacing:-.02em}}
+.lp-bdt:nth-child(n+5) .lp-c3{width:75%}
 </style>
 </head>
 <body>
@@ -4071,7 +4098,9 @@ van:['M4 17V7C4 4.8 5.8 3 8 3H31.6C33 3 34.2 3.7 35 4.9L39 10.6 42.8 11.4C43.9 1
 function BODYI(b){const x=BODYS[b];if(!x)return'';const [top,w1,w2,r,win,spare]=x,g=17,R=r+.9;
 const d=`${top}H${w2+R}A${R} ${R} 0 0 0 ${w2-R} ${g}H${w1+R}A${R} ${R} 0 0 0 ${w1-R} ${g}Z`;
 return`<svg class="bdi" viewBox="0 0 48 22" aria-hidden="true"><path class="bd" d="${d}"/><path class="wn" d="${win}"/>${spare?'<rect class="bd" x="1.6" y="7.6" width="3" height="6.6" rx="1.3"/>':''}<circle class="wh" cx="${w1}" cy="${g}" r="${r}"/><circle class="wh" cx="${w2}" cy="${g}" r="${r}"/></svg>`}
-const bodyGrid=(p,c)=>`<div class="bodies" role="group" aria-label="${$t('Тип кузова')}">${Object.keys(BODY).map(b=>`<button class="bdy${c.body===b?' on':''}" data-a="fset" data-v="${p}.body|${b}" aria-pressed="${c.body===b}">${BODYI(b)}<span>${BODYN[b]}</span></button>`).join('')}</div>`;
+const CARI={sedan:'img/land/car-sedan.webp',hatch:'img/land/car-hatch.webp',wagon:'img/land/car-wagon.webp',coupe:'img/land/car-coupe.webp',cuv:'img/land/car-cuv.webp',suv:'img/land/car-suv.webp',van:'img/land/car-van.webp'};
+const BODY3=b=>CARI[b]?`<img class="bd3" src="${CARI[b]}" alt="" width="300" height="186" decoding="async">`:BODYI(b);
+const bodyGrid=(p,c)=>`<div class="bodies" role="group" aria-label="${$t('Тип кузова')}">${Object.keys(BODY).map(b=>`<button class="bdy${c.body===b?' on':''}" data-a="fset" data-v="${p}.body|${b}" aria-pressed="${c.body===b}">${BODY3(b)}<span>${BODYN[b]}</span></button>`).join('')}</div>`;
 
 /* the way to the wash: the phone's own navigators, from where it is */
 const NAVS=L=>{const q=L.geo.join(',');return[['g','Google Maps',`https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${q}`],['a','Apple Maps',`https://maps.apple.com/?daddr=${q}&dirflg=d`],['w','Waze',`https://waze.com/ul?ll=${encodeURIComponent(q)}&navigate=yes`]]};
@@ -4123,7 +4152,7 @@ function cardFace(t,o){return`${PAT}<i class="tc-beam"></i><div class="tc-top"><
 function tierFace(t,spent){const left=spent==null?0:t.min-spent;return cardFace(t,{l1:$t('Відкривається'),l2:t.min?$t('від {0}',fmt(t.min)):$t('одразу'),...(spent==null?{}:{r1:left>0?$t('Залишилося'):$t('Рівень'),r2:left>0?fmt(left):$t('пройдено')})})}
 
 /* ---------- booking flow, statuses, admin panel ---------- */
-function newCar(){return{brand:'',model:'',year:'',color:'graphite',hex:'#3b4047',plate:'',body:'sedan',photo:null}}
+function newCar(){return{brand:'',model:'',year:'',color:'white',hex:'#e7e9eb',plate:'',body:'sedan',photo:null}}
 function lastWash(c){const b=doneList().find(x=>x.car===c.id);if(!b)return $t('Візитів ще не було');const d=Math.round((today-dparse(b.date))/864e5);if(d<=0)return $t('Помито сьогодні');return $t('Остання мийка {0} {1} тому',d,plural(d,'день','дні','днів'))}
 function cleanOf(c){const b=doneList().find(x=>x.car===c.id);if(!b)return{p:40,d:null};const d=Math.max(0,Math.round((today-dparse(b.date))/864e5));return{p:Math.max(10,100-d*4),d}}
 function needOf(b){const c=calc(b);return Math.max(30,c.dur||0)}
@@ -4229,10 +4258,19 @@ const swatches=(p,c)=>`<div class="swatches">${COLORS.map(([id,n,h])=>`<button c
 const cpHex=()=>hsl(S.cp.h,S.cp.s,S.cp.l);
 const cpTracks=()=>`--hx:${cpHex()};--t1:${hsl(S.cp.h,0,S.cp.l)};--t2:${hsl(S.cp.h,100,S.cp.l)};--t3:${hsl(S.cp.h,S.cp.s,50)}`;
 function cpOpen(p){const c=atP(p),[h,s,l]=toHsl(c.hex);S.cp={p,h,s,l,name:c.color==='own'?c.colorName||'':''};S.sheet='cp';render()}
+/* the colour picker always shows the detailed studio sedan (tools-car-sedan.html), repainted live: the render, the colour multiplied over the paint mask, and the render again in soft light for the highlights */
+const car3=hx=>`<span class="c3t" style="--hx:${hx}"><img src="img/land/c3/sedan-x.webp" alt="" width="640" height="400" decoding="async"><i style="-webkit-mask-image:url(img/land/c3/sedan-x-m.webp);mask-image:url(img/land/c3/sedan-x-m.webp)"></i><img class="c3s" src="img/land/c3/sedan-x.webp" alt="" style="-webkit-mask-image:url(img/land/c3/sedan-x-m.webp);mask-image:url(img/land/c3/sedan-x-m.webp)"></span>`;
+/* the turnable 3D car of «Свій колір» (img/3d/car3d.js, the owner's model img/3d/car.glb): loaded on the first opening of the sheet;
+   the still picture stays until it is ready, and also when WebGL is missing. One canvas lives on and moves into each re-rendered sheet. */
+let C3D=null,C3Dp=null;
+function car3dMount(){const h=document.getElementById('cpcar');if(!h)return;
+if(C3D){if(C3D.canvas.parentNode!==h){h.classList.add('c3on');C3D.attach(h)}C3D.color(cpHex());return}
+if(C3Dp||!window.WebGLRenderingContext)return;
+C3Dp=import('./img/3d/car3d.js').then(m=>m.mount(h,cpHex(),'img/3d/car.glb')).then(c=>{C3D=c;const x=document.getElementById('cpcar');if(x){x.classList.add('c3on');c.attach(x);c.color(cpHex())}}).catch(e=>{C3Dp=null;console.warn('3D car',e)})}
 function cpSheet(){const R=(k,t,m)=>`<label class="cpr"><span>${t}</span><input type="range" class="rng cp-${k}" id="cp-${k}" min="0" max="${m}" value="${S.cp[k]}" data-cp="${k}" aria-label="${t}"></label>`;
-return[$t('Свій колір'),`<div class="cpw" id="cpw" style="${cpTracks()}"><div class="cp-car" id="cpcar">${carSVG(cpHex())}</div><div class="hs cp-q">${CMORE.map(([n,h])=>`<button class="cpq" style="--c:${h}" data-a="cp-q" data-v="${h}" aria-label="${n}"><i></i><span>${n}</span></button>`).join('')}</div>${R('h',$t('Відтінок'),360)}${R('s',$t('Насиченість'),100)}${R('l',$t('Яскравість'),100)}
+return[$t('Свій колір'),`<div class="cpw" id="cpw" style="${cpTracks()}"><div class="cp-car" id="cpcar">${car3(cpHex())}</div><div class="hs cp-q">${CMORE.map(([n,h])=>`<button class="cpq" style="--c:${h}" data-a="cp-q" data-v="${h}" aria-label="${n}"><i></i><span>${n}</span></button>`).join('')}</div>${R('h',$t('Відтінок'),360)}${R('s',$t('Насиченість'),100)}${R('l',$t('Яскравість'),100)}
 <div class="grp form mt"><label class="fr" for="cpn"><span>${$t('Назва')}</span><input class="inp" id="cpn" data-cpn="1" value="${esc(S.cp.name)}" placeholder="${near(cpHex())}" maxlength="24" autocomplete="off"></label></div></div><div class="acts"><button class="btn pri wide" data-a="cp-ok">${$t('Застосувати')}</button></div>`]}
-function cpLive(){const w=document.getElementById('cpw');if(!w)return;w.setAttribute('style',cpTracks());document.getElementById('cpcar').innerHTML=carSVG(cpHex());document.getElementById('cpn').placeholder=near(cpHex())}
+function cpLive(){const w=document.getElementById('cpw');if(!w)return;w.setAttribute('style',cpTracks());const t=document.querySelector('#cpcar .c3t');if(t)t.style.setProperty('--hx',cpHex());if(C3D)C3D.color(cpHex());document.getElementById('cpn').placeholder=near(cpHex())}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cpn)S.cp.name=t.value;if(t.dataset.cp){S.cp[t.dataset.cp]=+t.value;cpLive()}});
 
 /* ---------- order review: every line changes in a sheet, the flow never starts over ---------- */
@@ -4645,8 +4683,8 @@ ob.observe(box);return()=>{ob.disconnect();clr()}}
 /* white clay cars, 3/4 front (Artur, 10 Dec 2026, after his clay-render reference): rendered offline by an SDF raymarcher
    (scratchpad clay/render.html) to transparent WebP, one shared crop so the real sizes stay comparable */
 /* body-type tiles above the route card title (Artur, 9 Dec 2026): same icons and look as the app's «Тип кузова» picker, sedan selected */
-const LPCARI={sedan:'img/land/car-sedan.webp',hatch:'img/land/car-hatch.webp',cuv:'img/land/car-cuv.webp',van:'img/land/car-van.webp'};
-const lpBodies=()=>`<div class="lp-bds" aria-hidden="true">${['sedan','hatch','cuv','van'].map((b,i)=>`<span class="lp-bdt${i?'':' on'}" style="--i:${i}"><img class="lp-c3" src="${LPCARI[b]}" alt="" width="300" height="179" decoding="async"><small>${BODYN[b]}</small></span>`).join('')}</div>`;
+const LPCARI=CARI;
+const lpBodies=()=>`<div class="lp-bds" aria-hidden="true">${['sedan','hatch','wagon','coupe','cuv','suv','van'].map((b,i)=>`<span class="lp-bdt${i?'':' on'}" style="--i:${i}"><img class="lp-c3" src="${LPCARI[b]}" alt="" width="300" height="186" decoding="async"><small>${BODYN[b]}</small></span>`).join('')}</div>`;
 /* the landing's own demo network: three washes in Kyiv on the schematic map (the app itself now has one wash in Dnipro, 10-base.js) */
 const LPLOCS=[{id:'c',name:'Silverline Центр',addr:'вул. Набережна, 12'},{id:'p',name:'Silverline Парк',addr:'Берестейський просп., 54'},{id:'a',name:'Silverline Кільцева',addr:'Кільцева дорога, 7'}];
 function lpMap(){const L=Object.fromEntries(LPLOCS.map(l=>[l.id,l]));
@@ -5029,7 +5067,7 @@ function keyOf(){if(S.mode==='owner')return'owner·'+S.ow.tab+'·'+(S.ow.scr||''
 function render(){const key=keyOf(),same=key===lastKey;
 if(!same&&(S.mode==='app'||S.mode==='owner')&&lastKey.startsWith(S.mode)&&document.startViewTransition&&!RM.matches&&document.visibilityState==='visible'){const d=DIR||'tab',id=++vtId;document.documentElement.dataset.dir=d;try{const t=document.startViewTransition(()=>paint(key,false,true,d));t.ready.catch(()=>{});t.finished.finally(()=>{if(id===vtId)delete document.documentElement.dataset.dir});DIR=null;return}catch(e){}}
 paint(key,same,false,DIR||'tab');DIR=null}
-function paint(key,same,vt,d){paint0(key,same,vt,d);siteMount(same);lpMount(same)}
+function paint(key,same,vt,d){paint0(key,same,vt,d);siteMount(same);lpMount(same);car3dMount()}
 function paint0(key,same,vt,d){const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&typeof ae.selectionStart==='number'?ae.selectionStart:null;
 const fa=!fid&&same&&ae&&ae.dataset&&ae.dataset.a?ae.dataset.a:null,fv=fa?ae.dataset.v:null,fsel=fa?'[data-a="'+CSS.escape(fa)+'"]':'',fi=fa?[...document.querySelectorAll(fsel)].filter(e=>e.dataset.v===fv).indexOf(ae):-1;
 const sc=document.getElementById('view')||document.getElementById('wide');const top=sc&&same?sc.scrollTop:0;const mini=same&&!!document.querySelector('.tabs.mini');
