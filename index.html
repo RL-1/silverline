@@ -3627,6 +3627,22 @@ small.red{color:var(--red)!important}
 @container (max-width:360px){.wc{gap:10px;padding:12px}.wc-p{width:68px;height:68px;border-radius:14px}.wc-r small{display:none}}
 .la-a .btn{min-width:0}
 @container (max-width:340px){.la-a{gap:6px}.la-a .btn{padding:0 6px;font-size:15px;gap:5px}.la-a .btn:not(.dst) .i{display:none}}
+/* round five (11 Dec 2026): more air in the wash cards; NEW sits inside its pin; the way to the chosen wash */
+.wsw{gap:14px;margin-bottom:20px}
+.wc{gap:14px;padding:16px}
+.wc-b{gap:4px}
+.wc-s{margin-top:6px}
+.wpin i{position:static;margin-right:4px;padding:1px 5px;border-radius:6px;background:#0a84ff;color:#fff;font:700 9px/13px var(--sf);letter-spacing:.05em;font-style:normal}
+.wpin.mine i{margin:0 4px 0 2px}
+.wme-dot{position:relative;z-index:0}
+.maplibregl-marker:has(.wpin){z-index:2}
+.maplibregl-marker:has(.wpin.on){z-index:3}
+.wrt-i{position:absolute;left:12px;top:12px;right:72px;z-index:800;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wrt-i[hidden]{display:none}
+.wrt-i>span{flex:1;min-width:0;display:grid}
+.wrt-i b{font:600 17px/22px var(--sf);font-variant-numeric:tabular-nums}
+.wrt-i small{font-size:12px;line-height:16px;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrt-i button{flex:none;height:34px;padding:0 14px;border-radius:17px;background:#0b0b0c;color:#fff;font:600 14px/1 var(--sf)}
 
 /* ---------- the dark theme: the app's screens only (html[data-theme=dark]); the landing and the desktop stay as they are ---------- */
 html[data-theme=dark] .scr{--bg:#000;--g1:#1c1c1e;--g2:#2c2c2e;--g3:#3a3a3c;--tile:#1c1c1e;--l1:#f5f5f7;--l2:rgba(235,235,245,.62);--l3:rgba(235,235,245,.34);--l4:rgba(235,235,245,.18);--sep:rgba(255,255,255,.1);--f1:#3a3a3c;--f2:#323234;--f3:#2c2c2e;--f4:#242426;--lab:#8e8e93;color-scheme:dark;background:var(--bg);color:var(--l1)}
@@ -3687,6 +3703,47 @@ html[data-theme=dark] .scr .dp{background:#1c1c1e}
 html[data-theme=dark] .scr .dp-sel{background:rgba(255,255,255,.1)}
 html[data-theme=dark] .scr .form .fr.bad{box-shadow:inset 0 0 0 1.5px #ff6961}
 html[data-theme=dark] .scr .fe,html[data-theme=dark] .scr .form .fr.bad>span{color:#ff6961}
+/* round five (11 Dec 2026): the client's dark-theme notes */
+/* cards inside the home sheet had the sheet's own colour and melted into it */
+html[data-theme=dark] .scr .ts :is(.la,.wx,.grp,.tile,.rate){background:#2c2c2e!important}
+html[data-theme=dark] .scr .ts .tile .tc{background:#3a3a3c!important}
+html[data-theme=dark] .scr .ts .grp .row:active{background:#3a3a3c}
+/* secondary buttons kept the light theme's black text */
+html[data-theme=dark] .scr .btn.sec{background:#2c2c2e;color:#f5f5f7}
+html[data-theme=dark] .scr :is(.ts,.grp,.sheet,.lv) .btn.sec,html[data-theme=dark] .scr .ts .la-a .btn{background:#3a3a3c;color:#f5f5f7}
+html[data-theme=dark] .scr .btn.sec.dst{color:#ff6961}
+/* the visit's steps: the coming ones were too faint to read */
+html[data-theme=dark] .scr .trk small{color:rgba(235,235,245,.55)}
+html[data-theme=dark] .scr .trk .ok small{color:rgba(235,235,245,.75)}
+html[data-theme=dark] .scr .trk .cur small{color:#f5f5f7}
+html[data-theme=dark] .scr .trk i{background:#48484a}
+/* stars: filled ones were black on the dark sheet */
+html[data-theme=dark] .scr .rate-s button,html[data-theme=dark] .scr .rate-s button:hover~button{color:#8e8e93}
+html[data-theme=dark] .scr .rate-s:hover button,html[data-theme=dark] .scr .rv-st button.on,html[data-theme=dark] .scr .rv-st:hover button.on{color:#f5f5f7}
+/* what is chosen: a light fill with dark text, never black on black */
+html[data-theme=dark] .scr .slot.on{background:#f5f5f7;color:#0b0b0c}
+html[data-theme=dark] .scr .slot.on small{color:rgba(0,0,0,.6)}
+html[data-theme=dark] .scr .on>.rad{background:#f5f5f7;color:#0b0b0c;box-shadow:none}
+html[data-theme=dark] .scr .xt .opt .rad{background:#3a3a3c;color:#f5f5f7}
+html[data-theme=dark] .scr .xt .opt.on .rad{background:#f5f5f7;color:#0b0b0c}
+html[data-theme=dark] .scr .rd{box-shadow:inset 0 0 0 1.5px #636366}
+html[data-theme=dark] .scr .row.on>.rd{box-shadow:inset 0 0 0 8px #f5f5f7}
+html[data-theme=dark] .scr .day.on b{background:#f5f5f7;color:#0b0b0c}
+/* booked: the green circle with a white tick, as it was drawn */
+html[data-theme=dark] .scr .okm circle{fill:#30d158}
+/* the map: dark pins, the chosen one light */
+html[data-theme=dark] .scr .wpin{background:#2c2c2e;color:#f5f5f7;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+html[data-theme=dark] .scr .wpin.on{background:#f5f5f7;color:#0b0b0c}
+html[data-theme=dark] .scr .wme-dot{border-color:#1c1c1e}
+html[data-theme=dark] .scr .wrt-i{background:rgba(44,44,46,.94);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+html[data-theme=dark] .scr .wrt-i button{background:#f5f5f7;color:#0b0b0c}
+html[data-theme=dark] .scr .wmap-w .maplibregl-ctrl-group{background:#2c2c2e}
+html[data-theme=dark] .scr .wmap-w .maplibregl-ctrl-group button+button{border-top-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .scr .wmap-w .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+html[data-theme=dark] .scr .wmap-w .maplibregl-ctrl-attrib{background:rgba(28,28,30,.85);color:rgba(235,235,245,.62)}
+html[data-theme=dark] .scr .wmap-w .maplibregl-ctrl-attrib a{color:rgba(235,235,245,.75)}
+/* black Apple buttons keep their look but get an edge on the black page */
+html[data-theme=dark] .scr .btn.wallet,html[data-theme=dark] .scr .btn.apb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 
 /* ---------- round four: fields that say what is wrong, the date wheels, the tour's spotlight ---------- */
 /* a wrong field: a red ring round the row, the reason under the value */
@@ -5056,7 +5113,7 @@ function washCard(L,o={}){const a=availOf(L),sel=!!o.sel;return`<button class="w
 /* the list or the map, with filters; in a booking a card chooses the wash, elsewhere it opens it */
 function washes(o={}){const lv=S.lv||'list',list=washList(),act=o.act||'loc',cur=o.cur;
 const top=`<div class="wsw">${seg('lv',[['list',$t('Список')],['map',$t('Мапа')]],lv)}<div class="chips hs wfc">${WF().map(([v,t])=>`<button class="chip${(S.wf||'all')===v?' on':''}" data-a="wf" data-v="${v}" aria-pressed="${(S.wf||'all')===v}">${t}</button>`).join('')}</div></div>`;
-if(lv==='map'){const sel=loc(S.mapSel&&list.some(L=>L.id===S.mapSel)?S.mapSel:cur||(list[0]||{}).id);return top+`<div class="wmap-w"><div id="wmap" class="wmap"></div><button class="gb wme" data-a="me" aria-label="${$t('Де я')}">${ic('nav',20)}</button></div>${sel?`<div class="grp wsel">${washCard(sel,{act,sel:cur===sel.id,pick:o.pick})}</div>`:''}`}
+if(lv==='map'){const sel=loc(S.mapSel&&list.some(L=>L.id===S.mapSel)?S.mapSel:cur||(list[0]||{}).id);return top+`<div class="wmap-w"><div id="wmap" class="wmap"></div><button class="gb wme" data-a="me" aria-label="${$t('Де я')}">${ic('nav',20)}</button>${wRouteInfo()}</div>${sel?`<div class="grp wsel">${washCard(sel,{act,sel:cur===sel.id,pick:o.pick})}</div>`:''}`}
 return top+(list.length?`<div class="grp wcl">${list.map(L=>washCard(L,{act,sel:cur===L.id,pick:o.pick})).join('')}</div>`:`<div class="empty mt"><b>${$t('Таких мийок поруч немає')}</b><small>${$t('Спробуйте інший фільтр')}</small></div>`)+`<button class="wme-l" data-a="me">${ic('nav',16)}${$t('Показати від мого місця')}</button>`}
 const washPick=b=>washes({act:'bk-loc',cur:b.loc,pick:1});
 function washesScr(){return`${hdr($t('Мийки поруч'))}<div class="sec first">${washes({})}</div>`}
@@ -5065,14 +5122,26 @@ let WMAP=null,WMEL=null,WMK={},WLOAD=null;
 function maplib(){if(window.maplibregl)return Promise.resolve(window.maplibregl);if(WLOAD)return WLOAD;const css=document.createElement('link');css.rel='stylesheet';css.href='maplibre-gl.css';document.head.appendChild(css);WLOAD=new Promise((ok,no)=>{const s=document.createElement('script');s.src='maplibre-gl.js';s.onload=()=>ok(window.maplibregl);s.onerror=()=>{WLOAD=null;no()};document.head.appendChild(s)});return WLOAD}
 const wStyle=()=>'https://tiles.openfreemap.org/styles/'+(document.documentElement.dataset.theme==='dark'?'dark':'positron');
 const ll=g=>[g[1],g[0]];
-function wPin(L,on){const e=document.createElement('button');e.type='button';e.className='wpin'+(on?' on':'')+(L.mine?' mine':'');e.setAttribute('aria-label',L.name);e.innerHTML=(L.mine?MARK(26):`<b>${dec(L.rate)}</b>${ic('star',11)}`)+(isNew(L)?'<i>NEW</i>':'');e.onclick=ev=>{ev.stopPropagation();S.mapSel=L.id;if(S.bk&&S.screen==='book')act('bk-loc',L.id);else render()};return e}
+function wPin(L,on){const e=document.createElement('button');e.type='button';e.className='wpin'+(on?' on':'')+(L.mine?' mine':'');e.setAttribute('aria-label',L.name);e.innerHTML=(isNew(L)?'<i>NEW</i>':'')+(L.mine?MARK(26):`<b>${dec(L.rate)}</b>${ic('star',11)}`);e.onclick=ev=>{ev.stopPropagation();S.mapSel=L.id;if(S.bk&&S.screen==='book')act('bk-loc',L.id);else render()};return e}
 function wmapMount(){const ph=document.getElementById('wmap');if(!ph)return;maplib().then(ML=>{const ph2=document.getElementById('wmap');if(!ph2)return;
-if(!WMAP){WMEL=document.createElement('div');WMEL.className='wmap-in';ph2.appendChild(WMEL);WMAP=new ML.Map({container:WMEL,style:wStyle(),center:ll(S.me),zoom:12.6,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,cooperativeGestures:false});WMAP.touchZoomRotate.disableRotation();{const pts=[S.me,...LOCS.map(L=>L.geo)],b=new ML.LngLatBounds(ll(pts[0]),ll(pts[0]));pts.forEach(g=>b.extend(ll(g)));WMAP.fitBounds(b,{padding:{top:70,bottom:40,left:40,right:60},duration:0})}WMAP.addControl(new ML.NavigationControl({showCompass:false}),'bottom-right');WMAP._st=wStyle()}
+if(!WMAP){WMEL=document.createElement('div');WMEL.className='wmap-in';ph2.appendChild(WMEL);WMAP=new ML.Map({container:WMEL,style:wStyle(),center:ll(S.me),zoom:12.6,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,cooperativeGestures:false});WMAP.touchZoomRotate.disableRotation();{const pts=[S.me,...LOCS.map(L=>L.geo)],b=new ML.LngLatBounds(ll(pts[0]),ll(pts[0]));pts.forEach(g=>b.extend(ll(g)));WMAP.fitBounds(b,{padding:{top:80,bottom:50,left:40,right:84},duration:0})}WMAP.addControl(new ML.NavigationControl({showCompass:false}),'bottom-right');WMAP._st=wStyle()}
 else{ph2.appendChild(WMEL);if(WMAP._st!==wStyle()){WMAP._st=wStyle();WMAP.setStyle(wStyle())}}
 const list=washList(),cur=S.bk&&S.screen==='book'?S.bk.loc:S.mapSel;for(const id in WMK){if(id!=='me'&&!list.some(L=>L.id===id)){WMK[id].remove();delete WMK[id]}}
 for(const L of list){const on=L.id===(S.mapSel||cur);if(WMK[L.id])WMK[L.id].remove();WMK[L.id]=new ML.Marker({element:wPin(L,on),anchor:'bottom'}).setLngLat(ll(L.geo)).addTo(WMAP)}
 if(!WMK.me){const e=document.createElement('span');e.className='wme-dot';WMK.me=new ML.Marker({element:e}).setLngLat(ll(S.me)).addTo(WMAP)}else WMK.me.setLngLat(ll(S.me));
-requestAnimationFrame(()=>WMAP.resize())}).catch(()=>{const p=document.getElementById('wmap');if(p)p.innerHTML=`<div class="empty"><b>${$t('Мапа не завантажилася')}</b><small>${$t('Потрібен інтернет. Список працює і без нього.')}</small></div>`})}
+requestAnimationFrame(()=>WMAP.resize());wRouteShow()}).catch(()=>{const p=document.getElementById('wmap');if(p)p.innerHTML=`<div class="empty"><b>${$t('Мапа не завантажилася')}</b><small>${$t('Потрібен інтернет. Список працює і без нього.')}</small></div>`})}
+/* the way from the client to the chosen wash: OSRM's public router over OpenStreetMap; a straight line if it does not answer */
+const WRT={},WRTV={},wrKey=L=>L.id+'@'+S.me.join(',');
+function wRoute(L){const k=wrKey(L);if(WRT[k])return WRT[k];const a=ll(S.me),z=ll(L.geo);
+return WRT[k]=fetch(`https://router.project-osrm.org/route/v1/driving/${a.join(',')};${z.join(',')}?overview=full&geometries=geojson`).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const r=j.routes&&j.routes[0];if(!r)throw 0;return WRTV[k]={c:r.geometry.coordinates,km:r.distance/1000,min:r.duration/60}}).catch(()=>{delete WRT[k];const km=kmTo(S.me,L.geo)*1.35;return{c:[a,z],km,min:km/30*60,line:1}})}
+const wSelL=()=>S.mapSel?washList().find(L=>L.id===S.mapSel):null;
+/* time and distance over the map, with the way to open in a maps app */
+function wRouteInfo(r){const L=wSelL();if(!L)return'<div class="wrt-i" id="wrti" hidden></div>';r=r||WRTV[wrKey(L)];if(!r)return'<div class="wrt-i" id="wrti" hidden></div>';
+return`<div class="wrt-i" id="wrti"><span><b>${r.line?'≈ ':''}${durTxt(Math.max(1,Math.round(r.min)))}</b><small>${kmTxt(r.km)} · ${esc(L.name)}</small></span><button data-a="route" data-v="${L.id}">${$t('Маршрут')}</button></div>`}
+function wRouteShow(){if(!WMAP)return;const L=wSelL();
+const put=r=>{const d={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:r?r.c:[]}};const go=()=>{if(!WMAP)return;const s=WMAP.getSource('wrt');if(s)return s.setData(d);const lay={'line-cap':'round','line-join':'round'},dk=document.documentElement.dataset.theme==='dark';WMAP.addSource('wrt',{type:'geojson',data:d});WMAP.addLayer({id:'wrt-c',type:'line',source:'wrt',layout:lay,paint:{'line-color':dk?'#000':'#fff','line-width':9,'line-opacity':.85}});WMAP.addLayer({id:'wrt',type:'line',source:'wrt',layout:lay,paint:{'line-color':'#0a84ff','line-width':5}})};if(WMAP.isStyleLoaded())go();else WMAP.once('idle',go)};
+if(!L){put(null);WMAP._rk=null;return}
+wRoute(L).then(r=>{if(!WMAP||S.mapSel!==L.id)return;put(r);const o=document.getElementById('wrti');if(o)o.outerHTML=wRouteInfo(r);const k=wrKey(L);if(WMAP._rk!==k){WMAP._rk=k;const b=new maplibregl.LngLatBounds(ll(S.me),ll(S.me));r.c.forEach(p=>b.extend(p));b.extend(ll(L.geo));WMAP.fitBounds(b,{padding:{top:110,bottom:50,left:50,right:84},maxZoom:15.5,duration:600})}})}
 /* where the client is: the phone's position if it is in Dnipro, else the demo address */
 function locateMe(){if(!navigator.geolocation){toast($t('Місце недоступне'),$t('Показуємо від демо-адреси'));return render()}navigator.geolocation.getCurrentPosition(p=>{const at=[p.coords.latitude,p.coords.longitude];if(kmTo(at,loc('c').geo)>40){toast($t('Ви далеко від Дніпра'),$t('Відстані — від демо-адреси'))}else{S.me=at;toast($t('Ось де ви'),$t('Мийки відсортовано за відстанню'))}if(WMAP)WMAP.flyTo({center:ll(S.me),zoom:14});render()},()=>{toast($t('Немає доступу до місця'),$t('Відстані — від демо-адреси'));if(WMAP)WMAP.flyTo({center:ll(S.me),zoom:14});render()},{timeout:8000,maximumAge:60000})}
 /* the three nearest washes as a section of a screen */
